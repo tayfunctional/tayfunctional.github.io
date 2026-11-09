@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Online Running Coaching with a Personalised Plan | Tayfunctional</title>
-<meta name="description" content="Online running coaching with Tayfun Ertural: a personalised plan for running and strength in TrainingPeaks, synced straight to your Garmin. Adjusted from your feedback, 199 € a month. For 10K, half marathon and marathon.">
+<meta name="description" content="Online running coaching with Tayfun Ertural: a personalised plan for running and strength in TrainingPeaks, straight to your sports watch. Weekly Loom feedback, starting with an intro call. For 10K, half marathon and marathon.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://www.tayfunctional.de/en/running-coaching.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -363,12 +363,43 @@ section{position:relative}
   .mobile-menu .mm-label:first-child{margin-top:0}
   .mobile-menu .nb{font-size:0.62rem}
 }
+
+/* umbau 11/2026: vergleich, ablauf, kapazitaet */
+.pk{margin-top:2.6rem;border:1px solid var(--line)}
+.pk-row{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pk-row:first-child{border-top:0}
+.pk-row>div{padding:1rem 1.25rem}
+.pk-k{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim);align-self:center}
+.pk-v{color:var(--bone);font-size:1rem;line-height:1.45}
+.pk-v.pr{background:var(--ink-2)}
+.pk-head .pk-v{padding-top:1.5rem;padding-bottom:1.3rem}
+.pk-name{display:block;font-family:'Archivo';font-weight:900;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:1}
+.pk-sub{display:block;margin-top:0.55rem;color:var(--bone-dim);font-size:0.92rem}
+.pk-head .pr{border-top:2px solid var(--red)}
+.pk-foot .pk-v{padding-top:1.3rem;padding-bottom:1.5rem}
+.pk-foot .btn{width:100%;justify-content:center}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.f3>div{background:var(--ink);padding:1.1rem 1.25rem}
+.f3 b{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;color:var(--red);margin-bottom:0.35rem}
+.f3 span{font-family:'Archivo';font-weight:900;font-size:1.15rem;text-transform:uppercase;color:var(--bone)}
+.cap-note{color:var(--bone-dim);margin-top:1.2rem;max-width:72ch;line-height:1.65}
+.facts{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.7rem;line-height:1.7}
+@media (max-width:760px){
+  .pk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pk-k{grid-column:1/-1;padding-bottom:0!important;padding-top:1rem!important}
+  .pk-head .pk-k,.pk-foot .pk-k{display:none}
+  .pk-row>div{padding:0.75rem 0.9rem}
+  .pk-v{font-size:0.95rem}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v.pr{background:transparent}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v{padding-top:0.35rem}
+}
+@media (max-width:560px){.f3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Iron & Miles Online Running Coaching",
+  "name": "Online Running Coaching",
   "serviceType": "Online running coaching",
   "description": "Personalised running and strength plan in TrainingPeaks, adjusted from the athlete's feedback.",
   "provider": {
@@ -380,125 +411,119 @@ section{position:relative}
     "@type": "Place",
     "name": "Online"
   },
-  "url": "https://www.tayfunctional.de/en/running-coaching.html",
-  "offers": {
-    "@type": "Offer",
-    "price": "199",
-    "priceCurrency": "EUR",
-    "description": "per month, three-month minimum term, then cancel monthly"
-  }
+  "url": "https://www.tayfunctional.de/en/running-coaching.html"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How much does the running coaching cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The running coaching costs 199 € a month. There is a three-month minimum term, after that you can cancel monthly. Three months is not a sales trick, it is how long a change in your running takes before you can actually measure it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Who is this online running coaching for?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For runners with a goal and a full life. Whether you are working towards your first half marathon, have been stuck on the same time for years or want to step up from 10K to the marathon makes no difference. The plan is built around where you are, not around an average."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is TrainingPeaks and do I need my own account?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TrainingPeaks is the platform your plan runs on. You see every session with its duration, pace and purpose, tick it off and leave your feedback. You get access through my coach account, there is nothing extra to book."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will the sessions sync to my Garmin automatically?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. TrainingPeaks sends your sessions to Garmin and most other smartwatches. You do not have to type in intervals. Start the workout on your watch and it guides you through, your data flows back automatically afterwards."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do runners really need strength training?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Two strength sessions a week are a fixed part of the plan and included in the price. Running on its own does not make you more robust, it just makes you tired. Strength is what carries the load running creates. No gym? Then we build it so it works at home."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How often is my training plan adjusted?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Weekly or every two weeks, depending on the phase and on what your feedback shows. Not by a fixed schedule, but by how your body handled the last week."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I reach you? Is there WhatsApp support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No, no WhatsApp. You leave your questions directly on the session in TrainingPeaks and I answer them within 72 hours. That clear boundary is the reason the running coaching costs 199 € and not as much as Performance Coaching."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "I am a beginner runner. Is it too early?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. We start where you are. If walk breaks belong in the build-up, there will be walk breaks in the plan. What will not happen: being squeezed into a plan written for someone else."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to be signed up for a race?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. A fixed date makes the planning sharper, but you can start without one and sign up later. Then we build your base first and set the target once it is fixed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I join in the middle of my race build?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. On the intro call we look at where you are and what you have already done, and we build from there. We do not start from zero."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which distances do you cover?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "From 5K and 10K through the half marathon to the marathon. Hybrid goals like Hyrox work too, because strength is already part of the plan."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "I get pain when I run. Is this for me?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Then this is the wrong place to start. If pain is the real issue, it needs a proper look at the cause first, and that is what Rehab Coaching with a full assessment is for. Tell me on the intro call and we will sort it out honestly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference to Performance Coaching?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Performance Coaching gives you a full assessment to start, Loom video feedback on your technique and WhatsApp access with replies within 24 hours on weekdays. Here you get the same individually written plan, but all communication runs through TrainingPeaks and there is no video analysis."
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why is there no price here?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because I only take on a limited number of runners and every collaboration starts with an intro call. There we work out honestly whether it fits, and you get all the terms. The minimum term is six months, so two blocks of twelve weeks. That is not a sales trick, it is how long a change in your running takes before you can actually measure it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who is this online running coaching for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For runners with a goal and a full life. Whether you are working towards your first half marathon, have been stuck on the same time for years or want to step up from 10K to the marathon makes no difference. The plan is built around where you are, not around an average."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is TrainingPeaks and do I need my own account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TrainingPeaks is the platform your plan runs on. You see every session with its duration, pace and purpose, tick it off and leave your feedback. You get access through my coach account, there is nothing extra to book."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the sessions sync to my sports watch automatically?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Your sessions run through TrainingPeaks and go straight to your sports watch. You do not have to type in intervals. Start the workout on your watch and it guides you through, your data flows back automatically afterwards."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do runners really need strength training?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two strength sessions a week are a fixed part of the plan. Running on its own does not make you more robust, it just makes you tired. Strength is what carries the load running creates. No gym? Then we build it so it works at home."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often is my training plan adjusted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You train in fixed 12-week blocks with one clear goal. Once a week I look at everything, send you Loom video feedback and then adjust and progress. Not by a fixed schedule, but by how your body handled the last week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I reach you? Is there WhatsApp support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, no WhatsApp. You leave your questions directly on the session in TrainingPeaks and I answer them with some lead time. If you want WhatsApp and closer support, Premium coaching is the right fit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I am a beginner runner. Is it too early?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We start where you are. If walk breaks belong in the build-up, there will be walk breaks in the plan. What will not happen: being squeezed into a plan written for someone else."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to be signed up for a race?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A fixed date makes the planning sharper, but you can start without one and sign up later. Then we build your base first and set the target once it is fixed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I join in the middle of my race build?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. On the intro call we look at where you are and what you have already done, and we build from there. We do not start from zero."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which distances do you cover?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From 5K and 10K through the half marathon to the marathon. Hybrid goals like Hyrox work too, because strength is already part of the plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I get pain when I run. Is this for me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Then this is the wrong place to start. If pain is the real issue, it needs a proper look at the cause first, and that is what Rehab Coaching with a full assessment is for. Tell me on the intro call and we will sort it out honestly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference to Premium coaching?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Premium coaching gives you a full assessment to start, feedback on every session, ongoing adjustment week by week and WhatsApp access with replies within 24 hours on weekdays. Running Coaching also gives you an individually written plan, in fixed 12-week blocks, with Loom video feedback once a week. Communication runs through TrainingPeaks."
+   }
+  }
+ ]
 }
 </script>
 
@@ -551,11 +576,11 @@ section{position:relative}
     </div>
     <div class="subhero-inner wrap">
       <p class="crumb"><a href="index.html">Home</a> <span class="sep">/</span> Running coaching</p>
-      <span class="eyebrow" style="margin-top:1rem">Iron &amp; Miles &middot; Online running coaching</span>
+      <span class="eyebrow" style="margin-top:1rem">Online Running Coaching</span>
       <h1>Run faster. With a plan written for you.</h1>
-      <p class="sublead">Personalised running and strength training in TrainingPeaks, straight to your watch. Adjusted to what your body tells us after every week.</p>
+      <p class="sublead">Personalised running and strength training in TrainingPeaks, straight to your sports watch. Adjusted to what your body tells us after every week.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=lauf_hero" target="_blank" rel="noopener">Book an intro call <span class="ico">&#8599;</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=lauf_hero" target="_blank" rel="noopener">Book a call <span class="ico">&#8599;</span></a>
         <a class="btn btn-ghost" href="#ablauf">How it works</a>
       </div>
     </div>
@@ -593,7 +618,7 @@ section{position:relative}
           <span class="c-tag">Your coach</span>
           <h3>A person reads your feedback</h3>
           <p>After your sessions you write what happened. I read it and decide where we go next. Not an algorithm that only sees your pace.</p>
-          <span class="fine">Reply within 72 hours.</span>
+          <span class="fine">Loom video feedback once a week.</span>
         </article>
         <article class="care reveal">
           <span class="c-tag">Your progress</span>
@@ -660,39 +685,40 @@ section{position:relative}
       <ul class="includes">
         <li class="reveal"><span class="mk">&rarr;</span><span>Personalised plan for running and strength, written after your intro call</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Two strength sessions a week, built into the plan rather than sold as an add-on</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>TrainingPeaks, synced to Garmin and most smartwatches</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Your sessions run through TrainingPeaks and go straight to your sports watch</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Intervals run on your watch, nothing to type in</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>Adjusted from your feedback, weekly or every two weeks depending on the phase</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Plan in fixed 12-week blocks with one clear goal, adjusted and progressed from your feedback</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Field test at the start, so your pace zones are measured, not guessed</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>Questions right on the session in TrainingPeaks, reply within 72 hours</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Loom video feedback once a week</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Questions right on the session in TrainingPeaks, replies with some lead time</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Every distance from 5K to the marathon, hybrid goals included</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>Three-month minimum term, then cancel monthly</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Minimum term 6 months, so two 12-week blocks</span></li>
       </ul>
 
       <div class="sec-head reveal" style="margin-top:4.2rem">
         <span class="eyebrow">What is not included</span>
         <h2>And what you deliberately do not get here.</h2>
-        <p class="lead" style="margin-top:1.2rem">So you do not start with the wrong expectations. These limits are exactly what keep the price at 199 &euro;.</p>
+        <p class="lead" style="margin-top:1.2rem">So you do not start with the wrong expectations. These limits are exactly what separates Running Coaching from Premium coaching.</p>
       </div>
       <ul class="excl">
         <li class="reveal"><b>No WhatsApp support</b><span>All communication runs through TrainingPeaks.</span></li>
-        <li class="reveal"><b>No Loom video analysis</b><span>Video technique feedback is part of Performance Coaching.</span></li>
-        <li class="reveal"><b>No 24-hour replies</b><span>Here it is 72 hours, and I stick to it.</span></li>
+                <li class="reveal"><b>No fixed reply time</b><span>Replies come with some lead time, not within 24 hours.</span></li>
         <li class="reveal"><b>No in-person assessment</b><span>No movement screen, no force plates.</span></li>
       </ul>
 
       <div class="priceblock reveal">
         <div>
-          <div class="pb-price">199 &euro; / month</div>
-          <div class="pb-term">Three-month minimum, then cancel monthly</div>
-          <p class="pb-note">Three months, because that is how long a change in your running needs before it shows up in the numbers. Whether we are a good fit, we work out calmly beforehand. No risk, no sales pressure.</p>
+          <div class="pb-price">Running Coaching</div>
+          <div class="facts">Minimum term 6 months · Fully online · Limited spots</div>
+          <p class="pb-note">Six months, because that is how long a change in your running needs before it shows up in the numbers. Whether we are a good fit, we work out calmly beforehand. No risk, no sales pressure.</p>
         </div>
         <div class="pb-cta">
-          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=lauf_price" target="_blank" rel="noopener">Book an intro call <span class="ico">&#8599;</span></a>
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=lauf_price" target="_blank" rel="noopener">Book a call <span class="ico">&#8599;</span></a>
           <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM on Instagram</a>
         </div>
       </div>
-    </div>
+      <div class="f3 reveal"><div><b>01</b><span>Inquiry</span></div><div><b>02</b><span>Intro call</span></div><div><b>03</b><span>Start</span></div></div>
+      <p class="cap-note reveal">I only take on a limited number of clients. That is why every collaboration starts with an intro call, where we both check honestly whether it is a fit.</p>
   </section>
 
   <section class="pad" aria-label="Other options">
@@ -704,8 +730,8 @@ section{position:relative}
       <div class="nextup">
         <article class="reveal">
           <span class="c-tag">Performance</span>
-          <h3>Functional &amp; Performance Coaching</h3>
-          <p>A full assessment to start, Loom video feedback on your technique and WhatsApp access with replies within 24 hours on weekdays. For people who want more than a plan: someone in their corner.</p>
+          <h3>Functional &amp; Performance Coaching Premium</h3>
+          <p>A full assessment to start, feedback on every session, ongoing adjustment week by week and WhatsApp access with replies within 24 hours on weekdays. For people who want more than a plan: someone in their corner.</p>
           <a class="btn btn-ghost" href="performance.html">See Performance Coaching &rarr;</a>
         </article>
         <article class="reveal">
@@ -734,19 +760,19 @@ section{position:relative}
         <h2>Before you ask.</h2>
       </div>
       <div class="faq reveal">
-        <details><summary>How much does the running coaching cost?</summary><p class="fa">The running coaching costs 199 € a month. There is a three-month minimum term, after that you can cancel monthly. Three months is not a sales trick, it is how long a change in your running takes before you can actually measure it.</p></details>
+        <details><summary>Why is there no price here?</summary><p class="fa">Because I only take on a limited number of runners and every collaboration starts with an intro call. There we work out honestly whether it fits, and you get all the terms. The minimum term is six months, so two blocks of twelve weeks. That is not a sales trick, it is how long a change in your running takes before you can actually measure it.</p></details>
         <details><summary>Who is this online running coaching for?</summary><p class="fa">For runners with a goal and a full life. Whether you are working towards your first half marathon, have been stuck on the same time for years or want to step up from 10K to the marathon makes no difference. The plan is built around where you are, not around an average.</p></details>
         <details><summary>What is TrainingPeaks and do I need my own account?</summary><p class="fa">TrainingPeaks is the platform your plan runs on. You see every session with its duration, pace and purpose, tick it off and leave your feedback. You get access through my coach account, there is nothing extra to book.</p></details>
-        <details><summary>Will the sessions sync to my Garmin automatically?</summary><p class="fa">Yes. TrainingPeaks sends your sessions to Garmin and most other smartwatches. You do not have to type in intervals. Start the workout on your watch and it guides you through, your data flows back automatically afterwards.</p></details>
-        <details><summary>Do runners really need strength training?</summary><p class="fa">Two strength sessions a week are a fixed part of the plan and included in the price. Running on its own does not make you more robust, it just makes you tired. Strength is what carries the load running creates. No gym? Then we build it so it works at home.</p></details>
-        <details><summary>How often is my training plan adjusted?</summary><p class="fa">Weekly or every two weeks, depending on the phase and on what your feedback shows. Not by a fixed schedule, but by how your body handled the last week.</p></details>
-        <details><summary>How do I reach you? Is there WhatsApp support?</summary><p class="fa">No, no WhatsApp. You leave your questions directly on the session in TrainingPeaks and I answer them within 72 hours. That clear boundary is the reason the running coaching costs 199 € and not as much as Performance Coaching.</p></details>
+        <details><summary>Will the sessions sync to my sports watch automatically?</summary><p class="fa">Yes. Your sessions run through TrainingPeaks and go straight to your sports watch. You do not have to type in intervals. Start the workout on your watch and it guides you through, your data flows back automatically afterwards.</p></details>
+        <details><summary>Do runners really need strength training?</summary><p class="fa">Two strength sessions a week are a fixed part of the plan. Running on its own does not make you more robust, it just makes you tired. Strength is what carries the load running creates. No gym? Then we build it so it works at home.</p></details>
+        <details><summary>How often is my training plan adjusted?</summary><p class="fa">You train in fixed 12-week blocks with one clear goal. Once a week I look at everything, send you Loom video feedback and then adjust and progress. Not by a fixed schedule, but by how your body handled the last week.</p></details>
+        <details><summary>How do I reach you? Is there WhatsApp support?</summary><p class="fa">No, no WhatsApp. You leave your questions directly on the session in TrainingPeaks and I answer them with some lead time. If you want WhatsApp and closer support, Premium coaching is the right fit.</p></details>
         <details><summary>I am a beginner runner. Is it too early?</summary><p class="fa">No. We start where you are. If walk breaks belong in the build-up, there will be walk breaks in the plan. What will not happen: being squeezed into a plan written for someone else.</p></details>
         <details><summary>Do I need to be signed up for a race?</summary><p class="fa">No. A fixed date makes the planning sharper, but you can start without one and sign up later. Then we build your base first and set the target once it is fixed.</p></details>
         <details><summary>Can I join in the middle of my race build?</summary><p class="fa">Yes. On the intro call we look at where you are and what you have already done, and we build from there. We do not start from zero.</p></details>
         <details><summary>Which distances do you cover?</summary><p class="fa">From 5K and 10K through the half marathon to the marathon. Hybrid goals like Hyrox work too, because strength is already part of the plan.</p></details>
         <details><summary>I get pain when I run. Is this for me?</summary><p class="fa">Then this is the wrong place to start. If pain is the real issue, it needs a proper look at the cause first, and that is what Rehab Coaching with a full assessment is for. Tell me on the intro call and we will sort it out honestly.</p></details>
-        <details><summary>What is the difference to Performance Coaching?</summary><p class="fa">Performance Coaching gives you a full assessment to start, Loom video feedback on your technique and WhatsApp access with replies within 24 hours on weekdays. Here you get the same individually written plan, but all communication runs through TrainingPeaks and there is no video analysis.</p></details>
+        <details><summary>What is the difference to Premium coaching?</summary><p class="fa">Premium coaching gives you a full assessment to start, feedback on every session, ongoing adjustment week by week and WhatsApp access with replies within 24 hours on weekdays. Running Coaching also gives you an individually written plan, in fixed 12-week blocks, with Loom video feedback once a week. Communication runs through TrainingPeaks.</p></details>
       </div>
     </div>
   </section>
@@ -757,7 +783,7 @@ section{position:relative}
       <h2 class="reveal">Ready for a new personal best?</h2>
       <p class="lead reveal">Book a free intro call. 30 minutes, honest, no sales tricks.</p>
       <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=lauf_final" target="_blank" rel="noopener">Book an intro call <span class="ico">&#8599;</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=lauf_final" target="_blank" rel="noopener">Book a call <span class="ico">&#8599;</span></a>
         <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM on Instagram</a>
       </div>
       <p class="micro reveal">30 min &middot; no obligation &middot; online</p>
