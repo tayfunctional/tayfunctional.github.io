@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Online-Laufcoaching mit individuellem Trainingsplan | Tayfunctional</title>
-<meta name="description" content="Online-Laufcoaching mit Tayfun Ertural: individueller Trainingsplan für Laufen und Kraft über TrainingPeaks, direkt auf deine Garmin. Nach Feedback angepasst, 199 Euro im Monat. Für 10 km, Halbmarathon und Marathon.">
+<meta name="description" content="Online-Laufcoaching mit Tayfun Ertural: individueller Trainingsplan für Laufen und Kraft über TrainingPeaks, direkt auf deine Sportuhr. Wöchentliches Feedback per Loom, Einstieg über ein Erstgespräch. Für 10 km, Halbmarathon und Marathon.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://www.tayfunctional.de/laufcoaching.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -363,12 +363,43 @@ section{position:relative}
   .mobile-menu .mm-label:first-child{margin-top:0}
   .mobile-menu .nb{font-size:0.62rem}
 }
+
+/* umbau 11/2026: vergleich, ablauf, kapazitaet */
+.pk{margin-top:2.6rem;border:1px solid var(--line)}
+.pk-row{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pk-row:first-child{border-top:0}
+.pk-row>div{padding:1rem 1.25rem}
+.pk-k{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim);align-self:center}
+.pk-v{color:var(--bone);font-size:1rem;line-height:1.45}
+.pk-v.pr{background:var(--ink-2)}
+.pk-head .pk-v{padding-top:1.5rem;padding-bottom:1.3rem}
+.pk-name{display:block;font-family:'Archivo';font-weight:900;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:1}
+.pk-sub{display:block;margin-top:0.55rem;color:var(--bone-dim);font-size:0.92rem}
+.pk-head .pr{border-top:2px solid var(--red)}
+.pk-foot .pk-v{padding-top:1.3rem;padding-bottom:1.5rem}
+.pk-foot .btn{width:100%;justify-content:center}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.f3>div{background:var(--ink);padding:1.1rem 1.25rem}
+.f3 b{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;color:var(--red);margin-bottom:0.35rem}
+.f3 span{font-family:'Archivo';font-weight:900;font-size:1.15rem;text-transform:uppercase;color:var(--bone)}
+.cap-note{color:var(--bone-dim);margin-top:1.2rem;max-width:72ch;line-height:1.65}
+.facts{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.7rem;line-height:1.7}
+@media (max-width:760px){
+  .pk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pk-k{grid-column:1/-1;padding-bottom:0!important;padding-top:1rem!important}
+  .pk-head .pk-k,.pk-foot .pk-k{display:none}
+  .pk-row>div{padding:0.75rem 0.9rem}
+  .pk-v{font-size:0.95rem}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v.pr{background:transparent}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v{padding-top:0.35rem}
+}
+@media (max-width:560px){.f3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Iron & Miles Online-Laufcoaching",
+  "name": "Online-Laufcoaching",
   "serviceType": "Online-Laufcoaching",
   "description": "Individueller Trainingsplan für Laufen und Kraft über TrainingPeaks, angepasst nach dem Feedback des Athleten.",
   "provider": {
@@ -380,125 +411,119 @@ section{position:relative}
     "@type": "Place",
     "name": "DACH, online"
   },
-  "url": "https://www.tayfunctional.de/laufcoaching.html",
-  "offers": {
-    "@type": "Offer",
-    "price": "199",
-    "priceCurrency": "EUR",
-    "description": "pro Monat, Mindestlaufzeit 3 Monate, danach monatlich kündbar"
-  }
+  "url": "https://www.tayfunctional.de/laufcoaching.html"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Was kostet das Laufcoaching?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Das Laufcoaching kostet 199 Euro im Monat. Die Mindestlaufzeit beträgt drei Monate, danach ist es monatlich kündbar. Drei Monate sind kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen überhaupt braucht, bis sie messbar wird."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Für wen ist dieses Online-Laufcoaching?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Für Läufer mit einem Ziel und einem vollen Alltag. Ob du auf deinen ersten Halbmarathon zugehst, seit Jahren auf derselben Zeit feststeckst oder vom 10er auf die Marathondistanz willst, spielt keine Rolle. Der Plan wird um deinen Stand herum gebaut, nicht um einen Durchschnitt."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Was ist TrainingPeaks und brauche ich ein eigenes Konto?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TrainingPeaks ist die Plattform, über die dein Trainingsplan läuft. Du siehst jede Einheit mit Dauer, Tempo und Zweck, hakst sie ab und schreibst dein Feedback dazu. Den Zugang bekommst du über meinen Coach-Account, du musst nichts zusätzlich buchen."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Kommen die Einheiten automatisch auf meine Garmin?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ja. TrainingPeaks überträgt die Einheiten auf Garmin und die meisten anderen Smartwatches. Intervalle musst du nicht abtippen. Du startest das Training auf der Uhr und sie führt dich durch die Intervalle, deine Daten laufen danach automatisch zurück."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Ist Krafttraining für Läufer wirklich nötig?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Zweimal pro Woche Kraft gehört bei mir fest dazu und ist im Preis enthalten. Laufen allein macht dich nicht robuster, es macht dich nur müde. Kraft ist der Teil, der die Belastung trägt, die das Laufen erzeugt. Wenn du kein Studio hast, bauen wir es so, dass es zu Hause funktioniert."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Wie oft wird mein Trainingsplan angepasst?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Wöchentlich oder alle zwei Wochen, je nach Phase und danach, was dein Feedback zeigt. Nicht nach Schema, sondern danach, wie dein Körper auf die letzte Woche reagiert hat."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Wie erreiche ich dich? Gibt es WhatsApp-Support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nein, kein WhatsApp. Deine Fragen schreibst du direkt an die jeweilige Einheit in TrainingPeaks, dort beantworte ich sie innerhalb von 72 Stunden. Diese klare Grenze ist der Grund, warum das Laufcoaching 199 Euro kostet und nicht so viel wie das Performance-Coaching."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Bin ich als Laufanfänger zu früh dran?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nein. Wir setzen da an, wo du stehst. Wenn Gehpausen zum Aufbau gehören, stehen Gehpausen im Plan. Was nicht passiert: dass du in einen Plan gedrückt wirst, der für jemand anderen geschrieben wurde."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Brauche ich schon einen angemeldeten Wettkampf?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nein. Ein festes Datum macht die Planung präziser, aber du kannst auch ohne starten und dich später anmelden. Dann bauen wir erst deine Grundlage und setzen das Ziel, wenn es steht."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Kann ich mitten in meiner Vorbereitung einsteigen?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ja. Im Erstgespräch schauen wir, wo du stehst und was du schon gemacht hast, und bauen von dort weiter. Wir fangen nicht bei null an."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Welche Distanzen deckst du ab?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Von 5 und 10 Kilometern über den Halbmarathon bis zum Marathon. Auch Hybrid-Ziele wie Hyrox lassen sich abbilden, weil Kraft ohnehin im Plan steht."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Ich habe Schmerzen beim Laufen. Passt das hier?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Dann ist das hier der falsche Einstieg. Wenn Schmerz das eigentliche Thema ist, gehört zuerst eine Ursachenanalyse dazu, und die gibt es im Rehab-Coaching mit vollem Assessment. Sag es mir im Erstgespräch, dann sortieren wir das ehrlich."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Was ist der Unterschied zum Performance-Coaching?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Im Performance-Coaching bekommst du ein volles Assessment zum Start, Loom-Video-Feedback zu deiner Technik und WhatsApp-Erreichbarkeit mit Antwort binnen 24 Stunden an Werktagen. Hier bekommst du denselben individuell geschriebenen Plan, aber die Kommunikation läuft ausschließlich über TrainingPeaks und ohne Videoanalyse."
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Warum steht hier kein Preis?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weil ich nur eine begrenzte Zahl an Läufern aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt, und du bekommst alle Konditionen. Die Mindestlaufzeit beträgt sechs Monate, also zwei Blöcke von zwölf Wochen. Das ist kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen braucht, bis sie messbar wird."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Für wen ist dieses Online-Laufcoaching?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Für Läufer mit einem Ziel und einem vollen Alltag. Ob du auf deinen ersten Halbmarathon zugehst, seit Jahren auf derselben Zeit feststeckst oder vom 10er auf die Marathondistanz willst, spielt keine Rolle. Der Plan wird um deinen Stand herum gebaut, nicht um einen Durchschnitt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was ist TrainingPeaks und brauche ich ein eigenes Konto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TrainingPeaks ist die Plattform, über die dein Trainingsplan läuft. Du siehst jede Einheit mit Dauer, Tempo und Zweck, hakst sie ab und schreibst dein Feedback dazu. Den Zugang bekommst du über meinen Coach-Account, du musst nichts zusätzlich buchen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kommen die Einheiten automatisch auf meine Sportuhr?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Die Einheiten laufen über TrainingPeaks und kommen direkt auf deine Sportuhr. Intervalle musst du nicht abtippen. Du startest das Training auf der Uhr und sie führt dich durch die Intervalle, deine Daten laufen danach automatisch zurück."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ist Krafttraining für Läufer wirklich nötig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zweimal pro Woche Kraft gehört bei mir fest in den Plan. Laufen allein macht dich nicht robuster, es macht dich nur müde. Kraft ist der Teil, der die Belastung trägt, die das Laufen erzeugt. Wenn du kein Studio hast, bauen wir es so, dass es zu Hause funktioniert."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie oft wird mein Trainingsplan angepasst?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Du trainierst in festen 12-Wochen-Blöcken mit einem klaren Ziel. Einmal pro Woche schaue ich mir alles an, gebe dir Feedback per Loom-Video und passe danach an und steigere. Nicht nach Schema, sondern danach, wie dein Körper auf die letzte Woche reagiert hat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie erreiche ich dich? Gibt es WhatsApp-Support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein, kein WhatsApp. Deine Fragen schreibst du direkt an die jeweilige Einheit in TrainingPeaks, dort beantworte ich sie mit etwas Vorlauf. Wer WhatsApp und engere Betreuung will, ist im Premium-Coaching richtig."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bin ich als Laufanfänger zu früh dran?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Wir setzen da an, wo du stehst. Wenn Gehpausen zum Aufbau gehören, stehen Gehpausen im Plan. Was nicht passiert: dass du in einen Plan gedrückt wirst, der für jemand anderen geschrieben wurde."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Brauche ich schon einen angemeldeten Wettkampf?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Ein festes Datum macht die Planung präziser, aber du kannst auch ohne starten und dich später anmelden. Dann bauen wir erst deine Grundlage und setzen das Ziel, wenn es steht."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich mitten in meiner Vorbereitung einsteigen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Im Erstgespräch schauen wir, wo du stehst und was du schon gemacht hast, und bauen von dort weiter. Wir fangen nicht bei null an."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Welche Distanzen deckst du ab?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Von 5 und 10 Kilometern über den Halbmarathon bis zum Marathon. Auch Hybrid-Ziele wie Hyrox lassen sich abbilden, weil Kraft ohnehin im Plan steht."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ich habe Schmerzen beim Laufen. Passt das hier?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dann ist das hier der falsche Einstieg. Wenn Schmerz das eigentliche Thema ist, gehört zuerst eine Ursachenanalyse dazu, und die gibt es im Rehab-Coaching mit vollem Assessment. Sag es mir im Erstgespräch, dann sortieren wir das ehrlich."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was ist der Unterschied zum Premium-Coaching?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Im Premium-Coaching bekommst du ein volles Assessment zum Start, Feedback zu jeder Einheit, laufende Anpassung Woche für Woche und WhatsApp-Erreichbarkeit mit Antwort binnen 24 Stunden an Werktagen. Im Laufcoaching bekommst du ebenfalls einen individuell geschriebenen Plan, in festen 12-Wochen-Blöcken, mit Feedback einmal pro Woche per Loom-Video. Die Kommunikation läuft über TrainingPeaks."
+   }
+  }
+ ]
 }
 </script>
 
@@ -551,11 +576,11 @@ section{position:relative}
     </div>
     <div class="subhero-inner wrap">
       <p class="crumb"><a href="index.html">Start</a> <span class="sep">/</span> Laufcoaching</p>
-      <span class="eyebrow" style="margin-top:1rem">Iron &amp; Miles &middot; Online-Laufcoaching</span>
+      <span class="eyebrow" style="margin-top:1rem">Online-Laufcoaching</span>
       <h1>Schneller laufen. Mit einem Plan, der f&uuml;r dich geschrieben wird.</h1>
-      <p class="sublead">Individuelles Lauf- und Krafttraining &uuml;ber TrainingPeaks, direkt auf deiner Uhr. Angepasst an das, was dein K&ouml;rper nach jeder Woche zur&uuml;ckmeldet.</p>
+      <p class="sublead">Individuelles Lauf- und Krafttraining &uuml;ber TrainingPeaks, direkt auf deiner Sportuhr. Angepasst an das, was dein K&ouml;rper nach jeder Woche zur&uuml;ckmeldet.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=lauf_hero" target="_blank" rel="noopener">Erstgespr&auml;ch buchen <span class="ico">&#8599;</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=lauf_hero" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
         <a class="btn btn-ghost" href="#ablauf">So l&auml;uft es ab</a>
       </div>
     </div>
@@ -593,7 +618,7 @@ section{position:relative}
           <span class="c-tag">Dein Coach</span>
           <h3>Ein Mensch liest dein Feedback</h3>
           <p>Du schreibst nach den Einheiten, was los war. Ich lese es und entscheide daran, wie es weitergeht. Kein Algorithmus, der nur deine Pace sieht.</p>
-          <span class="fine">Antwort innerhalb von 72 Stunden.</span>
+          <span class="fine">Einmal pro Woche Feedback per Loom-Video.</span>
         </article>
         <article class="care reveal">
           <span class="c-tag">Dein Fortschritt</span>
@@ -660,39 +685,40 @@ section{position:relative}
       <ul class="includes">
         <li class="reveal"><span class="mk">&rarr;</span><span>Individuell geschriebener Plan für Laufen und Kraft, nach deinem Erstgespräch</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Zweimal pro Woche Krafttraining, fest im Plan statt als Zusatzkauf</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>TrainingPeaks, synchronisiert auf Garmin und die meisten Smartwatches</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Die Einheiten laufen über TrainingPeaks und kommen direkt auf deine Sportuhr</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Intervalle laufen auf der Uhr, du musst nichts abtippen</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>Anpassung nach deinem Feedback, wöchentlich oder zweiwöchentlich je nach Phase</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Plan in festen 12-Wochen-Blöcken mit einem klaren Ziel, nach deinem Feedback angepasst und gesteigert</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Field Test zum Start, damit Tempobereiche gemessen sind und nicht geschätzt</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>Fragen direkt an der Einheit in TrainingPeaks, Antwort innerhalb von 72 Stunden</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Einmal pro Woche Feedback per Loom-Video</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Fragen direkt an der Einheit in TrainingPeaks, Antworten mit etwas Vorlauf</span></li>
         <li class="reveal"><span class="mk">&rarr;</span><span>Alle Distanzen von 5 km bis Marathon, Hybrid-Ziele eingeschlossen</span></li>
-        <li class="reveal"><span class="mk">&rarr;</span><span>Drei Monate Mindestlaufzeit, danach monatlich kündbar</span></li>
+        <li class="reveal"><span class="mk">&rarr;</span><span>Mindestlaufzeit 6 Monate, also zwei 12-Wochen-Blöcke</span></li>
       </ul>
 
       <div class="sec-head reveal" style="margin-top:4.2rem">
         <span class="eyebrow">Was nicht drin ist</span>
         <h2>Und was du hier bewusst nicht bekommst.</h2>
-        <p class="lead" style="margin-top:1.2rem">Damit du nicht mit falschen Erwartungen startest. Genau diese Grenzen halten den Preis bei 199 &euro;.</p>
+        <p class="lead" style="margin-top:1.2rem">Damit du nicht mit falschen Erwartungen startest. Genau diese Grenzen unterscheiden das Laufcoaching vom Premium-Coaching.</p>
       </div>
       <ul class="excl">
         <li class="reveal"><b>Kein WhatsApp-Support</b><span>Die Kommunikation läuft ausschließlich über TrainingPeaks.</span></li>
-        <li class="reveal"><b>Keine Loom-Videoanalyse</b><span>Technik-Feedback per Video gibt es im Performance-Coaching.</span></li>
-        <li class="reveal"><b>Keine Antwort binnen 24 Stunden</b><span>Hier sind es 72 Stunden, und daran halte ich mich.</span></li>
+                <li class="reveal"><b>Keine feste Antwortzeit</b><span>Antworten kommen mit etwas Vorlauf, nicht innerhalb von 24 Stunden.</span></li>
         <li class="reveal"><b>Kein Assessment vor Ort</b><span>Keine Bewegungsanalyse, keine Kraftmessplatten.</span></li>
       </ul>
 
       <div class="priceblock reveal">
         <div>
-          <div class="pb-price">199 &euro; / Monat</div>
-          <div class="pb-term">Mindestlaufzeit 3 Monate, danach monatlich k&uuml;ndbar</div>
-          <p class="pb-note">Drei Monate, weil eine Anpassung im Laufen so lange braucht, bis sie messbar wird. Ob wir zusammenpassen, kl&auml;ren wir vorher in Ruhe. Kein Risiko, kein Verkaufsdruck.</p>
+          <div class="pb-price">Laufcoaching</div>
+          <div class="facts">Mindestlaufzeit 6 Monate · Komplett online · Begrenzte Plätze</div>
+          <p class="pb-note">Sechs Monate, weil eine Anpassung im Laufen Zeit braucht, bis sie messbar wird. Ob wir zusammenpassen, klären wir vorher in Ruhe. Kein Risiko, kein Verkaufsdruck.</p>
         </div>
         <div class="pb-cta">
-          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=lauf_price" target="_blank" rel="noopener">Erstgespr&auml;ch buchen <span class="ico">&#8599;</span></a>
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=lauf_price" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
           <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
         </div>
       </div>
-    </div>
+      <div class="f3 reveal"><div><b>01</b><span>Anfrage</span></div><div><b>02</b><span>Erstgespräch</span></div><div><b>03</b><span>Start</span></div></div>
+      <p class="cap-note reveal">Ich nehme nur eine begrenzte Zahl an Klienten auf. Deshalb startet jede Zusammenarbeit mit einem Erstgespräch, in dem wir beide ehrlich prüfen, ob es passt.</p>
   </section>
 
   <section class="pad" aria-label="Weitere Angebote">
@@ -704,8 +730,8 @@ section{position:relative}
       <div class="nextup">
         <article class="reveal">
           <span class="c-tag">Performance</span>
-          <h3>Functional &amp; Performance Coaching</h3>
-          <p>Volles Assessment zum Start, Loom-Video-Feedback zu deiner Technik und WhatsApp-Erreichbarkeit mit Antwort binnen 24 Stunden an Werktagen. F&uuml;r alle, die nicht nur einen Plan wollen, sondern jemanden daneben.</p>
+          <h3>Functional &amp; Performance Coaching Premium</h3>
+          <p>Volles Assessment zum Start, Feedback zu jeder Einheit, laufende Anpassung Woche für Woche und WhatsApp-Erreichbarkeit mit Antwort binnen 24 Stunden an Werktagen. F&uuml;r alle, die nicht nur einen Plan wollen, sondern jemanden daneben.</p>
           <a class="btn btn-ghost" href="performance.html">Performance-Coaching ansehen &rarr;</a>
         </article>
         <article class="reveal">
@@ -734,19 +760,19 @@ section{position:relative}
         <h2>Bevor du fragst.</h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Was kostet das Laufcoaching?</summary><p class="fa">Das Laufcoaching kostet 199 Euro im Monat. Die Mindestlaufzeit beträgt drei Monate, danach ist es monatlich kündbar. Drei Monate sind kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen überhaupt braucht, bis sie messbar wird.</p></details>
+        <details><summary>Warum steht hier kein Preis?</summary><p class="fa">Weil ich nur eine begrenzte Zahl an Läufern aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt, und du bekommst alle Konditionen. Die Mindestlaufzeit beträgt sechs Monate, also zwei Blöcke von zwölf Wochen. Das ist kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen braucht, bis sie messbar wird.</p></details>
         <details><summary>Für wen ist dieses Online-Laufcoaching?</summary><p class="fa">Für Läufer mit einem Ziel und einem vollen Alltag. Ob du auf deinen ersten Halbmarathon zugehst, seit Jahren auf derselben Zeit feststeckst oder vom 10er auf die Marathondistanz willst, spielt keine Rolle. Der Plan wird um deinen Stand herum gebaut, nicht um einen Durchschnitt.</p></details>
         <details><summary>Was ist TrainingPeaks und brauche ich ein eigenes Konto?</summary><p class="fa">TrainingPeaks ist die Plattform, über die dein Trainingsplan läuft. Du siehst jede Einheit mit Dauer, Tempo und Zweck, hakst sie ab und schreibst dein Feedback dazu. Den Zugang bekommst du über meinen Coach-Account, du musst nichts zusätzlich buchen.</p></details>
-        <details><summary>Kommen die Einheiten automatisch auf meine Garmin?</summary><p class="fa">Ja. TrainingPeaks überträgt die Einheiten auf Garmin und die meisten anderen Smartwatches. Intervalle musst du nicht abtippen. Du startest das Training auf der Uhr und sie führt dich durch die Intervalle, deine Daten laufen danach automatisch zurück.</p></details>
-        <details><summary>Ist Krafttraining für Läufer wirklich nötig?</summary><p class="fa">Zweimal pro Woche Kraft gehört bei mir fest dazu und ist im Preis enthalten. Laufen allein macht dich nicht robuster, es macht dich nur müde. Kraft ist der Teil, der die Belastung trägt, die das Laufen erzeugt. Wenn du kein Studio hast, bauen wir es so, dass es zu Hause funktioniert.</p></details>
-        <details><summary>Wie oft wird mein Trainingsplan angepasst?</summary><p class="fa">Wöchentlich oder alle zwei Wochen, je nach Phase und danach, was dein Feedback zeigt. Nicht nach Schema, sondern danach, wie dein Körper auf die letzte Woche reagiert hat.</p></details>
-        <details><summary>Wie erreiche ich dich? Gibt es WhatsApp-Support?</summary><p class="fa">Nein, kein WhatsApp. Deine Fragen schreibst du direkt an die jeweilige Einheit in TrainingPeaks, dort beantworte ich sie innerhalb von 72 Stunden. Diese klare Grenze ist der Grund, warum das Laufcoaching 199 Euro kostet und nicht so viel wie das Performance-Coaching.</p></details>
+        <details><summary>Kommen die Einheiten automatisch auf meine Sportuhr?</summary><p class="fa">Ja. Die Einheiten laufen über TrainingPeaks und kommen direkt auf deine Sportuhr. Intervalle musst du nicht abtippen. Du startest das Training auf der Uhr und sie führt dich durch die Intervalle, deine Daten laufen danach automatisch zurück.</p></details>
+        <details><summary>Ist Krafttraining für Läufer wirklich nötig?</summary><p class="fa">Zweimal pro Woche Kraft gehört bei mir fest in den Plan. Laufen allein macht dich nicht robuster, es macht dich nur müde. Kraft ist der Teil, der die Belastung trägt, die das Laufen erzeugt. Wenn du kein Studio hast, bauen wir es so, dass es zu Hause funktioniert.</p></details>
+        <details><summary>Wie oft wird mein Trainingsplan angepasst?</summary><p class="fa">Du trainierst in festen 12-Wochen-Blöcken mit einem klaren Ziel. Einmal pro Woche schaue ich mir alles an, gebe dir Feedback per Loom-Video und passe danach an und steigere. Nicht nach Schema, sondern danach, wie dein Körper auf die letzte Woche reagiert hat.</p></details>
+        <details><summary>Wie erreiche ich dich? Gibt es WhatsApp-Support?</summary><p class="fa">Nein, kein WhatsApp. Deine Fragen schreibst du direkt an die jeweilige Einheit in TrainingPeaks, dort beantworte ich sie mit etwas Vorlauf. Wer WhatsApp und engere Betreuung will, ist im Premium-Coaching richtig.</p></details>
         <details><summary>Bin ich als Laufanfänger zu früh dran?</summary><p class="fa">Nein. Wir setzen da an, wo du stehst. Wenn Gehpausen zum Aufbau gehören, stehen Gehpausen im Plan. Was nicht passiert: dass du in einen Plan gedrückt wirst, der für jemand anderen geschrieben wurde.</p></details>
         <details><summary>Brauche ich schon einen angemeldeten Wettkampf?</summary><p class="fa">Nein. Ein festes Datum macht die Planung präziser, aber du kannst auch ohne starten und dich später anmelden. Dann bauen wir erst deine Grundlage und setzen das Ziel, wenn es steht.</p></details>
         <details><summary>Kann ich mitten in meiner Vorbereitung einsteigen?</summary><p class="fa">Ja. Im Erstgespräch schauen wir, wo du stehst und was du schon gemacht hast, und bauen von dort weiter. Wir fangen nicht bei null an.</p></details>
         <details><summary>Welche Distanzen deckst du ab?</summary><p class="fa">Von 5 und 10 Kilometern über den Halbmarathon bis zum Marathon. Auch Hybrid-Ziele wie Hyrox lassen sich abbilden, weil Kraft ohnehin im Plan steht.</p></details>
         <details><summary>Ich habe Schmerzen beim Laufen. Passt das hier?</summary><p class="fa">Dann ist das hier der falsche Einstieg. Wenn Schmerz das eigentliche Thema ist, gehört zuerst eine Ursachenanalyse dazu, und die gibt es im Rehab-Coaching mit vollem Assessment. Sag es mir im Erstgespräch, dann sortieren wir das ehrlich.</p></details>
-        <details><summary>Was ist der Unterschied zum Performance-Coaching?</summary><p class="fa">Im Performance-Coaching bekommst du ein volles Assessment zum Start, Loom-Video-Feedback zu deiner Technik und WhatsApp-Erreichbarkeit mit Antwort binnen 24 Stunden an Werktagen. Hier bekommst du denselben individuell geschriebenen Plan, aber die Kommunikation läuft ausschließlich über TrainingPeaks und ohne Videoanalyse.</p></details>
+        <details><summary>Was ist der Unterschied zum Premium-Coaching?</summary><p class="fa">Im Premium-Coaching bekommst du ein volles Assessment zum Start, Feedback zu jeder Einheit, laufende Anpassung Woche für Woche und WhatsApp-Erreichbarkeit mit Antwort binnen 24 Stunden an Werktagen. Im Laufcoaching bekommst du ebenfalls einen individuell geschriebenen Plan, in festen 12-Wochen-Blöcken, mit Feedback einmal pro Woche per Loom-Video. Die Kommunikation läuft über TrainingPeaks.</p></details>
       </div>
     </div>
   </section>
@@ -757,7 +783,7 @@ section{position:relative}
       <h2 class="reveal">Bereit f&uuml;r eine neue Bestzeit?</h2>
       <p class="lead reveal">Buch dir ein kostenloses Erstgespr&auml;ch. 30 Minuten, ehrlich und ohne Verkaufsmasche.</p>
       <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=lauf_final" target="_blank" rel="noopener">Erstgespr&auml;ch buchen <span class="ico">&#8599;</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=lauf_final" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
         <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
       </div>
       <p class="micro reveal">30 Min &middot; unverbindlich &middot; online</p>

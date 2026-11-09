@@ -340,6 +340,37 @@ section{position:relative}
   .mobile-menu .mm-label:first-child{margin-top:0}
   .mobile-menu .nb{font-size:0.62rem}
 }
+
+/* umbau 11/2026: vergleich, ablauf, kapazitaet */
+.pk{margin-top:2.6rem;border:1px solid var(--line)}
+.pk-row{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pk-row:first-child{border-top:0}
+.pk-row>div{padding:1rem 1.25rem}
+.pk-k{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim);align-self:center}
+.pk-v{color:var(--bone);font-size:1rem;line-height:1.45}
+.pk-v.pr{background:var(--ink-2)}
+.pk-head .pk-v{padding-top:1.5rem;padding-bottom:1.3rem}
+.pk-name{display:block;font-family:'Archivo';font-weight:900;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:1}
+.pk-sub{display:block;margin-top:0.55rem;color:var(--bone-dim);font-size:0.92rem}
+.pk-head .pr{border-top:2px solid var(--red)}
+.pk-foot .pk-v{padding-top:1.3rem;padding-bottom:1.5rem}
+.pk-foot .btn{width:100%;justify-content:center}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.f3>div{background:var(--ink);padding:1.1rem 1.25rem}
+.f3 b{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;color:var(--red);margin-bottom:0.35rem}
+.f3 span{font-family:'Archivo';font-weight:900;font-size:1.15rem;text-transform:uppercase;color:var(--bone)}
+.cap-note{color:var(--bone-dim);margin-top:1.2rem;max-width:72ch;line-height:1.65}
+.facts{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.7rem;line-height:1.7}
+@media (max-width:760px){
+  .pk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pk-k{grid-column:1/-1;padding-bottom:0!important;padding-top:1rem!important}
+  .pk-head .pk-k,.pk-foot .pk-k{display:none}
+  .pk-row>div{padding:0.75rem 0.9rem}
+  .pk-v{font-size:0.95rem}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v.pr{background:transparent}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v{padding-top:0.35rem}
+}
+@media (max-width:560px){.f3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json">
 {
@@ -347,8 +378,7 @@ section{position:relative}
   "serviceType":"Rehab Coaching",
   "provider":{"@type":"Person","name":"Tayfun Ertural"},
   "areaServed":"DACH",
-  "description":"Rehab-Coaching mit Wissenschaft und Biomechanik. Individueller, reverse engineerter Plan zurück zum Sport.",
-  "offers":{"@type":"AggregateOffer","lowPrice":"600","highPrice":"900","priceCurrency":"EUR","offerCount":"3","description":"pro Monat, ab 3 Monate Laufzeit"}
+  "description":"Rehab-Coaching mit Wissenschaft und Biomechanik. Individueller, reverse engineerter Plan zurück zum Sport."
 }
 </script>
 <script type="application/ld+json">
@@ -421,7 +451,7 @@ section{position:relative}
       <h1>Zurück zum Sport. Mit einem Plan, der rückwärts von deinem Ziel gebaut ist.</h1>
       <p class="sublead">Wissenschaft und Biomechanik statt Raten und Schonen. Wir definieren dein Ziel und arbeiten uns dorthin zurück.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=rehab_hero" target="_blank" rel="noopener">Erstgespräch buchen <span class="ico">↗</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=rehab_hero" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
         <a class="btn btn-ghost" href="#ablauf">So läuft es ab</a>
       </div>
     </div>
@@ -482,28 +512,20 @@ section{position:relative}
 
       <div class="tiers">
         <article class="tier reveal">
-          <div class="tprice">600 € <small>/ Monat</small></div>
-          <div class="tsub">1x PT-Session pro Monat</div>
-          <p>Eine persönliche Session pro Monat, bis zu 1,5 Stunden. Online oder vor Ort.</p>
+          <div class="tprice">1× <small>PT-Session pro Monat</small></div>
+                    <p>Eine persönliche Session pro Monat, bis zu 1,5 Stunden. Online oder vor Ort.</p>
           <div class="tterm">Ab 3 Monate Laufzeit</div>
         </article>
         <article class="tier reveal">
-          <div class="tprice">700 € <small>/ Monat</small></div>
-          <div class="tsub">2x PT-Session pro Monat</div>
-          <p>Zwei persönliche Sessions pro Monat, jeweils bis zu 1,5 Stunden. Online oder vor Ort.</p>
+          <div class="tprice">2× <small>PT-Session pro Monat</small></div>
+                    <p>Zwei persönliche Sessions pro Monat, jeweils bis zu 1,5 Stunden. Online oder vor Ort.</p>
           <div class="tterm">Ab 3 Monate Laufzeit</div>
         </article>
         <article class="tier reveal">
-          <div class="tprice">900 € <small>/ Monat</small></div>
-          <div class="tsub">4x PT-Session pro Monat</div>
-          <p>Vier persönliche Sessions pro Monat, jeweils bis zu 1,5 Stunden. Online oder vor Ort. Für alle, die eng begleitet werden wollen.</p>
+          <div class="tprice">4× <small>PT-Session pro Monat</small></div>
+                    <p>Vier persönliche Sessions pro Monat, jeweils bis zu 1,5 Stunden. Online oder vor Ort. Für alle, die eng begleitet werden wollen.</p>
           <div class="tterm">Ab 3 Monate Laufzeit</div>
         </article>
-      </div>
-
-      <div class="saver reveal">
-        <span class="s-big">Im Paket zahlst du rund 100 € pro Session</span>
-        <span class="s-sub">Einzeln kostet Personal Training 200 € pro Stunde</span>
       </div>
 
       <div class="priceblock reveal">
@@ -512,10 +534,12 @@ section{position:relative}
           <p class="pb-note">Rehab ist die intensivste Art, mit mir zu arbeiten: persönliche Sessions, schnellere Anpassung, engere Begleitung. Welche Stufe für dich passt, klären wir ehrlich im Erstgespräch, ohne Verkaufsdruck.</p>
         </div>
         <div class="pb-cta">
-          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=rehab_price" target="_blank" rel="noopener">Erstgespräch buchen <span class="ico">↗</span></a>
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=rehab_price" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
           <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
         </div>
       </div>
+      <div class="f3 reveal"><div><b>01</b><span>Anfrage</span></div><div><b>02</b><span>Erstgespräch</span></div><div><b>03</b><span>Start</span></div></div>
+      <p class="cap-note reveal">Ich nehme nur eine begrenzte Zahl an Klienten auf. Deshalb startet jede Zusammenarbeit mit einem Erstgespräch, in dem wir beide ehrlich prüfen, ob es passt.</p>
 
       <div class="ptblock reveal">
         <div>
@@ -635,7 +659,7 @@ section{position:relative}
       <h2 class="reveal">Bereit, die Ursache zu finden?</h2>
       <p class="lead reveal">Buch dir ein kostenloses Erstgespräch. 30 Minuten, in denen wir ehrlich draufschauen, wo du stehst.</p>
       <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=rehab_final" target="_blank" rel="noopener">Erstgespräch buchen <span class="ico">↗</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=rehab_final" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
         <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
       </div>
       <p class="micro reveal">30 Min · unverbindlich · online</p>

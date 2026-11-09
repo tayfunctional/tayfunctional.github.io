@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Functional & Performance Coaching aus Ingolstadt | Tayfunctional</title>
-<meta name="description" content="Individuelles Functional- und Performance-Coaching mit Tayfun Ertural. Start mit vollem Assessment und Bewegungsanalyse, vor Ort mit Kraftmessplatten. Training über eine App, Video-Feedback, WhatsApp-Support. Erstgespräch buchen.">
+<meta name="description" content="Functional &amp; Performance Coaching mit Tayfun Ertural, in zwei Varianten: Standard mit Assessment-Woche in der App und festen 12-Wochen-Blöcken, Premium mit vollem Assessment, laufender Anpassung und WhatsApp. Einstieg über ein Erstgespräch.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://www.tayfunctional.de/performance.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -342,6 +342,37 @@ section{position:relative}
   .mobile-menu .mm-label:first-child{margin-top:0}
   .mobile-menu .nb{font-size:0.62rem}
 }
+
+/* umbau 11/2026: vergleich, ablauf, kapazitaet */
+.pk{margin-top:2.6rem;border:1px solid var(--line)}
+.pk-row{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pk-row:first-child{border-top:0}
+.pk-row>div{padding:1rem 1.25rem}
+.pk-k{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim);align-self:center}
+.pk-v{color:var(--bone);font-size:1rem;line-height:1.45}
+.pk-v.pr{background:var(--ink-2)}
+.pk-head .pk-v{padding-top:1.5rem;padding-bottom:1.3rem}
+.pk-name{display:block;font-family:'Archivo';font-weight:900;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:1}
+.pk-sub{display:block;margin-top:0.55rem;color:var(--bone-dim);font-size:0.92rem}
+.pk-head .pr{border-top:2px solid var(--red)}
+.pk-foot .pk-v{padding-top:1.3rem;padding-bottom:1.5rem}
+.pk-foot .btn{width:100%;justify-content:center}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+.f3>div{background:var(--ink);padding:1.1rem 1.25rem}
+.f3 b{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;color:var(--red);margin-bottom:0.35rem}
+.f3 span{font-family:'Archivo';font-weight:900;font-size:1.15rem;text-transform:uppercase;color:var(--bone)}
+.cap-note{color:var(--bone-dim);margin-top:1.2rem;max-width:72ch;line-height:1.65}
+.facts{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.7rem;line-height:1.7}
+@media (max-width:760px){
+  .pk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pk-k{grid-column:1/-1;padding-bottom:0!important;padding-top:1rem!important}
+  .pk-head .pk-k,.pk-foot .pk-k{display:none}
+  .pk-row>div{padding:0.75rem 0.9rem}
+  .pk-v{font-size:0.95rem}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v.pr{background:transparent}
+  .pk-row:not(.pk-head):not(.pk-foot) .pk-v{padding-top:0.35rem}
+}
+@media (max-width:560px){.f3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json">
 {
@@ -349,25 +380,87 @@ section{position:relative}
   "serviceType":"Functional & Performance Coaching",
   "provider":{"@type":"Person","name":"Tayfun Ertural"},
   "areaServed":"DACH",
-  "description":"Individuelles Functional- und Performance-Coaching über eine App mit Video-Feedback und WhatsApp-Support.",
-  "offers":{"@type":"Offer","price":"450","priceCurrency":"EUR","description":"pro Monat, ab 6 Monate Laufzeit; alternativ 5000 EUR als Einmalzahlung pro Jahr"}
+  "description":"Individuelles Functional- und Performance-Coaching über eine App mit Video-Feedback und WhatsApp-Support."
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org","@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Über welche App läuft das?","acceptedAnswer":{"@type":"Answer","text":"Du bekommst deinen Plan strukturiert über eine App, in der du jede Einheit siehst, abhakst und deine Gewichte und Zeiten festhältst. Das ist TrainHeroic. Wichtig ist nicht das Tool, sondern was drinsteht."}},
-    {"@type":"Question","name":"Wie viel Zeit muss ich pro Woche einplanen?","acceptedAnswer":{"@type":"Answer","text":"Das richtet sich nach deinem Ziel und deinem Alltag. Drei bis sechs Einheiten pro Woche sind der Rahmen, den Umfang legen wir gemeinsam so fest, dass er in dein Leben passt und nicht daneben."}},
-    {"@type":"Question","name":"Bin ich zu unfit, um damit anzufangen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Ich baue das Training auf deinem aktuellen Stand auf, nicht auf einem Idealbild. Egal ob du seit Jahren raus bist oder schon trainierst, wir starten da, wo du wirklich stehst."}},
-    {"@type":"Question","name":"Werde ich am Anfang allein gelassen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Vor der ersten Einheit gehen wir gemeinsam durch das Setup: App einrichten, RPE und Belastungssteuerung erklaeren, Videoaufnahme zeigen. Das gilt online genauso wie vor Ort."}},
-    {"@type":"Question","name":"Wie schnell bekomme ich eine Antwort?","acceptedAnswer":{"@type":"Answer","text":"Werktags innerhalb von 24 Stunden, am Wochenende innerhalb von 48 Stunden."}},
-    {"@type":"Question","name":"Und wenn ich Schmerzen oder eine alte Verletzung habe?","acceptedAnswer":{"@type":"Answer","text":"Dann schauen wir uns das zuerst an. Wenn Schmerz das eigentliche Thema ist, ist mein Rehab-Coaching oft der bessere Startpunkt. Im Erstgespräch finden wir heraus, was für dich passt."}}
-  ,
-    {"@type":"Question","name":"Warum kostet das mehr als andere Online-Angebote?","acceptedAnswer":{"@type":"Answer","text":"Weil mehr drinsteckt. Viele Anbieter arbeiten mit vorstrukturierten Programmen, die in festen Abständen angepasst werden. Bei mir wird deine Woche jede Woche neu entschieden, auf Basis deines Feedbacks, in einem Phasenplan, der dir gehört. Was günstiger ist, ist meistens auch weniger eng begleitet. Ob sich das für dich lohnt, klären wir ehrlich im Erstgespräch."}}
-  ,
-    {"@type":"Question","name":"Ist das dasselbe wie Hybrid-Coaching?","acceptedAnswer":{"@type":"Answer","text":"Im Kern ja. Was viele Hybrid-Coaching nennen, heißt bei mir Functional & Performance Coaching: Kraft und Ausdauer in einem Plan statt zwei Programme, die nebeneinander herlaufen und sich gegenseitig ausbremsen. Wenn du einen Hybrid-Coach in Ingolstadt suchst, bist du hier richtig. Wir starten mit einem vollen Assessment, vor Ort mit Kraftmessplatten oder online, und bauen dein Training danach auf dein Ziel."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Über welche App läuft das?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Du bekommst deinen Plan strukturiert über eine App, in der du jede Einheit siehst, abhakst und deine Gewichte und Zeiten festhältst. Das ist TrainHeroic. Wichtig ist nicht das Tool, sondern was drinsteht."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie viel Zeit muss ich pro Woche einplanen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Das richtet sich nach deinem Ziel und deinem Alltag. Drei bis sechs Einheiten pro Woche sind der Rahmen, den Umfang legen wir gemeinsam so fest, dass er in dein Leben passt und nicht daneben."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bin ich zu unfit, um damit anzufangen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Ich baue das Training auf deinem aktuellen Stand auf, nicht auf einem Idealbild. Egal ob du seit Jahren raus bist oder schon trainierst, wir starten da, wo du wirklich stehst."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Werde ich am Anfang allein gelassen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Im Premium gehen wir vor der ersten Einheit gemeinsam durch das Setup: App einrichten, RPE und Belastungssteuerung erklären, Videoaufnahme zeigen. Das mache ich bei Online-Kunden genauso wie vor Ort. Im Standard richtest du die App selbst ein, mit meinen Erklärvideos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie schnell bekomme ich eine Antwort?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Im Premium werktags innerhalb von 24 Stunden, am Wochenende innerhalb von 48 Stunden, per App oder WhatsApp. Im Standard läuft die Kommunikation über die App, Antworten kommen mit etwas Vorlauf."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Und wenn ich Schmerzen oder eine alte Verletzung habe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dann schauen wir uns das zuerst an. Wenn Schmerz das eigentliche Thema ist, ist mein Rehab-Coaching oder der 90-Tage Rücken-Reset oft der bessere Startpunkt. Im Erstgespräch finden wir heraus, was für dich passt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Standard oder Premium: Was ist der Unterschied?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Der Unterschied liegt darin, wie eng ich dich begleite. Im Standard startest du mit einer Assessment-Woche in der App, trainierst in festen 12-Wochen-Blöcken und bekommst einmal pro Woche Feedback per Loom-Video zu ein bis zwei Lifts. Die Kommunikation läuft nur über die App. Im Premium startest du mit einem vollen Assessment vor Ort oder online, ich lese die Kommentare zu jeder Einheit, passe Woche für Woche an, und du erreichst mich auch per WhatsApp. Welches Paket zu dir passt, klären wir im Erstgespräch."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Warum stehen hier keine Preise?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weil ich nur eine begrenzte Zahl an Klienten aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt und welches Paket für dich Sinn ergibt, und du bekommst alle Konditionen. Ohne Verkaufsdruck."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ist das dasselbe wie Hybrid-Coaching?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Im Kern ja. Was viele Hybrid-Coaching nennen, heißt bei mir Functional & Performance Coaching: Kraft und Ausdauer in einem Plan statt zwei Programme, die nebeneinander herlaufen und sich gegenseitig ausbremsen. Wenn du einen Hybrid-Coach in Ingolstadt suchst, bist du hier richtig. Im Premium starten wir mit einem vollen Assessment, vor Ort mit Kraftmessplatten oder online, im Standard mit einer Assessment-Woche in der App. Danach bauen wir dein Training auf dein Ziel."
+   }
+  }
+ ]
 }
 </script>
 
@@ -422,12 +515,34 @@ section{position:relative}
     <div class="subhero-inner wrap">
       <p class="crumb"><a href="index.html">Start</a> <span class="sep">/</span> Performance</p>
       <span class="eyebrow" style="margin-top:1rem">Functional &amp; Performance Coaching</span>
-      <h1>Wieder in echte Leistung. Nicht in den nächsten Standardplan.</h1>
-      <p class="sublead">Individuelles Coaching für alle, die Fortschritt wollen statt Beschäftigung. Gebaut auf deinen Körper, deinen Alltag und dein Ziel.</p>
+      <h1>Wieder in echte Leistung. Nicht in den nächsten Plan von der Stange.</h1>
+      <p class="sublead">Individuelles Coaching für alle, die Fortschritt wollen statt Beschäftigung. Gebaut auf deinen Körper, deinen Alltag und dein Ziel. In zwei Varianten: Standard und Premium.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_hero" target="_blank" rel="noopener">Erstgespräch buchen <span class="ico">↗</span></a>
-        <a class="btn btn-ghost" href="#ablauf">So läuft es ab</a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_hero" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
+        <a class="btn btn-ghost" href="#vergleich">Standard oder Premium</a>
       </div>
+    </div>
+  </section>
+
+  <section class="pad" id="vergleich" aria-label="Standard und Premium im Vergleich">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Zwei Varianten</span>
+        <h2>Standard oder Premium.</h2>
+        <p class="lead" style="margin-top:1.2rem">Beide Pakete sind individuell für dich geschrieben. Der Unterschied liegt darin, wie eng ich dich begleite.</p>
+      </div>
+      <div class="pk reveal" role="table" aria-label="Vergleich Standard und Premium">
+        <div class="pk-row pk-head" role="row"><div class="pk-k" role="columnheader"></div><div class="pk-v" role="columnheader"><span class="pk-name">Standard</span><span class="pk-sub">Individueller Plan in festen 12-Wochen-Blöcken</span></div><div class="pk-v pr" role="columnheader"><span class="pk-name">Premium</span><span class="pk-sub">Laufende Betreuung, Woche für Woche</span></div></div>
+        <div class="pk-row" role="row"><div class="pk-k" role="rowheader">Assessment</div><div class="pk-v" role="cell">Assessment-Woche in der App</div><div class="pk-v pr" role="cell">Volles Assessment, vor Ort oder online</div></div>
+        <div class="pk-row" role="row"><div class="pk-k" role="rowheader">Anpassung</div><div class="pk-v" role="cell">Feste 12-Wochen-Blöcke</div><div class="pk-v pr" role="cell">Laufend, Woche für Woche</div></div>
+        <div class="pk-row" role="row"><div class="pk-k" role="rowheader">Feedback</div><div class="pk-v" role="cell">Einmal pro Woche</div><div class="pk-v pr" role="cell">Zu jeder Einheit</div></div>
+        <div class="pk-row" role="row"><div class="pk-k" role="rowheader">Kommunikation</div><div class="pk-v" role="cell">Nur App, mit Vorlauf</div><div class="pk-v pr" role="cell">App und WhatsApp</div></div>
+        <div class="pk-row" role="row"><div class="pk-k" role="rowheader">Mindestlaufzeit</div><div class="pk-v" role="cell">6 Monate</div><div class="pk-v pr" role="cell">3 Monate</div></div>
+        <div class="pk-row" role="row"><div class="pk-k" role="rowheader">Jahrespaket</div><div class="pk-v" role="cell">Nein</div><div class="pk-v pr" role="cell">Ja</div></div>
+        <div class="pk-row pk-foot" role="row"><div class="pk-k" role="cell"></div><div class="pk-v" role="cell"><a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_standard" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a></div><div class="pk-v pr" role="cell"><a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_premium" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a></div></div>
+      </div>
+      <div class="f3 reveal"><div><b>01</b><span>Anfrage</span></div><div><b>02</b><span>Erstgespräch</span></div><div><b>03</b><span>Start</span></div></div>
+      <p class="cap-note reveal">Ich nehme nur eine begrenzte Zahl an Klienten auf. Deshalb startet jede Zusammenarbeit mit einem Erstgespräch, in dem wir beide ehrlich prüfen, ob es passt.</p>
     </div>
   </section>
 
@@ -436,7 +551,7 @@ section{position:relative}
       <div class="prose reveal">
         <span class="eyebrow" style="margin-bottom:1.2rem">Worum es geht</span>
         <p>Die meisten Pläne sind kopiert. Gleiches Programm für den 25-Jährigen wie für den, der nach zehn Jahren zurückkommt. Kein Wunder, dass es nicht hält.</p>
-        <p>Bei mir bekommst du keinen Plan von der Stange. Am Anfang steht immer ein Assessment: eine volle Bewegungsanalyse, damit ich sehe, wie dein Körper wirklich arbeitet und wo er ausweicht. Erst danach entsteht dein Training. Drei bis sechs Einheiten pro Woche über eine App, mit Video-Feedback zu deiner Technik und direktem Draht, wenn es hakt.</p>
+        <p>Bei mir bekommst du keinen Plan von der Stange. Am Anfang steht immer ein Assessment, damit ich sehe, wie dein Körper wirklich arbeitet und wo er ausweicht: im Premium eine volle Bewegungsanalyse vor Ort oder online, im Standard eine Assessment-Woche direkt in der App. Erst danach entsteht dein Training. Drei bis sechs Einheiten pro Woche über eine App, mit Video-Feedback zu deiner Technik.</p>
         <p>Egal ob Hyrox, Laufen, Gewichtheben und CrossFit oder Kampfsport: Dein Training wird auf deinen Sport gebaut, mit den Anforderungen, die er wirklich stellt.</p>
         <p>Das Ziel ist nicht, dich müde zu machen. Das Ziel ist, dich besser zu machen. Stärker, belastbarer, und ohne dass dich ständig irgendein Zwicken ausbremst.</p>
       </div>
@@ -446,10 +561,40 @@ section{position:relative}
     </div>
   </section>
 
-  <section class="pad befunde" id="ablauf" aria-label="Ablauf">
+  <section class="pad befunde" id="standard" aria-label="Standard im Detail">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Der Ablauf</span>
+        <span class="eyebrow">Standard im Detail</span>
+        <h2>Klare Blöcke. Wöchentliches Feedback.</h2>
+      </div>
+      <ul class="includes">
+        <li class="reveal"><span class="mk">→</span><span>Assessment-Woche direkt in der App, ohne Termin vor Ort und ohne Kraftmessplatten</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Onboarding selbstständig, mit meinen Erklärvideos</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Individueller Plan in festen 12-Wochen-Blöcken, jeweils mit einem festen Ziel</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Alle drei Monate besprechen wir gemeinsam den nächsten Block</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Einmal pro Woche Feedback: Ich schaue mir am Ende der Woche alles an und gebe per Loom-Video Feedback zu ein bis zwei Lifts</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Danach wird angepasst und gesteigert</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Kommunikation über die App, Antworten mit etwas Vorlauf</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Mindestlaufzeit 6 Monate, also zwei 12-Wochen-Blöcke</span></li>
+      </ul>
+      <div class="priceblock reveal">
+        <div>
+          <div class="pb-price">Standard</div>
+          <div class="facts">Mindestlaufzeit 6 Monate · Begrenzte Plätze</div>
+          <p class="pb-note">Ob wir zusammenpassen, klären wir vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
+        </div>
+        <div class="pb-cta">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_standard_detail" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="ablauf" aria-label="Ablauf">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Premium im Detail · Der Ablauf</span>
         <h2>In fünf Schritten zu deinem Training.</h2>
       </div>
       <div class="steps">
@@ -459,13 +604,14 @@ section{position:relative}
         <div class="step reveal"><span class="sn">04</span><div><h3>Umsetzen mit Feedback</h3><p>Du trainierst, ich schaue drauf. Loom-Video-Feedback zu deiner Technik und WhatsApp-Support, wenn es drauf ankommt. So bleibt die Ausführung sauber.</p></div></div>
         <div class="step reveal"><span class="sn">05</span><div><h3>Anpassen und steigern</h3><p>Dein Plan wächst mit dir. Wir steigern, wenn du bereit bist, und passen an, wenn das Leben dazwischenkommt. Fortschritt statt Stillstand.</p></div></div>
       </div>
+      <p class="cap-note reveal">Im Standard richtest du die App selbst ein, mit meinen Erklärvideos, und startest mit einer Assessment-Woche direkt in der App. Danach trainierst du in festen 12-Wochen-Blöcken mit Feedback einmal pro Woche.</p>
     </div>
   </section>
 
   <section class="pad">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Was drin ist</span>
+        <span class="eyebrow">Was im Premium drin ist</span>
         <h2>Alles, was du brauchst. Nichts, was du nicht brauchst.</h2>
       </div>
       <ul class="includes">
@@ -480,40 +626,30 @@ section{position:relative}
         <li class="reveal"><span class="mk">→</span><span>Hydration- und Supplement-Protokoll auf Wunsch</span></li>
         <li class="reveal"><span class="mk">→</span><span>Ernährung als Gewohnheiten aufgebaut, nicht als Plan zum Abarbeiten</span></li>
         <li class="reveal"><span class="mk">→</span><span>Blutwerte gemeinsam eingeordnet: was sie für Training und Ernährung bedeuten. Keine Diagnose, die bleibt beim Arzt</span></li>
-        <li class="reveal"><span class="mk">→</span><span>Kein Standardprogramm, alles auf dich gebaut</span></li>
+        <li class="reveal"><span class="mk">→</span><span>Kein Programm von der Stange, alles auf dich gebaut</span></li>
         <li class="reveal"><span class="mk">→</span><span>Laufende Anpassung an Fortschritt und Alltag</span></li>
         <li class="reveal"><span class="mk">→</span><span>Ein Coach, der nachhakt statt nur Pläne schickt</span></li>
       </ul>
 
-      <div class="pricenote reveal">
-        <span class="pn-tag">Preisänderung zum 1. Januar 2027</span>
-        <p>Ab Januar bin ich umsatzsteuerpflichtig. Das Functional &amp; Performance Coaching steigt deshalb von 450 auf 490 € im Monat. Wer vorher startet, behält seinen Preis.</p>
-      </div>
-      <div class="saver reveal">
-        <span class="s-big">Spar dir 400 €, wenn du das Jahrespaket nimmst</span>
-        <span class="s-sub">Einmalig 5.000 € statt 12x 450 €</span>
-      </div>
-
       <div class="priceblock reveal">
         <div>
-          <div class="pb-price">450 € / Monat</div>
-          <div class="pb-term">Ab 6 Monate Laufzeit, danach monatlich kündbar</div>
-          <p class="pb-note">Oder einmalig 5.000 € für ein volles Jahr. Ob wir zusammenpassen, klären wir vorher in Ruhe. Kein Risiko, kein Verkaufsdruck.</p>
+          <div class="pb-price">Premium</div>
+          <div class="facts">Mindestlaufzeit 3 Monate · Jahrespaket möglich · Begrenzte Plätze</div>
+          <p class="pb-note">Ob wir zusammenpassen, klären wir vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
         </div>
         <div class="pb-cta">
-          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_price" target="_blank" rel="noopener">Erstgespräch buchen <span class="ico">↗</span></a>
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_price" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
           <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
         </div>
       </div>
-    </div>
   </section>
 
     <section class="pad" aria-label="So arbeite ich">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">So arbeite ich</span>
+        <span class="eyebrow">So arbeite ich im Premium</span>
         <h2>Individuell schreiben alle. Hier steht, was es heißt.</h2>
-        <p class="lead" style="margin-top:1.2rem">Das Wort kostet nichts. Was zählt, ist wie oft dein Training neu entschieden wird und worauf. Der Unterschied liegt in der Tiefe, nicht im Wort. Genau deshalb kostet das Coaching mehr als ein Standardplan.</p>
+        <p class="lead" style="margin-top:1.2rem">Das Wort kostet nichts. Was zählt, ist wie oft dein Training neu entschieden wird und worauf. Der Unterschied liegt in der Tiefe, nicht im Wort. Genau das ist der Unterschied zu einem Plan von der Stange.</p>
       </div>
       <div class="care-grid c4">
         <article class="care reveal">
@@ -543,12 +679,12 @@ section{position:relative}
       </div>
       <div class="meth-cmp reveal">
         <span class="eyebrow">Zum Einordnen</span>
-        <h3>Warum das hier mehr kostet.</h3>
+        <h3>Premium im Vergleich zu üblichem Online-Coaching.</h3>
         <div class="cmp">
           <div class="cmp-row cmp-head">
             <div></div>
             <div class="c-them">Übliches Online-Coaching</div>
-            <div class="c-us">Tayfunctional</div>
+            <div class="c-us">Premium</div>
           </div>
         <div class="cmp-row">
           <div class="cmp-k">Anpassung</div>
@@ -584,7 +720,7 @@ section{position:relative}
 <section class="pad" aria-label="Betreuung">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Die Betreuung</span>
+        <span class="eyebrow">Die Betreuung im Premium</span>
         <h2>Du bekommst nicht nur einen Plan.</h2>
         <p class="lead" style="margin-top:1.2rem">Ein Plan allein verändert nichts. Was zählt, ist was zwischen den Einheiten passiert.</p>
       </div>
@@ -616,7 +752,7 @@ section{position:relative}
       <div class="sec-head reveal">
         <span class="eyebrow">Wenn du es brauchst</span>
         <h2>Training ist nicht alles.</h2>
-        <p class="lead" style="margin-top:1.2rem">Nicht jeder braucht jeden dieser Bausteine. Wer ihn braucht, bekommt ihn ohne Aufpreis.</p>
+        <p class="lead" style="margin-top:1.2rem">Nicht jeder braucht jeden dieser Bausteine. Im Premium bekommt ihn, wer ihn braucht, ohne Aufpreis.</p>
       </div>
       <div class="care-grid">
         <article class="care reveal">
@@ -660,11 +796,12 @@ section{position:relative}
         <details><summary>Über welche App läuft das?</summary><p class="fa">Du bekommst deinen Plan strukturiert über eine App, in der du jede Einheit siehst, abhakst und deine Gewichte und Zeiten festhältst. Das ist TrainHeroic. Wichtig ist nicht das Tool, sondern was drinsteht.</p></details>
         <details><summary>Wie viel Zeit muss ich pro Woche einplanen?</summary><p class="fa">Das richtet sich nach deinem Ziel und deinem Alltag. Drei bis sechs Einheiten pro Woche sind der Rahmen, den Umfang legen wir gemeinsam so fest, dass er in dein Leben passt und nicht daneben.</p></details>
         <details><summary>Bin ich zu unfit, um damit anzufangen?</summary><p class="fa">Nein. Ich baue das Training auf deinem aktuellen Stand auf, nicht auf einem Idealbild. Egal ob du seit Jahren raus bist oder schon trainierst, wir starten da, wo du wirklich stehst.</p></details>
-        <details><summary>Werde ich am Anfang allein gelassen?</summary><p class="fa">Nein. Vor der ersten Einheit gehen wir gemeinsam durch das Setup: App einrichten, RPE und Belastungssteuerung erklären, Videoaufnahme zeigen. Das mache ich bei Online-Kunden genauso wie vor Ort. Du startest erst, wenn du weißt, wie alles läuft.</p></details>
-        <details><summary>Wie schnell bekomme ich eine Antwort?</summary><p class="fa">Werktags innerhalb von 24 Stunden, am Wochenende innerhalb von 48 Stunden. Du sitzt also nie tagelang auf einer Frage fest.</p></details>
-        <details><summary>Und wenn ich Schmerzen oder eine alte Verletzung habe?</summary><p class="fa">Dann schauen wir uns das zuerst an. Wenn Schmerz das eigentliche Thema ist, ist mein <a href="rehab.html">Rehab-Coaching</a> <a href="ruecken-reset.html">90-Tage Rücken-Reset</a> <a href="ruecken-reset.html">90-Tage Rücken-Reset</a> oft der bessere Startpunkt. Im Erstgespräch finden wir heraus, was für dich passt.</p></details>
-              <details><summary>Warum kostet das mehr als andere Online-Angebote?</summary><p class="fa">Weil mehr drinsteckt. Viele Anbieter arbeiten mit vorstrukturierten Programmen, die in festen Abständen angepasst werden. Bei mir wird deine Woche jede Woche neu entschieden, auf Basis deines Feedbacks, in einem Phasenplan, der dir gehört. Was günstiger ist, ist meistens auch weniger eng begleitet. Ob sich das für dich lohnt, klären wir ehrlich im Erstgespräch.</p></details>
-        <details><summary>Ist das dasselbe wie Hybrid-Coaching?</summary><p class="fa">Im Kern ja. Was viele Hybrid-Coaching nennen, heißt bei mir Functional &amp; Performance Coaching: Kraft und Ausdauer in einem Plan statt zwei Programme, die nebeneinander herlaufen und sich gegenseitig ausbremsen. Wenn du einen Hybrid-Coach in Ingolstadt suchst, bist du hier richtig. Wir starten mit einem vollen Assessment, vor Ort mit Kraftmessplatten oder online, und bauen dein Training danach auf dein Ziel.</p></details>
+        <details><summary>Werde ich am Anfang allein gelassen?</summary><p class="fa">Nein. Im Premium gehen wir vor der ersten Einheit gemeinsam durch das Setup: App einrichten, RPE und Belastungssteuerung erklären, Videoaufnahme zeigen. Das mache ich bei Online-Kunden genauso wie vor Ort. Im Standard richtest du die App selbst ein, mit meinen Erklärvideos.</p></details>
+        <details><summary>Wie schnell bekomme ich eine Antwort?</summary><p class="fa">Im Premium werktags innerhalb von 24 Stunden, am Wochenende innerhalb von 48 Stunden, per App oder WhatsApp. Im Standard läuft die Kommunikation über die App, Antworten kommen mit etwas Vorlauf.</p></details>
+        <details><summary>Und wenn ich Schmerzen oder eine alte Verletzung habe?</summary><p class="fa">Dann schauen wir uns das zuerst an. Wenn Schmerz das eigentliche Thema ist, ist mein <a href="rehab.html">Rehab-Coaching</a> oder der <a href="ruecken-reset.html">90-Tage Rücken-Reset</a> oft der bessere Startpunkt. Im Erstgespräch finden wir heraus, was für dich passt.</p></details>
+        <details><summary>Standard oder Premium: Was ist der Unterschied?</summary><p class="fa">Der Unterschied liegt darin, wie eng ich dich begleite. Im Standard startest du mit einer Assessment-Woche in der App, trainierst in festen 12-Wochen-Blöcken und bekommst einmal pro Woche Feedback per Loom-Video zu ein bis zwei Lifts. Die Kommunikation läuft nur über die App. Im Premium startest du mit einem vollen Assessment vor Ort oder online, ich lese die Kommentare zu jeder Einheit, passe Woche für Woche an, und du erreichst mich auch per WhatsApp. Welches Paket zu dir passt, klären wir im Erstgespräch.</p></details>
+        <details><summary>Warum stehen hier keine Preise?</summary><p class="fa">Weil ich nur eine begrenzte Zahl an Klienten aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt und welches Paket für dich Sinn ergibt, und du bekommst alle Konditionen. Ohne Verkaufsdruck.</p></details>
+        <details><summary>Ist das dasselbe wie Hybrid-Coaching?</summary><p class="fa">Im Kern ja. Was viele Hybrid-Coaching nennen, heißt bei mir Functional &amp; Performance Coaching: Kraft und Ausdauer in einem Plan statt zwei Programme, die nebeneinander herlaufen und sich gegenseitig ausbremsen. Wenn du einen Hybrid-Coach in Ingolstadt suchst, bist du hier richtig. Im Premium starten wir mit einem vollen Assessment, vor Ort mit Kraftmessplatten oder online, im Standard mit einer Assessment-Woche in der App. Danach bauen wir dein Training auf dein Ziel.</p></details>
 </div>
 
       <div class="crosslink reveal">
@@ -680,7 +817,7 @@ section{position:relative}
       <h2 class="reveal">Bereit für echten Fortschritt?</h2>
       <p class="lead reveal">Buch dir ein kostenloses Erstgespräch. 30 Minuten, ehrlich und ohne Verkaufsmasche.</p>
       <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_final" target="_blank" rel="noopener">Erstgespräch buchen <span class="ico">↗</span></a>
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_final" target="_blank" rel="noopener">Anfragen <span class="ico">↗</span></a>
         <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener">DM auf Instagram</a>
       </div>
       <p class="micro reveal">30 Min · unverbindlich · online</p>
