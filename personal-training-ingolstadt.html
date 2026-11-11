@@ -355,6 +355,21 @@ section{position:relative}
   .sticky-cta.on{transform:translateY(0)}
 }
 @media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
+/* bewertungen */
+.reviews{background:var(--ink-2);border-block:1px solid var(--line)}
+.rev-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem}
+.rev-badge{display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap}
+.rev-score{font-family:'Archivo';font-weight:900;font-size:clamp(2rem,1.6rem + 1.6vw,2.8rem);line-height:1;letter-spacing:-0.02em}
+.rev-stars{color:var(--red);font-size:clamp(1rem,0.9rem + 0.5vw,1.25rem);letter-spacing:0.1em}
+.rev-count{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim)}
+.rev-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.6rem}
+.rev{background:var(--ink);border:1px solid var(--line);padding:clamp(1.5rem,2.5vw,2rem);display:flex;flex-direction:column}
+.rev .r-stars{color:var(--red);font-size:0.95rem;letter-spacing:0.12em;margin-bottom:1rem}
+.rev p{color:var(--bone-dim);font-size:0.98rem;flex:1;margin-bottom:1.3rem}
+.rev .r-name{font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--bone)}
+.rev-nav{margin-top:2rem}
+@media (max-width:860px){.rev-page{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="alternate" hreflang="de" href="https://www.tayfunctional.de/personal-training-ingolstadt.html">
 <link rel="alternate" hreflang="x-default" href="https://www.tayfunctional.de/personal-training-ingolstadt.html">
@@ -547,6 +562,44 @@ section{position:relative}
         </div>
       </div>
       <p class="pt-note reveal">Wenn eine Stunde nicht reicht und du durchgehend begleitet werden willst, ist mein <a href="rehab.html">Rehab-Coaching</a> der bessere Weg. Darin sind Personal-Training-Termine fest enthalten, dazu ein Plan, der jede Woche angepasst wird.</p>
+    </div>
+  </section>
+
+  <section class="reviews pad" aria-label="Bewertungen">
+    <div class="wrap">
+      <div class="rev-top reveal">
+        <div>
+          <span class="eyebrow">Was meine Leute sagen</span>
+          <h2 style="margin-top:1.1rem">Nicht meine Worte. Ihre.</h2>
+        </div>
+        <div class="rev-badge">
+          <span class="rev-score">5,0</span>
+          <div>
+            <div class="rev-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="rev-count">Bewertungen auf Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-page">
+          <article class="rev reveal">
+            <div class="r-stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Ich hatte über 4 Monate Schmerzen in der Hüfte. Tayfun hat eine sehr detaillierte Bewegungsanalyse gemacht und konnte mir erklären, woran es liegt. Selbst ein Jahr später sind die Schmerzen weg.</p>
+            <div class="r-name">L. M.</div>
+          </article>
+          <article class="rev reveal">
+            <div class="r-stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Bei Tayfun bekommt man keinen 0815-Trainingsplan. Hier erhält man auf jeden Fall ehrliches Feedback zu den Ausführungen und Trainingseinheiten.</p>
+            <div class="r-name">P. F.</div>
+          </article>
+          <article class="rev reveal">
+            <div class="r-stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>Mit Tayfun habe ich nach meiner Schulter-OP trainiert und meine Schulter stabilisiert. Die Ärzte haben mich sogar gefragt, was ich gemacht habe, weil meine Schulter so gut verheilt war und so gut funktioniert hat wie noch nie.</p>
+            <div class="r-name">A. R.</div>
+          </article>
+      </div>
+      <div class="rev-nav reveal">
+        <a class="btn btn-ghost" href="https://g.page/r/CUi7IDOH4xq2EAE/review" target="_blank" rel="noopener">Alle Bewertungen auf Google <span class="ico">↗</span></a>
+      </div>
     </div>
   </section>
 
