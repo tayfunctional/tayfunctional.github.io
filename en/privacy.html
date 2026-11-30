@@ -9,18 +9,17 @@
 <link rel="canonical" href="https://www.tayfunctional.de/en/privacy.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/css/fonts.css" rel="stylesheet">
 <style>
-:root{--ink:#0A0A0A;--bone:#F2EFE9;--bone-dim:#A6A199;--line:rgba(242,239,233,0.13);--red:#E03030}
+:root{--ink:#0A0A0A;--bone:#F2EFE9;--bone-dim:#A6A199;--line:rgba(242,239,233,0.13);--red:#E03030;--red-text:#EA4A4A}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{max-width:100%;overflow-x:hidden}
 body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;line-height:1.7;font-size:1.05rem;-webkit-font-smoothing:antialiased}
-a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--red-text);text-decoration:none}a:hover{text-decoration:underline}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:1.15rem clamp(1.25rem,5vw,3rem);border-bottom:1px solid var(--line)}
 .brand{font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;color:var(--bone);font-size:1.1rem}
-.brand span{color:var(--red)}
+.brand span{color:var(--red-text)}
 .back{font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim)}
 .back:hover{color:var(--bone);text-decoration:none}
 .wrap{width:100%;max-width:760px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2rem)}
@@ -45,6 +44,7 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
 .mobile-menu .langsw{margin-top:1.8rem;font-size:1rem;letter-spacing:0.16em;gap:0.6rem}
 .mobile-menu .langsw a{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-transform:none;border-bottom:0;padding:0;display:inline}
 .mobile-menu .langsw a.on{border-bottom:1px solid var(--red);padding-bottom:2px}
+:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
 </style>
 
 <link rel="alternate" hreflang="de" href="https://www.tayfunctional.de/datenschutz.html">
@@ -73,8 +73,8 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
     <h2>3. Hosting (GitHub Pages)</h2>
     <p>This website is hosted on GitHub Pages, a service of GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When the website is accessed, technically necessary data (for example IP address, date and time of access, page accessed, browser used) is processed in server log files. The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in the secure and stable operation of the website). For the transfer of data to the USA, GitHub relies on standard contractual clauses.</p>
 
-    <h2>4. Fonts (Google Fonts)</h2>
-    <p>For consistent presentation, this website uses fonts from Google Fonts, a service of Google Ireland Limited. When the fonts are loaded, a connection to Google servers is established and the IP address may be transmitted. The legal basis is Art. 6 (1) (f) GDPR. Serving the fonts directly from our own server (local hosting) is planned in order to avoid this transfer.</p>
+    <h2>4. Fonts (hosted locally)</h2>
+    <p>The fonts used on this website (Archivo and JetBrains Mono) are stored on this website’s own server and loaded from there. No connection to Google or any other font provider is established.</p>
 
     <h2>5. Appointment booking (Calendly)</h2>
     <p>To book an intro call we link to the external service Calendly (Calendly LLC, USA). Only once you click the button and are forwarded to Calendly is your information (for example name, email, preferred appointment) processed there. The booking additionally asks about your enquiry, such as the type of request, timeframe, current limitations or goals, previous attempts and available training time. Diagnoses or medical findings are not requested. No data is transmitted to Calendly from our website itself. Calendly’s privacy terms apply.</p>
@@ -115,6 +115,27 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
 
     <h2 id="umami">12. Visitor statistics (Umami)</h2>
     <p>This website uses Umami, a service of Umami Software, Inc., to analyse visits statistically. It records, for example, pages viewed, the referring page, device type, browser, country and clicks on buttons for booking a call and getting in touch. According to the provider, Umami sets no cookies and collects no data that could identify you as a person. No user profiles are created and no data is passed on for advertising. The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is improving the website. More information: <a href="https://umami.is/privacy" target="_blank" rel="noopener">umami.is/privacy</a>.</p>
+
+    <h2 id="language">13. Storing your language choice</h2>
+    <p>When you switch between German and English, your choice is stored in your browser (a cookie and a Local Storage entry named “tf_lang”, containing only “de” or “en”, kept for up to 12 months). In addition, for the duration of your visit the browser remembers (Session Storage “tf_redir”) that you have already been redirected to the matching language version. This information does not leave your device and is not sent to me or to third parties. It is strictly necessary to show the website in the language you chose. The legal basis is § 25 (2) no. 2 TDDDG and Art. 6 (1) (f) GDPR. You can delete these entries in your browser at any time.</p>
+
+    <h2 id="fitr">14. Training plans via FITR</h2>
+    <p>Some training plans (for example the 10 km plan and The Hybrid) are sold and delivered via the training platform FITR. When you click such a link, you go to FITR’s site (tayfunctional.fitr.training). Data is only processed there, for example for purchase, payment, your customer account and use of the app. FITR is not embedded on this website itself, and merely visiting my pages does not send any data to FITR. Please see FITR’s privacy policy on their site for details on the data they process. Data I receive via FITR about your purchase and your training is used to fulfil the contract and coach you (Art. 6 (1) (b) GDPR).</p>
+
+    <h2 id="questionnaire">15. Questionnaires before your appointment (Google Forms)</h2>
+    <p>Before the initial call and before the assessment I send you a questionnaire. For this I use Google Forms, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Your answers are stored in my Google account. A transfer to the USA cannot be ruled out. Google LLC is certified under the EU-US Data Privacy Framework.</p>
+    <p>Your contact details and your information on goals, training and daily life are processed. Depending on the questionnaire, this also includes health data such as pain, injuries, surgeries and medication. The purpose is to prepare and carry out the initial call and the coaching.</p>
+    <p>The legal basis is Art. 6 (1) (b) GDPR. For health data it is your explicit consent under Art. 6 (1) (a) and Art. 9 (2) (a) GDPR, which you give at the end of the questionnaire. You can withdraw it at any time by email to me, with effect for the future. Without the mandatory questions I cannot plan the coaching safely.</p>
+    <p>If no coaching takes place, I delete your answers no later than 6 months after the initial call. If you become a client, I delete them no later than 3 years after the end of the coaching, unless statutory retention obligations apply.</p>
+
+    <h2 id="systeme">16. Orders and member area (systeme.io)</h2>
+    <p>To sell digital training programs (e.g. “The Furnace”) I use the platform systeme.io, a service of ITACWT Limited, 2 Cruise Park Rise, Tyrrelstown, Dublin 15, Ireland. The sales and order pages, the member area where you access your program, and the emails about your order run on it. According to systeme.io, the data is stored on Amazon Web Services servers in Ireland and not transferred outside the European Union. systeme.io processes the data on my behalf.</p>
+    <p><strong>Which data:</strong> When you order, I process your name, email address, country, the product purchased, price and time of the order, and your consent to the terms and conditions and to the early start of performance. For the member area a customer account is created (email address and an encrypted password). Logins and your course progress are stored as well. When the pages are accessed, technically necessary data such as IP address, browser and time are processed, and systeme.io sets technically necessary cookies, for example to keep you logged in.</p>
+    <p><strong>Purpose and legal basis:</strong> I need the data to fulfil the purchase contract, give you access and send you the order confirmation. The legal basis is Art. 6 (1) (b) GDPR. Retaining order and invoice data is based on tax and commercial retention obligations under Art. 6 (1) (c) GDPR. For the technically necessary cookies the legal basis is § 25 (2) TDDDG and Art. 6 (1) (f) GDPR.</p>
+    <p><strong>Storage period:</strong> Your customer account remains as long as you have access to your program, because access is unlimited in time. You can ask me to delete your account at any time; your access then ends as well. I keep order and invoice data as long as statutory retention periods require and delete it afterwards.</p>
+
+    <h2 id="stripe">17. Payment processing (Stripe)</h2>
+    <p>Payment is handled by Stripe, a service of Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Ireland. Depending on the payment method you choose (credit or debit card, Apple Pay, Klarna), you enter your payment details directly with Stripe or the respective payment provider. I do not see your full card details. When paying with Klarna, data is also transferred to Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Sweden. The legal basis is Art. 6 (1) (b) GDPR. Stripe and Klarna also process the data under their own responsibility, for example for fraud prevention and to meet legal obligations. A transfer to the USA cannot be ruled out. The privacy notices of Stripe and Klarna also apply.</p>
   </div>
 </main>
 <footer>© 2026 Tayfun Ertural · Tayfunctional</footer>

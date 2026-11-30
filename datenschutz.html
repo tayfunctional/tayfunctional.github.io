@@ -9,18 +9,17 @@
 <link rel="canonical" href="https://www.tayfunctional.de/datenschutz.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/css/fonts.css" rel="stylesheet">
 <style>
-:root{--ink:#0A0A0A;--bone:#F2EFE9;--bone-dim:#A6A199;--line:rgba(242,239,233,0.13);--red:#E03030}
+:root{--ink:#0A0A0A;--bone:#F2EFE9;--bone-dim:#A6A199;--line:rgba(242,239,233,0.13);--red:#E03030;--red-text:#EA4A4A}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{max-width:100%;overflow-x:hidden}
 body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;line-height:1.7;font-size:1.05rem;-webkit-font-smoothing:antialiased}
-a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--red-text);text-decoration:none}a:hover{text-decoration:underline}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:1.15rem clamp(1.25rem,5vw,3rem);border-bottom:1px solid var(--line)}
 .brand{font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;color:var(--bone);font-size:1.1rem}
-.brand span{color:var(--red)}
+.brand span{color:var(--red-text)}
 .back{font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim)}
 .back:hover{color:var(--bone);text-decoration:none}
 .wrap{width:100%;max-width:760px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2rem)}
@@ -45,6 +44,7 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
 .mobile-menu .langsw{margin-top:1.8rem;font-size:1rem;letter-spacing:0.16em;gap:0.6rem}
 .mobile-menu .langsw a{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-transform:none;border-bottom:0;padding:0;display:inline}
 .mobile-menu .langsw a.on{border-bottom:1px solid var(--red);padding-bottom:2px}
+:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
 </style>
 
 <link rel="alternate" hreflang="de" href="https://www.tayfunctional.de/datenschutz.html">
@@ -72,8 +72,8 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
     <h2>3. Hosting (GitHub Pages)</h2>
     <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Website werden technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, verwendeter Browser) in Server-Logfiles verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb der Website). Für die Datenübermittlung in die USA stützt sich GitHub auf Standardvertragsklauseln.</p>
 
-    <h2>4. Schriftarten (Google Fonts)</h2>
-    <p>Diese Website nutzt zur einheitlichen Darstellung Schriftarten von Google Fonts, einem Dienst der Google Ireland Limited. Beim Laden der Schriften wird eine Verbindung zu Servern von Google aufgebaut, wobei die IP-Adresse übertragen werden kann. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine Einbindung der Schriften direkt auf dem Server (lokales Hosting) ist geplant, um diese Übertragung zu vermeiden.</p>
+    <h2>4. Schriftarten (lokal eingebunden)</h2>
+    <p>Die Schriftarten dieser Website (Archivo und JetBrains Mono) liegen direkt auf dem Server dieser Website und werden von dort geladen. Es wird dabei keine Verbindung zu Google oder einem anderen Schriftanbieter aufgebaut.</p>
 
     <h2>5. Terminbuchung (Calendly)</h2>
     <p>Für die Buchung eines Erstgesprächs verlinken wir auf den externen Dienst Calendly (Calendly LLC, USA). Erst wenn du auf den Button klickst und zu Calendly weitergeleitet wirst, werden dort deine Angaben (z. B. Name, E-Mail, Terminwunsch) verarbeitet. Bei der Buchung werden zusätzlich Angaben zu deinem Anliegen abgefragt, etwa Art des Anliegens, Zeitraum, aktuelle Einschränkungen oder Ziele, bisherige Versuche und verfügbare Trainingszeit. Diagnosen oder medizinische Befunde werden dabei nicht abgefragt. Auf unserer Website selbst werden dabei keine Daten an Calendly übermittelt. Es gelten die Datenschutzbestimmungen von Calendly.</p>
@@ -129,6 +129,12 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
 
     <h2 id="umami">15. Besucherstatistik (Umami)</h2>
     <p>Diese Website nutzt Umami, einen Dienst der Umami Software, Inc., um Besuche statistisch auszuwerten. Erfasst werden zum Beispiel aufgerufene Seiten, die verweisende Seite, Gerätetyp, Browser, Land sowie Klicks auf Buttons zur Terminbuchung und Kontaktaufnahme. Umami setzt nach Angaben des Anbieters keine Cookies und erhebt keine Daten, mit denen du als Person identifiziert werden kannst. Es werden keine Nutzerprofile gebildet und keine Daten zu Werbezwecken weitergegeben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, die Website zu verbessern. Weitere Informationen: <a href="https://umami.is/privacy" target="_blank" rel="noopener">umami.is/privacy</a>.</p>
+
+    <h2 id="sprache">16. Speicherung der Sprachauswahl</h2>
+    <p>Wenn du zwischen Deutsch und Englisch wechselst, speichere ich deine Wahl in deinem Browser (Cookie und Local Storage mit dem Namen „tf_lang“, Inhalt nur „de“ oder „en“, Speicherdauer bis zu 12 Monate). Zusätzlich merkt sich der Browser für die Dauer des Besuchs (Session Storage „tf_redir“), dass du bereits auf die passende Sprachversion weitergeleitet wurdest. Diese Angaben verlassen dein Gerät nicht und werden nicht an mich oder Dritte übertragen. Die Speicherung ist unbedingt erforderlich, damit die Website in der von dir gewählten Sprache angezeigt wird. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO. Du kannst die Einträge jederzeit in deinem Browser löschen.</p>
+
+    <h2 id="fitr">17. Trainingspläne über FITR</h2>
+    <p>Einige Trainingspläne (zum Beispiel der 10-km-Plan und The Hybrid) verkaufe und liefere ich über die Trainings-Plattform FITR aus. Wenn du auf einen entsprechenden Link klickst, wechselst du auf die Seite von FITR (tayfunctional.fitr.training). Erst dort werden Daten verarbeitet, etwa für Kauf, Bezahlung, Kundenkonto und die Nutzung der App. Auf dieser Website selbst wird FITR nicht eingebunden, beim reinen Aufruf meiner Seiten werden keine Daten an FITR übertragen. Welche Daten FITR verarbeitet, findest du in der Datenschutzerklärung auf der Seite von FITR. Daten, die ich über FITR zu deinem Kauf und deinem Training erhalte, nutze ich, um den Vertrag zu erfüllen und dich zu betreuen (Art. 6 Abs. 1 lit. b DSGVO).</p>
   </div>
 </main>
 <footer>© 2026 Tayfun Ertural · Tayfunctional</footer>
