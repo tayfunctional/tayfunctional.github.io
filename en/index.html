@@ -22,416 +22,8 @@
 
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/tf.css" rel="stylesheet">
 
-<style>
-:root{
-  --ink:#0A0A0A; --ink-2:#111110; --ink-3:#181715;
-  --bone:#F2EFE9; --bone-dim:#A6A199; --line:rgba(242,239,233,0.13);
-  --red:#E03030; --red-text:#EA4A4A; --red-deep:#B01E1E; --maxw:1240px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{max-width:100%;overflow-x:hidden}
-body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;font-size:clamp(1rem,0.95rem + 0.3vw,1.12rem);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
-::selection{background:var(--red);color:#fff}
-
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:clamp(0.68rem,0.62rem + 0.3vw,0.8rem);letter-spacing:0.22em;text-transform:uppercase;color:var(--bone-dim);display:inline-flex;align-items:center;gap:0.7em}
-.eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--red)}
-h1,h2,h3{font-weight:900;line-height:0.98;letter-spacing:-0.02em;text-transform:uppercase}
-.red{color:var(--red-text)} .arrow{color:var(--red-text);font-weight:700}
-
-.btn{display:inline-flex;align-items:center;gap:0.6em;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;padding:1.05em 1.6em;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease}
-.btn-primary{background:var(--red);color:#fff}
-.btn-primary:hover{background:var(--red-deep);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--bone);transform:translateY(-2px)}
-.btn .ico{transition:transform .2s ease}
-.btn:hover .ico{transform:translate(3px,-3px)}
-
-.site-head{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1.25rem,5vw,3.5rem);transition:background .3s ease,padding .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
-.site-head.scrolled{background:rgba(10,10,10,0.86);backdrop-filter:blur(10px);border-bottom-color:var(--line);padding-top:0.85rem;padding-bottom:0.85rem}
-.brand{font-family:'Archivo';font-weight:900;font-size:1.15rem;letter-spacing:-0.01em;text-transform:uppercase;white-space:nowrap}
-.brand span{color:var(--red-text)}
-.nav{display:flex;align-items:center;gap:2rem}
-.nav a.navlink{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim);transition:color .2s ease}
-.nav a.navlink:hover{color:var(--bone)}
-.nav .btn{padding:0.75em 1.15em}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
-.burger span{width:26px;height:2px;background:var(--bone);transition:.25s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-media{position:absolute;inset:0;z-index:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.96) 0%,rgba(10,10,10,0.55) 38%,rgba(10,10,10,0.25) 68%,rgba(10,10,10,0.55) 100%),linear-gradient(to right,rgba(10,10,10,0.75) 0%,rgba(10,10,10,0.1) 55%,rgba(10,10,10,0) 100%)}
-.hero-inner{position:relative;z-index:1;width:100%;padding-bottom:clamp(3rem,7vh,6rem);padding-top:8rem}
-.hero h1{font-size:clamp(2.7rem,2rem + 7vw,7rem);margin:1.4rem 0 0;max-width:16ch}
-.hero .kicker{display:block;font-size:clamp(1.05rem,0.9rem + 1.1vw,1.9rem);font-weight:700;letter-spacing:-0.01em;text-transform:none;color:var(--bone);margin-top:0.6rem;max-width:30ch;line-height:1.15}
-.hero .kicker b{color:var(--red-text);font-weight:900}
-.hero-lead{margin-top:1.6rem;max-width:46ch;color:var(--bone-dim);font-size:clamp(1rem,0.95rem + 0.35vw,1.18rem)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:2.2rem}
-.scroll-hint{position:absolute;bottom:1.4rem;right:clamp(1.25rem,5vw,3.5rem);z-index:1;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bone-dim);writing-mode:vertical-rl}
-
-/* proof strip */
-.proof{background:var(--red);border-block:1px solid var(--red)}
-.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(10,10,10,0.18)}
-.proof-item{background:var(--red);padding:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2vw,1.6rem);text-align:center}
-.proof-num{font-family:'Archivo';font-weight:900;font-size:clamp(2.2rem,1.6rem + 3.4vw,4.2rem);line-height:0.95;letter-spacing:-0.03em;color:#fff}
-.proof-label{font-family:'JetBrains Mono',monospace;font-size:clamp(0.68rem,0.62rem + 0.25vw,0.78rem);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.88);margin-top:0.8rem;line-height:1.45}
-@media (max-width:980px){
-  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:640px){
-  .proof-grid{grid-template-columns:minmax(0,1fr)}
-  .proof-item{padding-block:1.4rem}
-}
-
-section{position:relative}
-.pad{padding-block:clamp(4.5rem,11vh,9rem)}
-.sec-head{max-width:60ch}
-.sec-head h2{font-size:clamp(2rem,1.5rem + 3.5vw,4.4rem);margin-top:1.1rem}
-.lead{color:var(--bone-dim);font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);max-width:52ch}
-
-.truth{background:var(--ink-2);border-block:1px solid var(--line)}
-.truth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.85fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.truth-copy .big{font-size:clamp(1.7rem,1.2rem + 3vw,3.4rem);font-weight:900;line-height:1.02;letter-spacing:-0.02em;text-transform:uppercase;margin:1.2rem 0 1.4rem}
-.truth-media{position:relative;aspect-ratio:4/5;overflow:hidden}
-.truth-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.truth-tag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;padding:0.6em 1em;text-transform:uppercase}
-
-.checklist{list-style:none;margin-top:2.4rem;display:grid;gap:0}
-.checklist li{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem 0;border-top:1px solid var(--line);font-size:clamp(1.05rem,1rem + 0.5vw,1.25rem)}
-.checklist li:last-child{border-bottom:1px solid var(--line)}
-.checklist .n{font-family:'JetBrains Mono',monospace;color:var(--red-text);font-size:0.8rem;font-weight:700;padding-top:0.35em;white-space:nowrap}
-
-.befunde{background:var(--ink-2);border-block:1px solid var(--line)}
-.befund-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);margin-top:3rem;border:1px solid var(--line)}
-.befund{background:var(--ink);padding:clamp(1.8rem,3vw,2.8rem)}
-.befund .tag{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
-.befund .code{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text)}
-.befund .idx{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--line);line-height:1}
-.befund h3{font-size:clamp(1.25rem,1.1rem + 0.9vw,1.7rem);line-height:1.05;margin-bottom:0.8rem}
-.befund p{color:var(--bone-dim);font-size:1rem}
-
-.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.offer{background:var(--ink-3);border:1px solid var(--line);padding:clamp(1.7rem,2.5vw,2.4rem);display:flex;flex-direction:column;transition:border-color .25s ease,transform .25s ease}
-.offer:hover{border-color:var(--red);transform:translateY(-4px)}
-.offer .label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.offer h3{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);margin:0.9rem 0 0.4rem;line-height:1.02}
-.offer .price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.35rem;color:var(--bone);margin:0.4rem 0 0.2rem}
-.offer .term{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--bone-dim);letter-spacing:0.05em;text-transform:uppercase}
-.offer p{color:var(--bone-dim);font-size:0.98rem;margin:1.1rem 0 1.6rem;flex:1}
-.offer .offer-cta{margin-top:auto}
-.offer .btn{width:100%;justify-content:center;padding:0.9em 1rem}
-
-.about{background:var(--ink-2);border-block:1px solid var(--line)}
-.about-grid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.about-media{position:relative;aspect-ratio:4/5;overflow:hidden}
-.about-media img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.about h2{font-size:clamp(1.9rem,1.4rem + 3vw,3.8rem);margin:1.1rem 0 1.4rem}
-.about p{color:var(--bone-dim);margin-bottom:1.1rem}
-.about .stmt{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;border-left:2px solid var(--red);padding-left:1rem;margin:1.6rem 0}
-
-.human{position:relative;min-height:60vh;display:flex;align-items:flex-end;overflow:hidden}
-.human img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:0}
-.human::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.94),rgba(10,10,10,0.35) 55%,rgba(10,10,10,0.55));z-index:0}
-.human .human-copy{position:relative;z-index:1;padding-block:clamp(3rem,7vh,5rem)}
-.human .big{font-size:clamp(1.6rem,1.2rem + 2.6vw,3rem);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-0.02em;max-width:20ch}
-
-.final{text-align:center}
-.final h2{font-size:clamp(2.2rem,1.6rem + 4.5vw,5.5rem);margin-bottom:1.4rem}
-.final .lead{margin-inline:auto;margin-bottom:2.4rem}
-.final-cta{display:flex;flex-wrap:wrap;gap:0.9rem;justify-content:center}
-.final .micro{margin-top:1.6rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--bone-dim);text-transform:uppercase}
-
-.site-foot{background:var(--ink-2);border-top:1px solid var(--line);padding-block:clamp(3rem,6vh,4.5rem)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
-.foot-brand .brand{font-size:1.4rem;margin-bottom:1rem}
-.foot-brand p{color:var(--bone-dim);max-width:34ch;font-size:0.95rem}
-.foot-col h4{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--bone-dim);text-transform:uppercase;margin-bottom:1.1rem}
-.foot-col a{display:block;padding:0.35rem 0;font-size:0.95rem;color:var(--bone);transition:color .2s}
-.foot-col a:hover{color:var(--red-text)}
-.foot-bottom{display:flex;flex-wrap:wrap;gap:0.8rem 1.5rem;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
-.foot-bottom p{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;color:var(--bone-dim);text-transform:uppercase}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:920px){
-  .nav .navlink,.nav .btn.desktop-cta{display:none}
-  .burger{display:flex} .nav{gap:0}
-  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:0.5rem;padding:2rem clamp(1.25rem,5vw,3.5rem);transform:translateX(100%);transition:transform .3s ease}
-  .mobile-menu.open{transform:none}
-  .mobile-menu a{font-family:'Archivo';font-weight:900;font-size:2rem;text-transform:uppercase;padding:0.5rem 0;border-bottom:1px solid var(--line)}
-  .mobile-menu a.mm-cta{color:var(--red-text)}
-  .truth-grid,.about-grid{grid-template-columns:minmax(0,1fr)}
-  .about-media{order:-1}
-  .offer-grid{grid-template-columns:minmax(0,1fr)}
-  .foot-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:560px){
-  .befund-grid{grid-template-columns:minmax(0,1fr)}
-  .scroll-hint{display:none}
-  .hero-inner{padding-top:6.5rem}
-}
-@media (min-width:921px){.mobile-menu{display:none}}
-@media (prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.offer{transition:none}
-}
-
-/* ===== subpage components ===== */
-.subhero{position:relative;min-height:72svh;display:flex;align-items:flex-end;overflow:hidden}
-.subhero-media{position:absolute;inset:0;z-index:0}
-.subhero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.subhero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.97) 0%,rgba(10,10,10,0.55) 42%,rgba(10,10,10,0.35) 100%),linear-gradient(to right,rgba(10,10,10,0.8),rgba(10,10,10,0.05) 65%)}
-.subhero-inner{position:relative;z-index:1;width:100%;padding-block:clamp(2.5rem,7vh,5rem) clamp(2.5rem,6vh,4rem);padding-top:7rem}
-.subhero h1{font-size:clamp(2.4rem,1.8rem + 6vw,6rem);margin:1.2rem 0 0;max-width:18ch}
-.subhero .sublead{margin-top:1.4rem;max-width:48ch;color:var(--bone-dim);font-size:clamp(1.05rem,1rem + 0.4vw,1.25rem)}
-.crumb{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim)}
-.crumb a:hover{color:var(--bone)}
-.crumb .sep{color:var(--red-text);margin:0 0.5em}
-
-.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.prose p{color:var(--bone-dim);margin-bottom:1.1rem;max-width:56ch}
-.prose p:last-child{margin-bottom:0}
-.pull{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:clamp(1.05rem,1rem + 0.6vw,1.4rem);line-height:1.35;letter-spacing:0.01em;border-left:2px solid var(--red);padding-left:1.2rem}
-
-.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}
-.step{background:var(--ink);padding:clamp(1.5rem,3vw,2.4rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:start}
-.step .sn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--red-text);line-height:1;padding-top:0.2em}
-.step h3{font-size:clamp(1.2rem,1.05rem + 0.8vw,1.6rem);margin-bottom:0.5rem;line-height:1.05}
-.step p{color:var(--bone-dim);font-size:1rem;max-width:60ch}
-
-.includes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:3rem;border-top:1px solid var(--line)}
-.includes li{display:flex;gap:0.9rem;align-items:flex-start;padding:1.15rem 1.2rem 1.15rem 0;border-bottom:1px solid var(--line);font-size:1.02rem}
-.includes li .mk{color:var(--red-text);font-weight:900;line-height:1.3}
-
-.priceblock{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;margin-top:3rem}
-.priceblock .pb-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.8rem,1.4rem + 2vw,2.8rem);color:var(--bone);line-height:1}
-.priceblock .pb-term{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.6rem}
-.priceblock .pb-note{color:var(--bone-dim);font-size:0.95rem;margin-top:0.9rem;max-width:40ch}
-.priceblock .pb-cta{display:flex;flex-direction:column;gap:0.7rem}
-.priceblock .pb-cta .btn{justify-content:center}
-
-.faq{border-top:1px solid var(--line);margin-top:3rem}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:1.4rem 2.5rem 1.4rem 0;position:relative;font-family:'Archivo';font-weight:700;font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);text-transform:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:0.4rem;top:1.25rem;color:var(--red-text);font-weight:700;font-size:1.5rem;transition:transform .2s}
-.faq details[open] summary::after{content:"–"}
-.faq .fa{color:var(--bone-dim);padding:0 0 1.5rem;max-width:62ch}
-
-.crosslink{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.4rem,3vw,2rem);margin-top:3rem}
-.crosslink p{font-family:'Archivo';font-weight:700;font-size:clamp(1.1rem,1rem + 0.6vw,1.5rem);text-transform:uppercase;letter-spacing:-0.01em}
-
-@media (max-width:760px){
-  .intro-grid{grid-template-columns:minmax(0,1fr)}
-  .includes{grid-template-columns:minmax(0,1fr)}
-  .priceblock{grid-template-columns:minmax(0,1fr)}
-}
-
-/* pricing tiers */
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.tier{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.6rem,2.5vw,2.2rem);display:flex;flex-direction:column}
-.tier{transition:border-color .25s ease,transform .25s ease}
-.tier:hover{border-color:var(--red);transform:translateY(-4px)}
-.tier .tprice{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.7rem,1.4rem + 1vw,2.3rem);color:var(--bone);line-height:1}
-.tier .tprice small{font-size:0.82rem;font-weight:500;color:var(--bone-dim);letter-spacing:0.02em}
-.tier .tsub{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--red-text);margin-top:0.9rem}
-.tier p{color:var(--bone-dim);font-size:0.95rem;margin-top:0.7rem}
-.tier .tterm{margin-top:auto;padding-top:1.3rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim)}
-@media (max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
-
-/* saver badge in offer card */
-.save-tag{display:inline-block;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.45em 0.75em;margin-top:0.8rem}
-
-/* reviews */
-.reviews{background:var(--ink-2);border-block:1px solid var(--line)}
-.rev-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem}
-.rev-badge{display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap}
-.rev-score{font-family:'Archivo';font-weight:900;font-size:clamp(2rem,1.6rem + 1.6vw,2.8rem);line-height:1;letter-spacing:-0.02em}
-.rev-stars{color:var(--red-text);font-size:clamp(1rem,0.9rem + 0.5vw,1.25rem);letter-spacing:0.1em}
-.rev-count{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim)}
-.rev-pages{margin-top:2.6rem;position:relative}
-.rev-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-.rev-page[hidden]{display:none}
-.rev-page.fade{animation:revIn .5s ease}
-@keyframes revIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.rev{background:var(--ink);border:1px solid var(--line);padding:clamp(1.5rem,2.5vw,2rem);display:flex;flex-direction:column}
-.rev .r-stars{color:var(--red-text);font-size:0.95rem;letter-spacing:0.12em;margin-bottom:1rem}
-.rev p{color:var(--bone-dim);font-size:0.98rem;flex:1;margin-bottom:1.3rem}
-.rev .r-name{font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--bone)}
-.rev-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:2rem;flex-wrap:wrap}
-.rev-dots{display:flex;gap:0.5rem}
-.rev-dots button{width:2.2rem;height:3px;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .25s}
-.rev-dots button[aria-current="true"]{background:var(--red)}
-@media (max-width:860px){.rev-page{grid-template-columns:minmax(0,1fr)}}
-
-/* Mittelgrosse Bildschirme: Menue enger statt Burger */
-@media (min-width:921px) and (max-width:1180px){
-  .site-head{padding-inline:1.5rem}
-  .nav{gap:1.15rem}
-  .nav a.navlink{font-size:0.72rem;letter-spacing:0.05em}
-  .nav .btn{padding:0.7em 0.95em;font-size:0.72rem;letter-spacing:0.06em}
-  .brand{font-size:1rem}
-}
-
-/* Für wen das nichts ist */
-.notfor{background:var(--ink-2);border-block:1px solid var(--line)}
-.notfor-grid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.notfor-lead p{color:var(--bone-dim);margin-top:1.2rem;max-width:44ch}
-.nolist{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
-.nolist li{display:flex;gap:1.1rem;align-items:flex-start;padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,0.97rem + 0.4vw,1.15rem)}
-.nolist .x{color:var(--red-text);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem;line-height:1.5;flex:none}
-.notfor-close{margin-top:2.4rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:clamp(0.95rem,0.9rem + 0.4vw,1.15rem);letter-spacing:0.04em;text-transform:uppercase;border-left:2px solid var(--red);padding-left:1.2rem;line-height:1.5}
-@media (max-width:860px){.notfor-grid{grid-template-columns:minmax(0,1fr)}}
-
-/* Weak Things Break */
-.wtb{background:var(--ink);border-block:1px solid var(--line);text-align:center;padding-block:clamp(4rem,10vh,7rem)}
-.wtb .words{font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.92;font-size:clamp(2.6rem,1.8rem + 7vw,7rem)}
-.wtb .words span{display:block}
-.wtb .words span:last-child{color:var(--red-text)}
-.wtb .src{margin-top:2rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--bone-dim)}
-.wtb .line{color:var(--bone-dim);margin-top:1.6rem;max-width:54ch;margin-inline:auto;font-size:clamp(1rem,0.97rem + 0.4vw,1.18rem)}
-
-/* Preisankündigung */
-.pricenote{background:var(--ink-2);border:1px solid var(--line);border-left:2px solid var(--red);padding:clamp(1.2rem,2.4vw,1.6rem) clamp(1.3rem,2.6vw,1.9rem);margin-top:2.6rem;max-width:78ch}
-.pricenote .pn-tag{display:block;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--red-text);margin-bottom:0.7rem}
-.pricenote p{color:var(--bone-dim);font-size:0.99rem;line-height:1.6}
-
-/* Sprachumschalter */
-.langsw{display:inline-flex;align-items:center;gap:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.08em;white-space:nowrap}
-.langsw a{color:var(--bone-dim);transition:color .2s ease;text-decoration:none}
-.langsw a:hover,.langsw a.on{color:var(--bone)}
-.langsw a.on{border-bottom:1px solid var(--red);padding-bottom:1px}
-.langsw .sep{color:var(--bone-dim);opacity:0.4}
-.mobile-menu .langsw{margin-top:1.8rem;font-size:1rem;letter-spacing:0.16em;gap:0.6rem}
-.mobile-menu .langsw a{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-transform:none;border-bottom:0;padding:0;display:inline}
-.mobile-menu .langsw a.on{border-bottom:1px solid var(--red);padding-bottom:2px}
-
-/* Navigation mit Laufcoaching: Stauchbereich erweitert */
-@media (min-width:921px) and (max-width:1280px){
-  .site-head{padding-inline:1.5rem}
-  .nav{gap:1.05rem}
-  .nav a.navlink{font-size:0.72rem;letter-spacing:0.05em;white-space:nowrap}
-  .nav .btn{padding:0.7em 0.95em;font-size:0.72rem;letter-spacing:0.06em;white-space:nowrap}
-  .brand{font-size:1rem}
-}
-@media (min-width:921px) and (max-width:1040px){
-  .nav{gap:0.75rem}
-  .nav a.navlink{font-size:0.66rem;letter-spacing:0.03em}
-  .nav .btn{padding:0.65em 0.8em;font-size:0.66rem}
-}
-
-/* Speaking als eigener Block unter den drei Saeulen */
-.offer h3{overflow-wrap:break-word;hyphens:manual}
-.speak{max-width:760px;margin:3.5rem auto 0;text-align:center;background:var(--ink-3);border:1px solid var(--line);padding:clamp(2rem,4vw,3.2rem) clamp(1.4rem,4vw,3rem)}
-.speak .label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.speak h3{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);margin:0.9rem 0 0.9rem;line-height:1.02}
-.speak p{color:var(--bone-dim);max-width:52ch;margin:0 auto}
-.speak .btn{margin-top:1.8rem}
-.speak .speak-mail{margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.04em;color:var(--bone-dim);overflow-wrap:anywhere}
-.speak .speak-mail a{color:var(--bone);border-bottom:1px solid var(--line)}
-
-/* Oktober-Update Startseite */
-.hero-what{margin-top:1.15rem;font-weight:700;color:var(--bone);font-size:clamp(1.02rem,0.96rem + 0.45vw,1.24rem);line-height:1.45;max-width:46ch}
-.webinar-hint{display:inline-block;margin-top:1.3rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.05em;color:var(--bone-dim);border-bottom:1px solid var(--line);padding-bottom:0.15rem;transition:color .2s ease,border-color .2s ease}
-.webinar-hint b{color:var(--bone);font-weight:700}
-.webinar-hint:hover{color:var(--bone);border-color:var(--red)}
-.final .webinar-hint{margin-top:1.6rem}
-@media (min-width:921px){.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.offer .where{margin-top:0.55rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red-text)}
-.teaser-foot{margin-top:2.2rem;color:var(--bone-dim);font-size:0.97rem;max-width:70ch}
-.teaser-foot a{color:var(--bone);border-bottom:1px solid var(--red)}
-.remote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}
-.remote{background:var(--ink);padding:clamp(1.6rem,3vw,2.3rem)}
-.remote .r-tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.remote h3{font-size:clamp(1.2rem,1.05rem + 0.8vw,1.55rem);margin:0.85rem 0 0.7rem;line-height:1.05}
-.remote p{color:var(--bone-dim);font-size:0.98rem;line-height:1.6}
-.onsite{margin-top:1.6rem;background:var(--ink-2);border:1px solid var(--line);border-left:2px solid var(--red);padding:1.25rem 1.5rem;max-width:78ch}
-.onsite .o-tag{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase;margin-bottom:0.5rem}
-.onsite p{color:var(--bone-dim);font-size:0.98rem;line-height:1.6}
-@media (max-width:920px){.remote-grid{grid-template-columns:minmax(0,1fr)}}
-
-/* Navigation mit Untermenues */
-.nav .dd{position:relative}
-.nav .dd-btn{background:none;border:0;padding:0;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim);display:inline-flex;align-items:center;gap:0.45em;transition:color .2s ease}
-.nav .dd-btn:hover,.nav .dd:hover .dd-btn,.nav .dd.open .dd-btn{color:var(--bone)}
-.nav .dd-btn .car{font-size:0.75em;transition:transform .2s ease}
-.nav .dd.open .car,.nav .dd:hover .car{transform:rotate(180deg)}
-.nav .dd-menu{position:absolute;top:calc(100% + 0.95rem);left:-1.1rem;min-width:16rem;background:rgba(10,10,10,0.97);border:1px solid var(--line);border-top:2px solid var(--red);padding:0.45rem 0;display:none;flex-direction:column;z-index:120}
-.nav .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-1.1rem;height:1.1rem}
-.nav .dd:hover .dd-menu,.nav .dd.open .dd-menu{display:flex}
-.nav .dd-menu a{font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);padding:0.75rem 1.1rem;white-space:nowrap;transition:color .2s ease,background .2s ease}
-.nav .dd-menu a:hover{color:var(--bone);background:var(--ink-3)}
-.nav a.navlink.nav-webinar{color:var(--bone)}
-.nb{display:inline-block;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2em 0.5em;margin-left:0.45em;vertical-align:middle;line-height:1.4}
-@media (max-width:920px){
-  .nav .dd{display:none}
-  .mobile-menu{justify-content:flex-start;overflow-y:auto;padding-top:5.5rem;padding-bottom:2.5rem;gap:0.15rem}
-  .mobile-menu a{font-size:1.45rem}
-  .mobile-menu .mm-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red-text);margin-top:1.1rem}
-  .mobile-menu .mm-label:first-child{margin-top:0}
-  .mobile-menu .nb{font-size:0.62rem}
-}
-.entry{margin-top:1.25rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2rem 2rem;align-items:center;background:var(--ink-2);border:1px solid var(--line);border-left:2px solid var(--red);padding:clamp(1.3rem,2.6vw,1.8rem) clamp(1.3rem,3vw,2.2rem)}
-.entry .e-tag{display:block;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase;margin-bottom:0.4rem}
-.entry h3{font-size:clamp(1.3rem,1.1rem + 1vw,1.8rem);line-height:1.05}
-.entry p{color:var(--bone-dim);font-size:0.98rem;line-height:1.6;margin-top:0.5rem;max-width:62ch}
-@media (max-width:760px){.entry{grid-template-columns:minmax(0,1fr)}}
-
-/* client wins */
-a.proof-item{display:block;text-decoration:none;color:inherit;transition:background .2s}
-a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
-.wins{scroll-margin-top:84px}
-.wins-head{max-width:62ch;margin-bottom:clamp(2rem,5vh,3.2rem)}
-.wins-head h2{font-size:clamp(2.2rem,1.6rem + 4vw,4.6rem);margin:1rem 0 1rem}
-.wins-head p{color:var(--bone-dim)}
-.win-story{border:1px solid var(--red);background:var(--ink-2);padding:clamp(1.6rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:center}
-.win-tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--red-text)}
-.win-story h3{font-size:clamp(1.6rem,1.2rem + 2vw,2.8rem);margin:0.8rem 0 1rem;text-wrap:balance}
-.win-story p,.win-card p{color:var(--bone-dim);line-height:1.65}
-.win-who{display:block;margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone)}
-.win-stats{list-style:none;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.win-stats li{background:var(--ink);padding:0.9rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
-.win-stats b{font-family:'Archivo';font-weight:900;font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);color:var(--bone);white-space:nowrap}
-.win-stats span{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim)}
-.win-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
-.win-card{border:1px solid var(--line);background:var(--ink);padding:clamp(1.4rem,3vw,2rem);display:flex;flex-direction:column;gap:0.9rem}
-.win-big{font-family:'Archivo';font-weight:900;font-size:clamp(2.4rem,1.8rem + 3vw,3.8rem);line-height:0.95;letter-spacing:-0.03em;color:var(--bone)}
-.win-big small{display:block;margin-top:0.5rem;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim)}
-.win-card .win-stats{margin-top:auto}
-@media (max-width:980px){.win-grid{grid-template-columns:minmax(0,1fr)}.win-story{grid-template-columns:minmax(0,1fr)}}
-
-/* conversion 11/2026: erster handy-bildschirm + mitlaufender button */
-@media (max-width:640px){
-  .hero-inner{padding-top:5.2rem;padding-bottom:1.4rem}
-  .hero h1{font-size:clamp(2rem,9.6vw,2.6rem);margin-top:0.8rem}
-  .hero .kicker{margin-top:0.45rem}
-  .hero-what{margin-top:0.8rem;font-size:0.98rem;line-height:1.4}
-  .hero-lead{margin-top:0.7rem;font-size:0.95rem;line-height:1.45}
-  .hero-cta{margin-top:1.1rem;gap:0.6rem}
-  .hero .scroll-hint{display:none}
-  .subhero-inner{padding-top:5.2rem;padding-bottom:1.6rem}
-  .subhero h1{font-size:clamp(1.85rem,8.6vw,2.4rem);margin-top:0.8rem}
-  .subhero .sublead{margin-top:0.9rem;font-size:0.98rem;line-height:1.45}
-  .subhero .hero-cta{margin-top:1.1rem}
-}
-.sticky-cta{display:none}
-@media (max-width:760px){
-  .sticky-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;padding:0.95rem 1rem;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,0.55);transform:translateY(160%);transition:transform .25s ease;will-change:transform}
-  .sticky-cta.on{transform:translateY(0)}
-}
-@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -449,12 +41,105 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
 }
 </script>
 
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Hallmark · shape: Stat-Led · genre: editorial · theme: brand · redesign: full
+ * paper: #0A0A0A, bands in bone #F2EFE9 · accent: #E03030 · display: Archivo · body: Archivo · figures: JetBrains Mono, the owner's rule that mono is only for figures · hero: Index · nav: edge-aligned bar, the destinations the site already had · footer: statement · signature: Michael's deadlift, 135 to 210 kg, at poster size
+ * axes: dark/grotesk-heavy/warm · second accent: steel #3E4A52 (bands: Four reasons, Process; figures and counters) · posture: Restrained · contrast: pass · fold: pass · draw: 0f4fec · job: book · v2.0.0 */
+/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 partial (the figures stay in JetBrains Mono because the owner asked for mono on figures; now declared and set larger) */
+/* Hallmark · finish-review: subagent · recapture asked for the phone page below 16384px, which the render tier cannot shoot · 8 provisional findings · 7 resolved 1 partial (offer rows got larger terms, no new figures) · gap: phone page from Ueber mich down not reviewed */
+/* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V4 · weakest: E, fifteen content sections had to stay, so each got its own composition and paper instead of a cut */
+/* Hallmark · waive 49b · the webinar link is a full phrase, two lines at most on a phone · Start with the free back webinar is the owner's wording for the webinar link */
+/* Hallmark · dismissed 41 · the red carries only the booking label at 20px weight 900, large text, 3.95:1 clears the 3:1 it needs */
+/* Hallmark · dismissed 40 · the mobile menu booking link is 25px at weight 900 on the brand red, large text at 3.95:1 */
+/* Hallmark · dismissed 59 · fifteen sections because the owner keeps every fact and every anchor of the old page; each got its own composition */
+/* Hallmark · answered F4 · every filled red control is the same booking action (hero, close, phone bar, phone menu), one recipe */
+/* Hallmark · dropped the hero webinar link and the scroll cue · 58 and 66 name them; webinar.html stays in the nav, the close and the footer */
+/* Hallmark · reworded "Numbers don't lie." to "Numbers don’t lie." · F1 names the straight apostrophe */
+/* Hallmark · copy: verbatim · the English page keeps the owner's own sentences; only eyebrows, glued arrows and middle-dot strings were taken out, so 19 reports the "No ..." sentences of his voice as a note */
+/* Hallmark · dropped the eyebrows, the offer labels, the glued arrows and the middle-dot strings · 54 and 63 name them; every fact they carried is in the heading or the row beside it */
+/* Hallmark · en/index.html follows the German home page: same system (/design.md), same composition, the English page's own copy and links */
+/* tokens, base, controls, chrome and the shared components live in /assets/css/tf.css (system: /design.md); below, only what this page alone has */
+/* hero: the head, the coach, and four results as the lead */
+.hero { padding-block: var(--space-xl); }
+.first-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-xl); row-gap: var(--space-xl); align-items: stretch; }
+.first-text { display: grid; gap: var(--space-lg); justify-items: start; align-content: center; }
+.first-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+.first-media { color: var(--color-ink); min-height: clamp(24rem, 60svh, 40rem); position: relative; overflow: hidden; background: var(--color-paper-3); }
+.first-media picture { position: absolute; inset: 0; }
+.first-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.first-index { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--color-rule); }
+.first-index a { display: block; padding: var(--space-md) var(--space-lg) 0; border-left: 1px solid var(--color-rule); text-decoration: none; }
+.first-index li:first-child a { padding-left: 0; border-left: 0; }
+.first-index .fig { display: block; font-size: var(--text-index); line-height: 1.2; white-space: nowrap; }
+.first-index span { display: block; line-height: 1.3; font-size: var(--text-md); color: var(--color-muted); transition: color var(--dur-short) var(--ease-out); }
+.first-index a:hover span { color: var(--color-ink); }
+
+/* client wins: one result at poster size, the others as rows */
+.win-fig { font-size: var(--text-poster); line-height: 1; white-space: nowrap; color: var(--color-emph); }
+.win-cap { margin-top: var(--space-xs); font-size: var(--text-lead); font-weight: 700; }
+.win-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); row-gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
+.win-lead h3 { font-size: var(--text-2xl); line-height: 1.12; max-width: 24ch; }
+.win-rows { margin-top: var(--space-3xl); border-bottom: 1px solid var(--color-rule); }
+.win-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 7fr); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: start; padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); }
+.win-big { font-size: var(--text-3xl); line-height: 1; white-space: nowrap; }
+.win-big + p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.inline-stats { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin-top: var(--space-md); }
+.inline-stats dt { font-size: var(--text-md); white-space: nowrap; }
+.inline-stats dd { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* pain is a message */
+.truth-copy { display: grid; gap: var(--space-lg); }
+
+/* weak things break */
+.shout { font-family: var(--font-display); font-weight: 900; font-size: var(--text-shout); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; display: flex; flex-wrap: wrap; column-gap: 0.28em; overflow-wrap: break-word; min-width: 0; }
+.shout-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); row-gap: var(--space-md); align-items: baseline; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.shout-foot .src { font-weight: 700; }
+.shout-foot .line { font-size: var(--text-lead); line-height: 1.45; max-width: 46ch; }
+
+/* about: the portrait, the story, three numbers */
+.about-text { display: grid; gap: var(--space-md); justify-items: start; }
+.about-text h2 { margin-bottom: var(--space-md); }
+
+/* community: one photograph across */
+.human { height: clamp(30rem, 52vw, 46rem); overflow: hidden; background: var(--color-paper-3); }
+.human img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.human::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--scrim) 0%, var(--scrim-0) 62%); }
+.human-copy { position: absolute; inset: auto 0 0 0; z-index: var(--z-base); padding-bottom: var(--space-2xl); display: grid; gap: var(--space-sm); color: var(--bone); }
+.human-copy .big { font-family: var(--font-display); font-weight: 900; font-size: var(--text-section); line-height: 1.03; letter-spacing: var(--tracking-display); text-transform: uppercase; max-width: 28ch; }
+
+@media (max-width: 68.75rem) {
+  .first-grid { grid-template-columns: minmax(0, 1fr); }
+  .first-media { color: var(--color-ink); min-height: 0; aspect-ratio: 4 / 5; order: 3; }
+  .first-index { order: 2; }
+}
+@media (max-width: 60rem) {
+  .win-lead, .shout-foot { grid-template-columns: minmax(0, 1fr); }
+  .first-media { color: var(--color-ink); min-height: 0; aspect-ratio: 4 / 5; order: 3; }
+  .first-index { order: 2; }
+  .first-index { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); }
+  .first-index li:nth-child(odd) a { padding-left: 0; border-left: 0; }
+  .win-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .win-row > :last-child { grid-column: 1 / -1; }
+  .human { height: 30rem; }
+}
+@media (max-width: 40rem) {
+  .first-index a { padding-inline: var(--space-sm); }
+  .first-index li:nth-child(odd) a { padding-left: 0; }
+  .win-row { grid-template-columns: minmax(0, 1fr); }
+  .first-cta { width: 100%; }
+  .first-cta .btn { flex: 1 1 100%; }
+}
+</style>
+
 <link rel="alternate" hreflang="de" href="https://www.tayfunctional.de/">
 <link rel="alternate" hreflang="en" href="https://www.tayfunctional.de/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.tayfunctional.de/">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3c2ab562-c82d-4cb7-ae4e-884870148897"></script>
 </head>
 <body>
+
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="site-head" id="head">
   <a href="#top" class="brand" aria-label="Tayfunctional home">TAYFUNCTIONAL<span>.</span></a>
@@ -466,7 +151,7 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
     <a class="navlink" href="about.html">About</a>
     <span class="langsw" role="group" aria-label="Language"><a href="/" data-lang="de">DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/" data-lang="en" class="on">EN</a></span>
     <a class="btn btn-primary desktop-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=nav" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="nav">Intro call</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
@@ -486,325 +171,348 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
   <a href="about.html" data-close>About</a>
   <a href="discounts.html" data-close>Save with me</a>
   <a href="#kontakt" data-close>Contact</a>
-  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=mobilemenu" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="mobilemenu">Book an intro call →</a>
+  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=mobilemenu" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="mobilemenu">Book an intro call</a>
   <span class="langsw" role="group" aria-label="Language"><a href="/" data-lang="de" data-close>DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/" data-lang="en" class="on" data-close>EN</a></span>
 </div>
 
 <main id="top">
 
   <section class="hero" aria-label="Intro">
-    <div class="hero-media">
-      <picture>
-        <source srcset="../assets/img/hero.webp" type="image/webp">
-        <img src="../assets/img/hero.jpg" alt="Tayfun Ertural training with battle ropes" width="1600" height="2400" fetchpriority="high">
-      </picture>
-    </div>
-    <div class="hero-inner wrap">
-      <span class="eyebrow">Rehab &amp; Performance Coaching · Ingolstadt</span>
-      <h1>Not the coach who holds your hand.</h1>
-      <span class="kicker">The one who tells you <b>the truth.</b> </span>
-      <p class="hero-what">Rehab and performance coaching in person in Ingolstadt and online across Germany, Austria and Switzerland. For everyone the usual route has not helped.</p>
-      <p class="hero-lead">I do not just fix your pain. I show you why it started, and make sure it does not come back.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=hero" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="hero">Book an intro call <span class="ico">↗</span></a>
-        <a class="btn btn-ghost" href="#angebote">See the options</a>
-      </div>
-      <a class="webinar-hint" href="webinar.html">Not ready for a call yet? <b>Start with the free back webinar &rarr;</b></a>
-    </div>
-    <span class="scroll-hint" aria-hidden="true">Scroll ↓</span>
-  </section>
-
-  <section class="proof" aria-label="Results in numbers">
-    <div class="proof-grid">
-      <a class="proof-item" href="#client-wins">
-        <div class="proof-num">50+</div>
-        <p class="proof-label">athletes guided back<br>to performance</p>
-      </a>
-      <a class="proof-item" href="#client-wins">
-        <div class="proof-num">10+</div>
-        <p class="proof-label">years in sport</p>
-      </a>
-      <a class="proof-item" href="#client-wins">
-        <div class="proof-num">&#8734;</div>
-        <p class="proof-label">Never done learning<br>always evolving</p>
-      </a>
-      <a class="proof-item" href="#client-wins">
-        <div class="proof-num">250+</div>
-        <p class="proof-label">video analyses<br>in 2026 alone</p>
-      </a>
-    </div>
-  </section>
-
-  <section class="wins pad" id="client-wins" aria-label="Client wins">
-    <div class="wrap">
-      <div class="wins-head reveal">
-        <span class="eyebrow">Client wins</span>
-        <h2>Numbers don't lie.</h2>
-        <p>Real values from my athletes' training app. No before and after photo, just kilos, reps and time.</p>
-      </div>
-      <article class="win-story reveal">
-        <div>
-          <span class="win-tag">Pain → Performance</span>
-          <h3>From a footballer with a wrecked knee to a 210 kg deadlift and a sub three hour marathon.</h3>
-          <p>Started with ligament and knee injuries from football. Within two years: deadlift from 135 to 210 kg and a marathon block with long runs up to 31 km. The strength stayed, with deadlifts up to 190 kg in the middle of marathon prep. His first Hyrox Doubles: straight onto the podium, 3rd place.</p>
-          <span class="win-who">Michael · Hyrox and marathon · 2 years</span>
+    <div class="container first-grid">
+      <div class="first-text">
+        <h1>Not the coach who holds your hand.</h1>
+        <p class="lead">The one who tells you the truth. Rehab and performance coaching, Ingolstadt and online.</p>
+        <div class="first-cta">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=hero" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="hero">Book an intro call</a>
+          <a class="btn btn-ghost" href="#angebote">See the options</a>
         </div>
-        <ul class="win-stats"><li><b>135 → 210 kg</b><span>Deadlift, +75 kg</span></li><li><b>85 → 136 kg</b><span>Back squat</span></li><li><b>31 km</b><span>Long run</span></li><li><b>Sub 3</b><span>Marathon</span></li><li><b>3rd place</b><span>First Hyrox Doubles</span></li></ul>
-      </article>
-      <div class="win-grid">
-        <article class="win-card reveal"><span class="win-tag">Performance</span><div class="win-big">+48 %<small>Squat in 7 months</small></div><p>From 55 kg to 89 kg in 7 months. From 3 to 15 pull-ups.</p><span class="win-who">Anna · Strength</span><ul class="win-stats"><li><b>55 → 89 kg</b><span>Back squat</span></li><li><b>110 kg</b><span>Deadlift</span></li><li><b>3 → 15</b><span>Pull-ups</span></li></ul></article>
-        <article class="win-card reveal"><span class="win-tag">Performance</span><div class="win-big">+33 kg<small>Deadlift in 2 months</small></div><p>From 110 to 143 kg. Started with seated ring pull-ups, now 10 strict pull-ups. Plus a half marathon block.</p><span class="win-who">Julia · Strength and running</span><ul class="win-stats"><li><b>110 → 143 kg</b><span>Deadlift</span></li><li><b>10</b><span>strict pull-ups</span></li><li><b>43:00 → 42:00</b><span>8 km</span></li></ul></article>
-        <article class="win-card reveal"><span class="win-tag">Rehab</span><div class="win-big">13<small>months to race day</small></div><p>Started with shoulder and ankle problems, then a setback with the back. After that back to sport and on the start line in October.</p><span class="win-who">Tobias · Rehab to race</span><ul class="win-stats"><li><b>9 → 12</b><span>Chin-ups to pull-ups</span></li><li><b>5:00 → 4:35</b><span>min/km at RPE 9, in 4 weeks</span></li><li><b>244</b><span>sessions</span></li></ul></article>
       </div>
+      <figure class="first-media">
+        <picture>
+          <source srcset="../assets/img/hero.webp" type="image/webp">
+          <img src="../assets/img/hero.jpg" alt="Tayfun Ertural training with battle ropes" width="1600" height="2400" fetchpriority="high">
+        </picture>
+      </figure>
+      <ul class="first-index" aria-label="Results of my athletes">
+        <li><a href="#client-wins"><b class="fig">135 to 210 kg</b><span>Deadlift, Michael</span></a></li>
+        <li><a href="#client-wins"><b class="fig">55 to 89 kg</b><span>Back squat, Anna</span></a></li>
+        <li><a href="#client-wins"><b class="fig">110 to 143 kg</b><span>Deadlift, Julia</span></a></li>
+        <li><a href="#client-wins"><b class="fig">5:00 to 4:35</b><span>min/km at RPE 9, Tobias</span></a></li>
+      </ul>
     </div>
   </section>
 
 
-  <section class="truth pad" aria-label="Positioning">
-    <div class="wrap truth-grid">
-      <div class="truth-copy reveal">
-        <span class="eyebrow">Pain <span class="arrow">→</span> Performance</span>
-        <p class="big">Pain is not random.<br>It is a message.</p>
-        <p class="lead">Most people fight the symptom and then wonder why it keeps coming back. I go after the cause. A full movement assessment from your feet to your shoulders, and then a plan that holds. No band-aid. No excuses. No sugarcoating.</p>
+  <section class="wins bone sec" id="client-wins" aria-label="Client wins">
+    <div class="container">
+      <div class="head reveal">
+        <h2>Numbers don&rsquo;t lie.</h2>
+        <p class="lead">Real values from my athletes&rsquo; training app. No before and after photo, just kilos, reps and time.</p>
       </div>
-      <div class="truth-media reveal">
+      <article class="win-story">
+        <p class="win-fig fig">135 → 210 kg</p>
+        <p class="win-cap">Deadlift, +75 kg</p>
+        <div class="win-lead">
+          <h3>From a footballer with a wrecked knee to a 210 kg deadlift and a sub three hour marathon.</h3>
+          <div class="stack">
+            <p>Started with ligament and knee injuries from football. Within two years: deadlift from 135 to 210 kg and a marathon block with long runs up to 31 km. The strength stayed, with deadlifts up to 190 kg in the middle of marathon prep. His first Hyrox Doubles: straight onto the podium, 3rd place.</p>
+            <p class="who"><b>Michael</b>, Hyrox and marathon, 2 years</p>
+          </div>
+        </div>
+        <dl class="stats">
+          <div><dt class="fig">85 → 136 kg</dt><dd>Back squat</dd></div>
+          <div><dt class="fig">31 km</dt><dd>Long run</dd></div>
+          <div><dt class="fig">Sub 3</dt><dd>Marathon</dd></div>
+          <div><dt class="fig">3rd place</dt><dd>First Hyrox Doubles</dd></div>
+        </dl>
+      </article>
+      <div class="win-rows">
+        <article class="win-row">
+          <div><h3>Anna</h3><p class="who">Strength</p></div>
+          <div><p class="win-big fig">+48 %</p><p>Squat in 7 months</p></div>
+          <div>
+            <p>From 55 kg to 89 kg in 7 months. From 3 to 15 pull-ups.</p>
+            <dl class="inline-stats"><div><dt class="fig">55 → 89 kg</dt><dd>Back squat</dd></div><div><dt class="fig">110 kg</dt><dd>Deadlift</dd></div><div><dt class="fig">3 → 15</dt><dd>Pull-ups</dd></div></dl>
+          </div>
+        </article>
+        <article class="win-row">
+          <div><h3>Julia</h3><p class="who">Strength and running</p></div>
+          <div><p class="win-big fig">+33 kg</p><p>Deadlift in 2 months</p></div>
+          <div>
+            <p>From 110 to 143 kg. Started with seated ring pull-ups, now 10 strict pull-ups. Plus a half marathon block.</p>
+            <dl class="inline-stats"><div><dt class="fig">110 → 143 kg</dt><dd>Deadlift</dd></div><div><dt class="fig">10</dt><dd>strict pull-ups</dd></div><div><dt class="fig">43:00 → 42:00</dt><dd>8 km</dd></div></dl>
+          </div>
+        </article>
+        <article class="win-row">
+          <div><h3>Tobias</h3><p class="who">Rehab to race</p></div>
+          <div><p class="win-big fig">13</p><p>months to race day</p></div>
+          <div>
+            <p>Started with shoulder and ankle problems, then a setback with the back. After that back to sport and on the start line in October.</p>
+            <dl class="inline-stats"><div><dt class="fig">9 → 12</dt><dd>Chin-ups to pull-ups</dd></div><div><dt class="fig">5:00 → 4:35</dt><dd>min/km at RPE 9, in 4 weeks</dd></div><div><dt class="fig">244</dt><dd>sessions</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="truth sec" aria-label="Positioning">
+    <div class="container split">
+      <div class="truth-copy reveal">
+        <h2 class="statement">Pain is not random.<br>It is a message.</h2>
+        <p class="lead">I do not just fix your pain. I show you why it started, and make sure it does not come back.</p>
+        <p class="dim">Most people fight the symptom and then wonder why it keeps coming back. I go after the cause. A full movement assessment from your feet to your shoulders, and then a plan that holds. No band-aid. No excuses. No sugarcoating.</p>
+      </div>
+      <figure class="photo truth-media">
         <picture>
           <source srcset="../assets/img/truth.webp" type="image/webp">
           <img src="../assets/img/truth.webp" alt="Tayfun Ertural in the gym, focused" loading="lazy" width="1400" height="2106">
         </picture>
-        <span class="truth-tag">Science-backed · Street-tested</span>
-      </div>
+        <figcaption>Science-backed, street-tested.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="pad" aria-label="Who this is for">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Who this is for</span>
+  <section class="sec ruled" aria-label="Who this is for">
+    <div class="container cols">
+      <div class="stick reveal">
         <h2>You have tried everything already.</h2>
+        <p class="lead">For everyone the usual route has not helped.</p>
       </div>
-      <ul class="checklist">
-        <li class="reveal"><span class="n">01</span><span>Physio helped for a while, then the pain came back.</span></li>
-        <li class="reveal"><span class="n">02</span><span>Your doctor says take it easy. But resting does not make it better, it makes you weaker.</span></li>
-        <li class="reveal"><span class="n">03</span><span>You train hard, but some niggle keeps stopping you.</span></li>
-        <li class="reveal"><span class="n">04</span><span>You want to perform again without your body quitting on you.</span></li>
-      </ul>
-      <p class="lead reveal" style="margin-top:2.4rem">If you recognise yourself here, you are in the right place. For working people who have been fighting their back for years, who used to be athletic, and for whom physio, doctor and specialist were not enough.</p>
+      <div>
+        <ol class="rows checklist">
+          <li>Physio helped for a while, then the pain came back.</li>
+          <li>Your doctor says take it easy. But resting does not make it better, it makes you weaker.</li>
+          <li>You train hard, but some niggle keeps stopping you.</li>
+          <li>You want to perform again without your body quitting on you.</li>
+        </ol>
+        <p class="after-rows"><b>If you recognise yourself here, you are in the right place.</b> For working people who have been fighting their back for years, who used to be athletic, and for whom physio, doctor and specialist were not enough.</p>
+      </div>
     </div>
   </section>
 
-  <section class="befunde pad" aria-label="Why Tayfunctional">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">The findings</span>
+  <section class="befunde steel sec-s" aria-label="Why Tayfunctional">
+    <div class="container">
+      <div class="head reveal">
         <h2>Four reasons it holds this time.</h2>
       </div>
-      <div class="befund-grid">
-        <article class="befund reveal">
-          <div class="tag"><span class="code">Finding 01</span><span class="idx">01</span></div>
+      <ol class="quad befund-grid">
+        <li>
           <h3>Cause, not band-aid</h3>
           <p>Every coaching starts with a full assessment: a movement analysis from your feet to your shoulders, plus force plate data when we work in person. I find where the chain breaks, including where physios and doctors got stuck.</p>
-        </article>
-        <article class="befund reveal">
-          <div class="tag"><span class="code">Finding 02</span><span class="idx">02</span></div>
+        </li>
+        <li>
           <h3>Built around you</h3>
           <p>No off-the-shelf programmes. Your plan comes out of your body, your daily life and your goal. Nothing copied, everything individual.</p>
-        </article>
-        <article class="befund reveal">
-          <div class="tag"><span class="code">Finding 03</span><span class="idx">03</span></div>
+        </li>
+        <li>
           <h3>No-nonsense accountability</h3>
           <p>In a world of people telling you what you want to hear, I am the one who follows up. No shortcuts, no excuses, no hand-holding. Results instead.</p>
-        </article>
-        <article class="befund reveal">
-          <div class="tag"><span class="code">Finding 04</span><span class="idx">04</span></div>
+        </li>
+        <li>
           <h3>Science meets the street</h3>
           <p>Over ten years of combat sports, functional fitness since 2016, certificates on top. But the only proof that counts: more than 50 athletes I have guided back to performance.</p>
-        </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wtb bone sec-s" aria-label="Weak things break">
+    <div class="container">
+      <p class="shout words"><span>Weak</span><span>Things</span><span>Break.</span></p>
+      <div class="shout-foot">
+        <p class="src">Westside Barbell</p>
+        <p class="line">A body that gives way is not fate. It is a body nobody ever taught to carry a load.</p>
       </div>
     </div>
   </section>
 
-
-  <section class="wtb" aria-label="Weak things break">
-    <div class="wrap">
-      <p class="words"><span>Weak</span><span>Things</span><span>Break.</span></p>
-      <p class="src">Westside Barbell</p>
-      <p class="line">A body that gives way is not fate. It is a body nobody ever taught to carry a load.</p>
-    </div>
-  </section>
-
-  <section class="pad" id="angebote" aria-label="Options">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Options</span>
+  <section class="sec" id="angebote" aria-label="Options">
+    <div class="container">
+      <div class="head reveal">
         <h2>How we work together.</h2>
-        <p class="lead" style="margin-top:1.2rem">One principle, whichever route: find the cause, build performance, stay with it. Which one fits you is what the intro call is for. I only take on a limited number of clients, so every collaboration starts right there.</p>
+        <p class="lead">One principle, whichever route: find the cause, build performance, stay with it. Which one fits you is what the intro call is for.</p>
       </div>
-      <div class="offer-grid">
-        <article class="offer reveal">
-          <span class="label">Performance</span>
-          <h3>Functional &amp; Perfor&shy;mance Coaching</h3>
-          <div class="price">Standard or Premium</div>
-          <div class="term">Minimum term 6 or 3 months</div>
-          <div class="where">In person in Ingolstadt and online</div>
-          <span class="save-tag">Annual plan in Premium</span>
+      <div class="offers offer-grid">
+        <article class="offer">
+          <div>
+            <h3>Functional &amp; Perfor&shy;mance Coaching</h3>
+            <a class="tlink" href="performance.html">To Performance Coaching</a>
+          </div>
+          <ul class="terms">
+            <li class="price">Standard or Premium</li>
+            <li>Minimum term 6 or 3 months</li>
+            <li>In person in Ingolstadt and online</li>
+            <li>Annual plan in Premium</li>
+          </ul>
           <p>Two versions. Standard: assessment week in the app, fixed 12-week blocks and feedback once a week. Premium: full assessment, ongoing adjustment, feedback on every session and WhatsApp support. For anyone who wants real progress again.</p>
-          <div class="offer-cta"><a class="btn btn-ghost" href="performance.html">Learn more →</a></div>
         </article>
-        <article class="offer reveal">
-          <span class="label">Rehab</span>
-          <h3>Rehab Coaching</h3>
-          <div class="price">1, 2 or 4 PT sessions</div>
-          <div class="term">Minimum term 3 months</div>
-          <div class="where">In person in Ingolstadt and online</div>
+        <article class="offer">
+          <div>
+            <h3>Rehab Coaching</h3>
+            <a class="tlink" href="rehab.html">To Rehab Coaching</a>
+          </div>
+          <ul class="terms">
+            <li class="price">1, 2 or 4 PT sessions</li>
+            <li>Minimum term 3 months</li>
+            <li>In person in Ingolstadt and online</li>
+          </ul>
           <p>Begins with the full assessment, then back to your sport with science and biomechanics. Your plan is reverse engineered: we define the goal, the duration and the timeframe, and your plan grows out of that. I work your feedback in faster than in Functional &amp; Performance Coaching. And I share what I know, so you still know exactly what to do after the Rehab Coaching ends.</p>
-          <div class="offer-cta"><a class="btn btn-ghost" href="rehab.html">Learn more →</a></div>
         </article>
-        <article class="offer reveal">
-          <span class="label">Back</span>
-          <h3>90-Day Back Reset</h3>
-          <div class="price">1,900 &euro; one-off</div>
-          <div class="term">or 3 &times; 700 &euro; &middot; 90 days</div>
-          <div class="where">In person in Ingolstadt and online</div>
+        <article class="offer">
+          <div>
+            <h3>90-Day Back Reset</h3>
+            <a class="tlink" href="back-reset.html">To the Back Reset</a>
+          </div>
+          <ul class="terms">
+            <li class="price"><span class="fig">1,900&nbsp;&euro;</span> one-off</li>
+            <li>or <span class="fig">3 &times; 700&nbsp;&euro;</span>, 90 days</li>
+            <li>In person in Ingolstadt and online</li>
+          </ul>
           <p>For anyone who has been fighting their back for years. Assessment, six PT sessions and three months of support in one fixed 90-day programme, with a 4-week commitment. By the end you know yourself why your back reacted the way it did.</p>
-          <div class="offer-cta"><a class="btn btn-ghost" href="back-reset.html">Learn more &rarr;</a></div>
         </article>
-        <article class="offer reveal">
-          <span class="label">Running</span>
-          <h3>Running Coaching</h3>
-          <div class="price">Feedback every week</div>
-          <div class="term">Minimum term 6 months</div>
-          <div class="where">Fully online</div>
+        <article class="offer">
+          <div>
+            <h3>Running Coaching</h3>
+            <a class="tlink" href="running-coaching.html">To Running Coaching</a>
+          </div>
+          <ul class="terms">
+            <li class="price">Feedback every week</li>
+            <li>Minimum term 6 months</li>
+            <li>Fully online</li>
+          </ul>
           <p>Your running plan gets written after an intro call, not downloaded. Running plus two strength sessions a week in one build, straight to your sports watch via TrainingPeaks. Loom video feedback once a week, questions right on the session. No WhatsApp support.</p>
-          <div class="offer-cta"><a class="btn btn-ghost" href="running-coaching.html">Learn more →</a></div>
         </article>
       </div>
-      <div class="entry reveal">
-        <div>
-          <span class="e-tag">Starting point &middot; from 350 &euro;</span>
+      <div class="pair">
+        <div class="entry">
           <h3>Assessment</h3>
+          <p class="from">Starting point from <span class="fig">350&nbsp;&euro;</span></p>
           <p>90 minutes analysing your problem: injury history, context, movement and tests, then your guide with success criteria. In person or online. No program, but clarity on what is going on. Also available as an intensive package with three days in Ingolstadt.</p>
+          <a class="btn btn-ghost" href="assessment.html">To the assessment</a>
         </div>
-        <a class="btn btn-ghost" href="assessment.html">To the assessment &rarr;</a>
-      </div>
-      <div class="speak reveal">
-        <span class="label">Business</span>
-        <h3>Speaking &amp; education</h3>
-        <p>Talks and education for gyms, teams and coaches. Biomechanics, rehab thinking and an honest training philosophy, straight from practice instead of a textbook.</p>
-        <a class="btn btn-primary" href="mailto:apex.performance.official@gmail.com?subject=Speaking%20%26%20education%20enquiry" data-umami-event="Mail">Send an enquiry by email <span class="ico">&#8599;</span></a>
+        <div class="speak">
+          <h3>Speaking &amp; education</h3>
+          <p>Talks and education for gyms, teams and coaches. Biomechanics, rehab thinking and an honest training philosophy, straight from practice instead of a textbook.</p>
+          <a class="btn btn-ghost" href="mailto:apex.performance.official@gmail.com?subject=Speaking%20%26%20education%20enquiry" data-umami-event="Mail">Send an enquiry by email</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="pad befunde" id="ablauf-kurz" aria-label="Process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">How it works</span>
+  <section class="steel sec-s" id="ablauf-kurz" aria-label="Process">
+    <div class="container">
+      <div class="head reveal">
         <h2>Four steps. No guesswork.</h2>
       </div>
-      <div class="steps">
-        <div class="step reveal"><span class="sn">01</span><div><h3>Assessment</h3><p>We look at where you really stand: movement, history, daily life and goal. In person with force plates, online on a video call.</p></div></div>
-        <div class="step reveal"><span class="sn">02</span><div><h3>Your plan</h3><p>That becomes your individual phase plan, with phase starts, deloads and exit criteria. Nothing off the shelf.</p></div></div>
-        <div class="step reveal"><span class="sn">03</span><div><h3>Execution</h3><p>You train to plan in the app and give me feedback through comments and video.</p></div></div>
-        <div class="step reveal"><span class="sn">04</span><div><h3>Adjust and progress</h3><p>I adjust the next week to your feedback. We progress when you are ready and pull back when life gets in the way.</p></div></div>
-      </div>
-      <p class="teaser-foot reveal">Standard and Running Coaching are leaner: fixed 12-week blocks and Loom video feedback once a week. The full process is on the pages for <a href="performance.html#ablauf">Functional &amp; Performance Coaching</a> and <a href="rehab.html#ablauf">Rehab Coaching</a>.</p>
+      <ol class="steps">
+        <li><h3>Assessment</h3><p>We look at where you really stand: movement, history, daily life and goal. In person with force plates, online on a video call.</p></li>
+        <li><h3>Your plan</h3><p>That becomes your individual phase plan, with phase starts, deloads and exit criteria. Nothing off the shelf.</p></li>
+        <li><h3>Execution</h3><p>You train to plan in the app and give me feedback through comments and video.</p></li>
+        <li><h3>Adjust and progress</h3><p>I adjust the next week to your feedback. We progress when you are ready and pull back when life gets in the way.</p></li>
+      </ol>
+      <p class="foot-note teaser-foot">Standard and Running Coaching are leaner: fixed 12-week blocks and Loom video feedback once a week. The full process is on the pages for <a href="performance.html#ablauf">Functional &amp; Performance Coaching</a> and <a href="rehab.html#ablauf">Rehab Coaching</a>.</p>
     </div>
   </section>
 
-  <section class="pad" id="vor-ort-online" aria-label="In person and online">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">In person and online</span>
-        <h2>Ingolstadt or anywhere in the region. Same standard.</h2>
-        <p class="lead" style="margin-top:1.2rem">I coach in person in Ingolstadt and online with athletes across Germany, Austria and Switzerland. This is how coaching at a distance works.</p>
+  <section class="sec" id="vor-ort-online" aria-label="In person and online">
+    <div class="container">
+      <div class="head stacked reveal">
+        <h2 class="wide">Ingolstadt or anywhere in the region. Same standard.</h2>
+        <p class="lead">I coach in person in Ingolstadt and online with athletes across Germany, Austria and Switzerland. This is how coaching at a distance works.</p>
       </div>
-      <div class="remote-grid">
-        <article class="remote reveal">
-          <span class="r-tag">Performance &middot; Rehab</span>
+      <div class="pairs remote-grid">
+        <article>
           <h3>Your phase plan in TrainHeroic</h3>
-          <p>Every athlete gets an individual phase plan in the TrainHeroic app. You leave feedback in the comments and send videos of your technique, and I adjust the next week around it.</p>
+          <div>
+            <p>Every athlete gets an individual phase plan in the TrainHeroic app. You leave feedback in the comments and send videos of your technique, and I adjust the next week around it.</p>
+            <p>Performance and Rehab</p>
+          </div>
         </article>
-        <article class="remote reveal">
-          <span class="r-tag">Running</span>
+        <article>
           <h3>Straight to your sports watch</h3>
-          <p>Your plan goes through TrainingPeaks straight to your sports watch. Once a week you get Loom video feedback, then I adjust. You ask your questions right on the session.</p>
+          <div>
+            <p>Your plan goes through TrainingPeaks straight to your sports watch. Once a week you get Loom video feedback, then I adjust. You ask your questions right on the session.</p>
+            <p>Running</p>
+          </div>
         </article>
-        <article class="remote reveal">
-          <span class="r-tag">Measuring</span>
+        <article>
           <h3>Measured where it makes sense</h3>
-          <p>Field tests for pace and heart rate zones when they matter for your goal. Force plate diagnostics when we work in person. Not everyone needs every test.</p>
+          <div>
+            <p>Field tests for pace and heart rate zones when they matter for your goal. Force plate diagnostics when we work in person. Not everyone needs every test.</p>
+          </div>
         </article>
-      </div>
-      <div class="onsite reveal">
-        <span class="o-tag">In person in Ingolstadt only</span>
-        <p>Force plate diagnostics and personal training sessions at the gym. Everything else works online just the same.</p>
+        <div class="onsite">
+          <p class="pairs-t">In person in Ingolstadt only</p>
+          <div>
+            <p>Force plate diagnostics and personal training sessions at the gym. Everything else works online just the same.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-
-
-  <section class="notfor pad" aria-label="Who this is not for">
-    <div class="wrap notfor-grid">
-      <div class="notfor-lead reveal">
-        <span class="eyebrow">Honesty up front</span>
-        <h2 style="font-size:clamp(1.9rem,1.4rem + 3vw,3.6rem);margin-top:1.1rem">I do not work with everyone.</h2>
+  <section class="notfor bone sec" aria-label="Who this is not for">
+    <div class="container cols">
+      <div class="stick notfor-lead reveal">
+        <h2>I do not work with everyone.</h2>
         <p>I put real time into every client. So I would rather filter early than pour energy into someone who does not actually want it. That protects your results and mine.</p>
         <p>That is also why I only take on a limited number of new clients. If there is no space right now, I will tell you openly on the intro call.</p>
         <p>Read the list honestly. If you recognise yourself in it, save yourself the intro call.</p>
       </div>
-      <div class="reveal">
-        <ul class="nolist">
-          <li><span class="x">01</span><span>You are looking for the cheapest coach. There will always be someone cheaper than me.</span></li>
-          <li><span class="x">02</span><span>You want a plan but will not report back. Without your videos and your feedback I cannot adjust anything.</span></li>
-          <li><span class="x">03</span><span>You want something done to you instead of understanding what is going on in your body.</span></li>
-          <li><span class="x">04</span><span>You argue every adjustment instead of trying it first.</span></li>
-          <li><span class="x">05</span><span>You are looking for the shortcut. There is none, and anyone who tells you otherwise is selling you something.</span></li>
-          <li><span class="x">06</span><span>You drop out the moment it gets hard. That is exactly where the work starts.</span></li>
-          <li><span class="x">07</span><span>You want to hear what is comfortable instead of what is true.</span></li>
-        </ul>
-        <p class="notfor-close">If none of this sounds like you, we are probably a good fit.</p>
+      <div>
+        <ol class="rows nolist">
+          <li>You are looking for the cheapest coach. There will always be someone cheaper than me.</li>
+          <li>You want a plan but will not report back. Without your videos and your feedback I cannot adjust anything.</li>
+          <li>You want something done to you instead of understanding what is going on in your body.</li>
+          <li>You argue every adjustment instead of trying it first.</li>
+          <li>You are looking for the shortcut. There is none, and anyone who tells you otherwise is selling you something.</li>
+          <li>You drop out the moment it gets hard. That is exactly where the work starts.</li>
+          <li>You want to hear what is comfortable instead of what is true.</li>
+        </ol>
+        <p class="after-rows notfor-close"><b>If none of this sounds like you, we are probably a good fit.</b></p>
       </div>
     </div>
   </section>
 
-  <section class="about pad" id="ueber" aria-label="About">
-    <div class="wrap about-grid">
-      <div class="about-media reveal">
-        <picture>
-          <source srcset="../assets/img/portrait.webp" type="image/webp">
-          <img src="../assets/img/portrait.jpg" alt="Portrait of Tayfun Ertural" loading="lazy" width="1100" height="1649">
-        </picture>
+  <section class="about sec" id="ueber" aria-label="About">
+    <div class="container">
+      <div class="split flip about-grid">
+        <figure class="photo tall about-media">
+          <picture>
+            <source srcset="../assets/img/portrait.webp" type="image/webp">
+            <img src="../assets/img/portrait.jpg" alt="Portrait of Tayfun Ertural" loading="lazy" width="1100" height="1649">
+          </picture>
+        </figure>
+        <div class="about-text reveal">
+          <h2>Out of the neighbourhood. Through combat sports. Into biomechanics.</h2>
+          <p>I am Tayfun Ertural. I grew up in Ingolstadt, out of the neighbourhood, with more than ten serious years in kickboxing and K1. That road taught me what discipline, loyalty and honesty actually mean, and what a body can take when you prepare it properly.</p>
+          <p>Today I combine that with biomechanics and rehab knowledge. I look at why your body does what it does, and build you up so you do not just become resilient again, but stronger than before.</p>
+          <p class="stmt">I had to get everything wrong so I can show you the fast way.</p>
+          <p>What is written here is a fraction. The rest I show you once we work together.</p>
+          <a class="btn btn-ghost" href="about.html">My full story</a>
+        </div>
       </div>
-      <div class="reveal">
-        <span class="eyebrow">About</span>
-        <h2>Out of the neighbourhood. Through combat sports. Into biomechanics.</h2>
-        <p>I am Tayfun Ertural. I grew up in Ingolstadt, out of the neighbourhood, with more than ten serious years in kickboxing and K1. That road taught me what discipline, loyalty and honesty actually mean, and what a body can take when you prepare it properly.</p>
-        <p>Today I combine that with biomechanics and rehab knowledge. I look at why your body does what it does, and build you up so you do not just become resilient again, but stronger than before.</p>
-        <p class="stmt">I had to get everything wrong so I can show you the fast way.</p>
-        <p>What is written here is a fraction. The rest I show you once we work together.</p>
-        <a class="btn btn-ghost" href="about.html">My full story</a>
-      </div>
+      <dl class="figs about-figs" aria-label="Results in numbers">
+        <div><dt class="fig">50+</dt><dd>athletes guided back to performance</dd></div>
+        <div><dt class="fig">10+</dt><dd>years in sport</dd></div>
+        <div><dt class="fig">250+</dt><dd>video analyses in 2026 alone</dd></div>
+        <div><dt class="words">Never done learning</dt><dd>always evolving</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="human" aria-label="Community">
     <img src="../assets/img/human.webp" alt="Tayfun Ertural hugging a client after training" loading="lazy" width="1400" height="2100">
-    <div class="wrap human-copy">
-      <span class="eyebrow">Provide · Protect · Love</span>
+    <div class="container human-copy">
       <p class="big">Hard on the work. Real with people.</p>
+      <p>Provide. Protect. Love.</p>
     </div>
   </section>
 
-
-  <section class="reviews pad" aria-label="Reviews">
-    <div class="wrap">
+  <section class="reviews well sec" aria-label="Reviews">
+    <div class="container">
       <div class="rev-top">
-        <div>
-          <span class="eyebrow">What my people say</span>
-          <h2 style="font-size:clamp(2rem,1.5rem + 3.5vw,4.4rem);margin-top:1.1rem">Not my words.<br>Theirs.</h2>
-        </div>
+        <h2>Not my words.<br>Theirs.</h2>
         <div class="rev-badge">
           <span class="rev-score">5,0</span>
           <div>
@@ -889,38 +597,43 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
       </div>
 
       <div class="rev-nav">
-        <div class="rev-dots" id="revDots" role="tablist" aria-label="Browse reviews"></div>
-        <a class="btn btn-ghost" href="https://g.page/r/CUi7IDOH4xq2EAE/review" target="_blank" rel="noopener">All reviews on Google <span class="ico">↗</span></a>
+        <div class="rev-ctl">
+          <div class="rev-dots" id="revDots" role="tablist" aria-label="Browse reviews"></div>
+          <button class="rev-pause" id="revPause" type="button" aria-pressed="false" hidden>Pause</button>
+        </div>
+        <a class="btn btn-ghost" href="https://g.page/r/CUi7IDOH4xq2EAE/review" target="_blank" rel="noopener">All reviews on Google</a>
       </div>
-      <p class="rev-note" style="margin-top:1.4rem;font-size:0.82rem;line-height:1.5;color:var(--bone-dim);max-width:60ch">Excerpts from reviews on my Google Business Profile, partly shortened, names abbreviated. You can read the full reviews on Google.</p>
+      <p class="rev-note">Excerpts from reviews on my Google Business Profile, partly shortened, names abbreviated. You can read the full reviews on Google.</p>
     </div>
   </section>
 
-  <section class="pad final" id="kontakt" aria-label="Contact">
-    <div class="wrap">
-      <span class="eyebrow reveal" style="justify-content:center">Contact</span>
+  <section class="final sec-l" id="kontakt" aria-label="Contact">
+    <div class="container final-grid">
       <h2 class="reveal">Ready to find the cause?</h2>
-      <p class="lead reveal">Book a free intro call. Thirty minutes in which we look honestly at where you stand and whether we fit. Not a sales pitch, a real conversation.</p>
-      <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=final" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="final">Book an intro call <span class="ico">↗</span></a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM me on Instagram</a>
+      <div class="final-side">
+        <p class="lead">Book a free intro call. Thirty minutes in which we look honestly at where you stand and whether we fit. Not a sales pitch, a real conversation.</p>
+        <div class="final-cta">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=final" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="final">Book an intro call</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM me on Instagram</a>
+        </div>
+        <ul class="micro"><li>30 min</li><li>no obligation</li><li>online</li></ul>
+        <p class="webinar-note">Not ready for a call yet? <a class="webinar-hint" href="webinar.html">Start with the free back webinar</a></p>
       </div>
-      <a class="webinar-hint reveal" href="webinar.html">Not ready for a call yet? <b>Start with the free back webinar &rarr;</b></a>
-      <p class="micro reveal">30 min · no obligation · online</p>
     </div>
   </section>
 
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
+  <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="brand">TAYFUNCTIONAL<span>.</span></div>
-        <p>Rehab and performance coaching from Ingolstadt. Pain <span class="arrow">→</span> Performance. Provide. Protect. Love.</p>
+        <p class="foot-line">Pain <span class="arrow">→</span> Performance.</p>
+        <p>Rehab and performance coaching from Ingolstadt. Provide. Protect. Love.</p>
       </div>
       <div class="foot-col">
-        <h4>Navigation</h4>
+        <h3>Navigation</h3>
         <a href="#angebote">Coaching</a>
         <a href="back-reset.html">90-Day Back Reset</a>
         <a href="running-coaching.html">Running Coaching</a>
@@ -929,21 +642,22 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
         <a href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=footer" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="footer">Book an intro call</a>
       </div>
       <div class="foot-col">
-        <h4>More</h4>
+        <h3>More</h3>
         <a href="webinar.html">Free webinar</a>
         <a href="brainsgains/">Free knowledge</a>
-<a href="discounts.html">Save with me</a>
+        <a href="discounts.html">Save with me</a>
         <a href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">Instagram</a>
         <a href="legal-notice.html">Legal notice</a>
         <a href="privacy.html">Privacy</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 Tayfun Ertural · Tayfunctional</p>
+      <p>© 2026 Tayfun Ertural, Tayfunctional</p>
       <p>Photos: @Mehmetguezl</p>
     </div>
   </div>
 </footer>
+
 
 <script>
 (function(){
@@ -988,13 +702,18 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
       dots.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',i===n?'true':'false')});
     }
     function next(){show((idx+1)%pages.length)}
-    function start(){if(!timer)timer=setInterval(next,7000)}
+    var held=false;
+    function start(){if(!timer&&!held)timer=setInterval(next,7000)}
     function stop(){clearInterval(timer);timer=null}
     if(!mq.matches){
       start();
       var rp=document.getElementById('revPages');
       rp.addEventListener('mouseenter',stop);
       rp.addEventListener('mouseleave',start);
+      rp.addEventListener('focusin',stop);
+      rp.addEventListener('focusout',start);
+      var pb=document.getElementById('revPause');
+      if(pb){pb.hidden=false;pb.addEventListener('click',function(){held=!held;pb.setAttribute('aria-pressed',held?'true':'false');pb.textContent=held?'Resume':'Pause';if(held){stop()}else{start()}})}
     }
   }
 })();
@@ -1048,7 +767,7 @@ a.proof-item:hover,a.proof-item:focus-visible{background:var(--red-deep)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
 })();
 </script>
-<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=sticky_index" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_index">Book an intro call <span aria-hidden="true">↗</span></a>
+<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=sticky_index" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_index">Book an intro call</a>
 <script>
 (function(){var b=document.getElementById('stickyCta');if(!b||!('IntersectionObserver' in window))return;
 var hero=document.querySelector('.hero .btn-primary, .subhero .btn-primary'),end=document.getElementById('kontakt'),foot=document.querySelector('footer');

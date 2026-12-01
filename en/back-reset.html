@@ -19,428 +19,74 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/tf.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-
-:root{
-  --ink:#0A0A0A; --ink-2:#111110; --ink-3:#181715;
-  --bone:#F2EFE9; --bone-dim:#A6A199; --line:rgba(242,239,233,0.13);
-  --red:#E03030; --red-text:#EA4A4A; --red-deep:#B01E1E; --maxw:1240px;
+/* Hallmark · shape: Feature-Stack (/en/back-reset.html) · genre: editorial · theme: brand · redesign: full
+ * paper: #0A0A0A, bands in bone #F2EFE9 · accent: #E03030 · display: Archivo · body: Archivo · figures: JetBrains Mono, the owner's rule that mono is only for figures · hero: Stage · nav: edge-aligned bar, the destinations the site already had · footer: statement · signature: der Programmpreis 1.900 € in Plakatgroesse neben den Einzelpreisen, dazu die 4-Wochen-Zusage als eigene Seite im Ablauf
+ * axes: dark/grotesk-heavy/warm · second accent: steel #3E4A52 (bands and figures) · posture: Restrained · contrast: pass · fold: pass · job: book · system: /design.md · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the owner keeps all fifteen sections of the sales page, so each got its own composition and paper instead of a cut */
+/* Hallmark · dismissed 59 · the owner keeps every section of the sales page (the webinar mails land here); each got its own composition and paper */
+/* tokens, base, controls, chrome and the shared components live in /assets/css/tf.css (system: /design.md); below, only what this page alone has */
+/* page head: the actions, and the offer's key figures as a ruled strip under the head */
+.subhero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+.subhero-grid { align-items: center; }
+.subhero-media img { aspect-ratio: 1 / 1; object-position: 50% 42%; }
+.subhero .stats { margin-top: var(--space-xl); }
+.subhero .stats dd a { white-space: nowrap; }
+.subhero .stats dt:not(.fig) { white-space: normal; font-size: var(--text-lg); font-weight: 700; }
+.subhero .stats dd a { transition: color var(--dur-short) var(--ease-out); }
+.subhero .stats dd a:hover { color: var(--color-ink); }
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.plain { border-bottom: 1px solid var(--color-rule); }
+.plain li { padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.amount { word-spacing: -0.25em; font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.head + .pair { margin-top: 0; }
+/* the video: a facade, YouTube loads only on click */
+.vidfacade { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--color-paper-3); overflow: hidden; cursor: pointer; }
+.vidfacade img { width: 100%; height: 100%; object-fit: cover; }
+.vidfacade iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vidplay { position: absolute; inset: 0; display: grid; place-items: center; }
+.vidplay .disc { display: grid; place-items: center; width: var(--space-3xl); height: var(--space-3xl); background: var(--color-ink); color: var(--color-paper); transition: transform var(--dur-short) var(--ease-out); }
+.vidplay svg { width: var(--space-xl); height: var(--space-xl); fill: currentColor; }
+.vidfacade:hover .disc { transform: scale(1.06); }
+.vidnote { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+/* the moments: two columns of plain sentences */
+.moments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); border-bottom: 1px solid var(--color-rule); }
+.moments li { padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.4; }
+/* twelve building blocks: what it is, what it does for you */
+.pairs.tight > * { padding-block: var(--space-lg); }
+.pairs.tight h3 { font-size: var(--text-lg); line-height: 1.3; max-width: 26ch; }
+.pairs > .pairs-head { padding-block: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.kills { font-size: var(--text-sm); color: var(--color-muted); }
+.quad .stack { gap: var(--space-sm); }
+/* weak things break */
+.shout { font-family: var(--font-display); font-weight: 900; font-size: var(--text-shout); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; display: flex; flex-wrap: wrap; column-gap: 0.28em; overflow-wrap: break-word; min-width: 0; }
+.shout-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); row-gap: var(--space-md); align-items: baseline; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.shout-foot .src { font-weight: 700; }
+.shout-foot .line { font-size: var(--text-lead); line-height: 1.45; max-width: 46ch; }
+/* the commitment */
+.pledge h3 { font-size: var(--text-2xl); line-height: 1.1; }
+.pledge .stmt { max-width: 34ch; padding-block: 0; }
+.pledge .plain li { color: var(--color-ink-2); }
+/* the value: single prices as a table, the programme price at poster size */
+.value { font-size: var(--text-md); }
+.value th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.value small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.value td { padding-right: 0; text-align: right; white-space: nowrap; font-size: var(--text-lg); }
+.value .sum th, .value .sum td { border-bottom-color: var(--color-ink); }
+.payline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); font-size: var(--text-lead); font-weight: 700; }
+.payline .fig { word-spacing: -0.25em; font-size: var(--text-display); line-height: 1; white-space: nowrap; color: var(--color-emph); }
+.rev-nav .cta-row { margin-top: 0; }
+.pairs.where { margin-top: var(--space-2xl); }
+@media (max-width: 60rem) {
+  .moments, .shout-foot { grid-template-columns: minmax(0, 1fr); }
+  .pairs > .pairs-head { display: none; }
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{max-width:100%;overflow-x:hidden}
-body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;font-size:clamp(1rem,0.95rem + 0.3vw,1.12rem);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
-::selection{background:var(--red);color:#fff}
-
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:clamp(0.68rem,0.62rem + 0.3vw,0.8rem);letter-spacing:0.22em;text-transform:uppercase;color:var(--bone-dim);display:inline-flex;align-items:center;gap:0.7em}
-.eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--red)}
-h1,h2,h3{font-weight:900;line-height:0.98;letter-spacing:-0.02em;text-transform:uppercase}
-.red{color:var(--red-text)} .arrow{color:var(--red-text);font-weight:700}
-
-.btn{display:inline-flex;align-items:center;gap:0.6em;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;padding:1.05em 1.6em;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease}
-.btn-primary{background:var(--red);color:#fff}
-.btn-primary:hover{background:var(--red-deep);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--bone);transform:translateY(-2px)}
-.btn .ico{transition:transform .2s ease}
-.btn:hover .ico{transform:translate(3px,-3px)}
-
-.site-head{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1.25rem,5vw,3.5rem);transition:background .3s ease,padding .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
-.site-head.scrolled{background:rgba(10,10,10,0.86);backdrop-filter:blur(10px);border-bottom-color:var(--line);padding-top:0.85rem;padding-bottom:0.85rem}
-.brand{font-family:'Archivo';font-weight:900;font-size:1.15rem;letter-spacing:-0.01em;text-transform:uppercase;white-space:nowrap}
-.brand span{color:var(--red-text)}
-.nav{display:flex;align-items:center;gap:2rem}
-.nav a.navlink{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim);transition:color .2s ease}
-.nav a.navlink:hover{color:var(--bone)}
-.nav .btn{padding:0.75em 1.15em}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
-.burger span{width:26px;height:2px;background:var(--bone);transition:.25s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-media{position:absolute;inset:0;z-index:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.96) 0%,rgba(10,10,10,0.55) 38%,rgba(10,10,10,0.25) 68%,rgba(10,10,10,0.55) 100%),linear-gradient(to right,rgba(10,10,10,0.75) 0%,rgba(10,10,10,0.1) 55%,rgba(10,10,10,0) 100%)}
-.hero-inner{position:relative;z-index:1;width:100%;padding-bottom:clamp(3rem,7vh,6rem);padding-top:8rem}
-.hero h1{font-size:clamp(2.7rem,2rem + 7vw,7rem);margin:1.4rem 0 0;max-width:16ch}
-.hero .kicker{display:block;font-size:clamp(1.05rem,0.9rem + 1.1vw,1.9rem);font-weight:700;letter-spacing:-0.01em;text-transform:none;color:var(--bone);margin-top:0.6rem;max-width:30ch;line-height:1.15}
-.hero .kicker b{color:var(--red-text);font-weight:900}
-.hero-lead{margin-top:1.6rem;max-width:46ch;color:var(--bone-dim);font-size:clamp(1rem,0.95rem + 0.35vw,1.18rem)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:2.2rem}
-.scroll-hint{position:absolute;bottom:1.4rem;right:clamp(1.25rem,5vw,3.5rem);z-index:1;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bone-dim);writing-mode:vertical-rl}
-
-section{position:relative}
-.pad{padding-block:clamp(4.5rem,11vh,9rem)}
-.sec-head{max-width:60ch}
-.sec-head h2{font-size:clamp(2rem,1.5rem + 3.5vw,4.4rem);margin-top:1.1rem}
-.lead{color:var(--bone-dim);font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);max-width:52ch}
-
-.truth{background:var(--ink-2);border-block:1px solid var(--line)}
-.truth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.85fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.truth-copy .big{font-size:clamp(1.7rem,1.2rem + 3vw,3.4rem);font-weight:900;line-height:1.02;letter-spacing:-0.02em;text-transform:uppercase;margin:1.2rem 0 1.4rem}
-.truth-media{position:relative;aspect-ratio:4/5;overflow:hidden}
-.truth-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.truth-tag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;padding:0.6em 1em;text-transform:uppercase}
-
-.checklist{list-style:none;margin-top:2.4rem;display:grid;gap:0}
-.checklist li{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem 0;border-top:1px solid var(--line);font-size:clamp(1.05rem,1rem + 0.5vw,1.25rem)}
-.checklist li:last-child{border-bottom:1px solid var(--line)}
-.checklist .n{font-family:'JetBrains Mono',monospace;color:var(--red-text);font-size:0.8rem;font-weight:700;padding-top:0.35em;white-space:nowrap}
-
-.befunde{background:var(--ink-2);border-block:1px solid var(--line)}
-.befund-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);margin-top:3rem;border:1px solid var(--line)}
-.befund{background:var(--ink);padding:clamp(1.8rem,3vw,2.8rem)}
-.befund .tag{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
-.befund .code{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text)}
-.befund .idx{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--line);line-height:1}
-.befund h3{font-size:clamp(1.25rem,1.1rem + 0.9vw,1.7rem);line-height:1.05;margin-bottom:0.8rem}
-.befund p{color:var(--bone-dim);font-size:1rem}
-
-.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.offer{background:var(--ink-3);border:1px solid var(--line);padding:clamp(1.7rem,2.5vw,2.4rem);display:flex;flex-direction:column;transition:border-color .25s ease,transform .25s ease}
-.offer:hover{border-color:var(--red);transform:translateY(-4px)}
-.offer .label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.offer h3{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);margin:0.9rem 0 0.4rem;line-height:1.02}
-.offer .price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.35rem;color:var(--bone);margin:0.4rem 0 0.2rem}
-.offer .term{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--bone-dim);letter-spacing:0.05em;text-transform:uppercase}
-.offer p{color:var(--bone-dim);font-size:0.98rem;margin:1.1rem 0 1.6rem;flex:1}
-.offer .offer-cta{margin-top:auto}
-.offer .btn{width:100%;justify-content:center;padding:0.9em 1rem}
-
-.about{background:var(--ink-2);border-block:1px solid var(--line)}
-.about-grid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.about-media{position:relative;aspect-ratio:4/5;overflow:hidden}
-.about-media img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.about h2{font-size:clamp(1.9rem,1.4rem + 3vw,3.8rem);margin:1.1rem 0 1.4rem}
-.about p{color:var(--bone-dim);margin-bottom:1.1rem}
-.about .stmt{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;border-left:2px solid var(--red);padding-left:1rem;margin:1.6rem 0}
-
-.human{position:relative;min-height:60vh;display:flex;align-items:flex-end;overflow:hidden}
-.human img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:0}
-.human::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.94),rgba(10,10,10,0.35) 55%,rgba(10,10,10,0.55));z-index:0}
-.human .human-copy{position:relative;z-index:1;padding-block:clamp(3rem,7vh,5rem)}
-.human .big{font-size:clamp(1.6rem,1.2rem + 2.6vw,3rem);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-0.02em;max-width:20ch}
-
-.final{text-align:center}
-.final h2{font-size:clamp(2.2rem,1.6rem + 4.5vw,5.5rem);margin-bottom:1.4rem}
-.final .lead{margin-inline:auto;margin-bottom:2.4rem}
-.final-cta{display:flex;flex-wrap:wrap;gap:0.9rem;justify-content:center}
-.final .micro{margin-top:1.6rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--bone-dim);text-transform:uppercase}
-
-.site-foot{background:var(--ink-2);border-top:1px solid var(--line);padding-block:clamp(3rem,6vh,4.5rem)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
-.foot-brand .brand{font-size:1.4rem;margin-bottom:1rem}
-.foot-brand p{color:var(--bone-dim);max-width:34ch;font-size:0.95rem}
-.foot-col h4{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--bone-dim);text-transform:uppercase;margin-bottom:1.1rem}
-.foot-col a{display:block;padding:0.35rem 0;font-size:0.95rem;color:var(--bone);transition:color .2s}
-.foot-col a:hover{color:var(--red-text)}
-.foot-bottom{display:flex;flex-wrap:wrap;gap:0.8rem 1.5rem;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
-.foot-bottom p{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;color:var(--bone-dim);text-transform:uppercase}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:920px){
-  .nav .navlink,.nav .btn.desktop-cta{display:none}
-  .burger{display:flex} .nav{gap:0}
-  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:0.5rem;padding:2rem clamp(1.25rem,5vw,3.5rem);transform:translateX(100%);transition:transform .3s ease}
-  .mobile-menu.open{transform:none}
-  .mobile-menu a{font-family:'Archivo';font-weight:900;font-size:2rem;text-transform:uppercase;padding:0.5rem 0;border-bottom:1px solid var(--line)}
-  .mobile-menu a.mm-cta{color:var(--red-text)}
-  .truth-grid,.about-grid{grid-template-columns:minmax(0,1fr)}
-  .about-media{order:-1}
-  .offer-grid{grid-template-columns:minmax(0,1fr)}
-  .foot-grid{grid-template-columns:minmax(0,1fr)}
+@media (max-width: 40rem) {
+  .subhero-cta, .cta-row { width: 100%; }
+  .subhero-cta .btn, .cta-row .btn { flex: 1 1 100%; }
 }
-@media (max-width:560px){
-  .befund-grid{grid-template-columns:minmax(0,1fr)}
-  .scroll-hint{display:none}
-  .hero-inner{padding-top:6.5rem}
-}
-@media (min-width:921px){.mobile-menu{display:none}}
-@media (prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.offer{transition:none}
-}
-
-/* ===== subpage components ===== */
-.subhero{position:relative;min-height:72svh;display:flex;align-items:flex-end;overflow:hidden}
-.subhero-media{position:absolute;inset:0;z-index:0}
-.subhero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.subhero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.97) 0%,rgba(10,10,10,0.55) 42%,rgba(10,10,10,0.35) 100%),linear-gradient(to right,rgba(10,10,10,0.8),rgba(10,10,10,0.05) 65%)}
-.subhero-inner{position:relative;z-index:1;width:100%;padding-block:clamp(2.5rem,7vh,5rem) clamp(2.5rem,6vh,4rem);padding-top:7rem}
-.subhero h1{font-size:clamp(2.4rem,1.8rem + 6vw,6rem);margin:1.2rem 0 0;max-width:18ch}
-.subhero .sublead{margin-top:1.4rem;max-width:48ch;color:var(--bone-dim);font-size:clamp(1.05rem,1rem + 0.4vw,1.25rem)}
-.crumb{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim)}
-.crumb a:hover{color:var(--bone)}
-.crumb .sep{color:var(--red-text);margin:0 0.5em}
-
-.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.prose p{color:var(--bone-dim);margin-bottom:1.1rem;max-width:56ch}
-.prose p:last-child{margin-bottom:0}
-.pull{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:clamp(1.05rem,1rem + 0.6vw,1.4rem);line-height:1.35;letter-spacing:0.01em;border-left:2px solid var(--red);padding-left:1.2rem}
-
-.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}
-.step{background:var(--ink);padding:clamp(1.5rem,3vw,2.4rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:start}
-.step .sn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--red-text);line-height:1;padding-top:0.2em}
-.step h3{font-size:clamp(1.2rem,1.05rem + 0.8vw,1.6rem);margin-bottom:0.5rem;line-height:1.05}
-.step p{color:var(--bone-dim);font-size:1rem;max-width:60ch}
-
-.includes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:3rem;border-top:1px solid var(--line)}
-.includes li{display:flex;gap:0.9rem;align-items:flex-start;padding:1.15rem 1.2rem 1.15rem 0;border-bottom:1px solid var(--line);font-size:1.02rem}
-.includes li .mk{color:var(--red-text);font-weight:900;line-height:1.3}
-
-.priceblock{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;margin-top:3rem}
-.priceblock .pb-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.8rem,1.4rem + 2vw,2.8rem);color:var(--bone);line-height:1}
-.priceblock .pb-term{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.6rem}
-.priceblock .pb-note{color:var(--bone-dim);font-size:0.95rem;margin-top:0.9rem;max-width:40ch}
-.priceblock .pb-cta{display:flex;flex-direction:column;gap:0.7rem}
-.priceblock .pb-cta .btn{justify-content:center}
-
-.faq{border-top:1px solid var(--line);margin-top:3rem}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:1.4rem 2.5rem 1.4rem 0;position:relative;font-family:'Archivo';font-weight:700;font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);text-transform:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:0.4rem;top:1.25rem;color:var(--red-text);font-weight:700;font-size:1.5rem;transition:transform .2s}
-.faq details[open] summary::after{content:"–"}
-.faq .fa{color:var(--bone-dim);padding:0 0 1.5rem;max-width:62ch}
-
-.crosslink{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.4rem,3vw,2rem);margin-top:3rem}
-.crosslink p{font-family:'Archivo';font-weight:700;font-size:clamp(1.1rem,1rem + 0.6vw,1.5rem);text-transform:uppercase;letter-spacing:-0.01em}
-
-@media (max-width:760px){
-  .intro-grid{grid-template-columns:minmax(0,1fr)}
-  .includes{grid-template-columns:minmax(0,1fr)}
-  .priceblock{grid-template-columns:minmax(0,1fr)}
-}
-
-/* pricing tiers */
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.tier{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.6rem,2.5vw,2.2rem);display:flex;flex-direction:column}
-.tier{transition:border-color .25s ease,transform .25s ease}
-.tier:hover{border-color:var(--red);transform:translateY(-4px)}
-.tier .tprice{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.7rem,1.4rem + 1vw,2.3rem);color:var(--bone);line-height:1}
-.tier .tprice small{font-size:0.82rem;font-weight:500;color:var(--bone-dim);letter-spacing:0.02em}
-.tier .tsub{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--red-text);margin-top:0.9rem}
-.tier p{color:var(--bone-dim);font-size:0.95rem;margin-top:0.7rem}
-.tier .tterm{margin-top:auto;padding-top:1.3rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim)}
-@media (max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
-
-/* saver highlight + PT block */
-.saver{background:var(--red);color:#fff;padding:clamp(1.1rem,2.2vw,1.5rem) clamp(1.3rem,2.5vw,2rem);margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 1.1rem}
-.saver .s-big{font-family:'Archivo';font-weight:900;font-size:clamp(1.15rem,1rem + 1.1vw,1.7rem);text-transform:uppercase;letter-spacing:-0.02em;line-height:1.08}
-.saver .s-sub{font-family:'JetBrains Mono',monospace;font-size:clamp(0.74rem,0.7rem + 0.2vw,0.85rem);letter-spacing:0.06em;color:rgba(255,255,255,0.9);text-transform:uppercase}
-.ptblock{background:var(--ink-2);border:1px solid var(--line);border-left:2px solid var(--red);padding:clamp(1.7rem,3vw,2.4rem);margin-top:3rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.6rem 2rem;align-items:center}
-.ptblock .pt-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.ptblock h3{font-size:clamp(1.35rem,1.15rem + 1vw,1.9rem);margin:0.8rem 0 0.5rem;line-height:1.05}
-.ptblock .pt-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.5rem,1.3rem + 1vw,2rem);color:var(--bone);line-height:1;margin-bottom:0.5rem}
-.ptblock p{color:var(--bone-dim);font-size:0.98rem}
-.ptblock .pt-cta .btn{width:100%;justify-content:center}
-@media (max-width:760px){.ptblock{grid-template-columns:minmax(0,1fr)}}
-
-/* Mittelgrosse Bildschirme: Menue enger statt Burger */
-@media (min-width:921px) and (max-width:1180px){
-  .site-head{padding-inline:1.5rem}
-  .nav{gap:1.15rem}
-  .nav a.navlink{font-size:0.72rem;letter-spacing:0.05em}
-  .nav .btn{padding:0.7em 0.95em;font-size:0.72rem;letter-spacing:0.06em}
-  .brand{font-size:1rem}
-}
-
-/* ---- Seitenspezifische Komponenten Rücken-Reset ---- */
-.clock{background:var(--ink-2);border-block:1px solid var(--line)}
-.clock-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:end}
-.clock-side .num{font-family:'Archivo';font-weight:900;font-size:clamp(3.2rem,2rem + 9vw,7.5rem);line-height:0.82;letter-spacing:-0.04em}
-.clock-side .cap{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bone-dim);margin-top:1rem;display:block}
-.clock-side.pain .num{color:var(--red-text)}
-.ticks{display:flex;flex-wrap:wrap;gap:3px;margin-top:1.4rem;max-width:34ch}
-.ticks i{width:3px;height:22px;background:var(--red);opacity:0.42;display:block}
-.ticks.short i{background:var(--bone);opacity:1;height:22px}
-.clock-note{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line);color:var(--bone-dim);max-width:60ch}
-
-.pains{list-style:none;margin-top:2.6rem;display:grid;gap:0;max-width:78ch}
-.pains li{display:flex;gap:1.15rem;align-items:flex-start;padding:1.3rem 0;border-top:1px solid var(--line);font-size:clamp(1.05rem,1rem + 0.5vw,1.24rem)}
-.pains li:last-child{border-bottom:1px solid var(--line)}
-.pains .q{font-family:'JetBrains Mono',monospace;color:var(--red-text);font-size:0.8rem;font-weight:700;padding-top:0.4em;white-space:nowrap}
-
-.deliver{margin-top:3rem;border:1px solid var(--line)}
-.deliver-row{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:0;border-bottom:1px solid var(--line)}
-.deliver-row:last-child{border-bottom:0}
-.deliver-row>div{padding:1.35rem clamp(1.1rem,2.2vw,1.8rem)}
-.deliver-row .what{background:var(--ink-2);font-weight:700;border-right:1px solid var(--line)}
-.deliver-row .why{color:var(--bone-dim)}
-.deliver-head{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--bone-dim)}
-.deliver-head .what{font-weight:500;color:var(--bone-dim);background:var(--ink-3)}
-.deliver-head .why{background:var(--ink-3)}
-
-.bonus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}
-.bonus{background:var(--ink);padding:clamp(1.7rem,3vw,2.5rem)}
-.bonus .code{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);display:block;margin-bottom:1.1rem}
-.bonus h3{font-size:clamp(1.15rem,1.05rem + 0.7vw,1.5rem);margin-bottom:0.7rem}
-.bonus p{color:var(--bone-dim);font-size:1rem}
-.bonus .kills{display:block;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.06em;color:var(--bone-dim);text-transform:none;line-height:1.6}
-
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:3rem}
-.card{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.4rem,2.4vw,1.9rem);display:flex;flex-direction:column;transition:border-color .25s ease}
-.card:hover{border-color:var(--red)}
-.card .stars{color:var(--red-text);letter-spacing:0.12em;font-size:0.95rem;margin-bottom:0.9rem}
-.card blockquote{font-size:1.02rem;line-height:1.55;color:var(--bone-dim)}
-.card .who{margin-top:auto;padding-top:1.2rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim)}
-
-.guarantee{border:1px solid var(--red);background:var(--ink-2);padding:clamp(1.8rem,4vw,3.2rem);margin-top:3rem;max-width:76ch}
-.guarantee h3{font-size:clamp(1.4rem,1.2rem + 1.2vw,2.2rem);margin-bottom:1.1rem}
-.guarantee p{color:var(--bone-dim)}
-
-.pricebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:3rem;max-width:76ch}
-.pricecard{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.7rem,3vw,2.4rem)}
-.pricecard.best{border-color:var(--red)}
-.pricecard .tagline{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--red-text);display:block;margin-bottom:1rem}
-.pricecard .amount{font-family:'Archivo';font-weight:900;font-size:clamp(2rem,1.6rem + 2.2vw,3rem);line-height:1;letter-spacing:-0.03em}
-.pricecard .sub{color:var(--bone-dim);font-size:0.95rem;margin-top:0.8rem}
-
-.vidwrap{margin-top:3rem;max-width:900px}
-.vidfacade{position:relative;aspect-ratio:16/9;border:1px solid var(--line);overflow:hidden;cursor:pointer;background:var(--ink-3);width:100%;padding:0;display:block}
-.vidfacade img{width:100%;height:100%;object-fit:cover;filter:brightness(0.88);transition:filter .3s ease,transform .5s ease}
-.vidfacade:hover img{filter:brightness(1);transform:scale(1.03)}
-.vidplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;pointer-events:none;padding:1.5rem;text-align:center}
-.vidplay .disc{width:clamp(56px,9vw,78px);height:clamp(56px,9vw,78px);border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .25s ease}
-.vidfacade:hover .vidplay .disc{transform:scale(1.09)}
-.vidplay .disc svg{width:38%;height:38%;fill:#fff;margin-left:8%}
-.vidplay .lbl{font-family:'JetBrains Mono',monospace;font-size:clamp(0.72rem,0.68rem + 0.2vw,0.84rem);font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--bone)}
-.vidfacade iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vidnote{margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:var(--bone-dim);line-height:1.8;max-width:62ch}
-.vidnote a{color:var(--red-text);text-decoration:underline}
-
-@media (max-width:900px){
-  .clock-grid,.bonus-grid,.wall,.pricebox{grid-template-columns:minmax(0,1fr)}
-  .deliver-row{grid-template-columns:minmax(0,1fr)}
-  .deliver-row .what{border-right:0;border-bottom:1px solid var(--line)}
-  .deliver-head{display:none}
-}
-
-/* Für wen das nichts ist */
-.notfor{background:var(--ink-2);border-block:1px solid var(--line)}
-.notfor-grid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.notfor-lead p{color:var(--bone-dim);margin-top:1.2rem;max-width:44ch}
-.nolist{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
-.nolist li{display:flex;gap:1.1rem;align-items:flex-start;padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,0.97rem + 0.4vw,1.15rem)}
-.nolist .x{color:var(--red-text);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem;line-height:1.5;flex:none}
-.notfor-close{margin-top:2.4rem;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:clamp(0.95rem,0.9rem + 0.4vw,1.15rem);letter-spacing:0.04em;text-transform:uppercase;border-left:2px solid var(--red);padding-left:1.2rem;line-height:1.5}
-@media (max-width:860px){.notfor-grid{grid-template-columns:minmax(0,1fr)}}
-
-/* Trigger-Momente */
-.trigger{background:var(--ink-2);border-block:1px solid var(--line)}
-.tlist{list-style:none;margin-top:2.8rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.tlist li{background:var(--ink);padding:1.5rem clamp(1.2rem,2.5vw,2rem);display:flex;gap:1.2rem;align-items:flex-start;font-size:clamp(1.05rem,1rem + 0.55vw,1.3rem);line-height:1.5}
-.tlist .dot{width:7px;height:7px;background:var(--red);border-radius:50%;flex:none;margin-top:0.65em}
-.tclose{margin-top:2.6rem;font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);color:var(--bone);max-width:56ch;line-height:1.55}
-.tclose b{color:var(--red-text);font-weight:900}
-
-/* Weak Things Break */
-.wtb{background:var(--ink);border-block:1px solid var(--line);text-align:center;padding-block:clamp(4rem,10vh,7rem)}
-.wtb .words{font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.92;font-size:clamp(2.6rem,1.8rem + 7vw,7rem)}
-.wtb .words span{display:block}
-.wtb .words span:last-child{color:var(--red-text)}
-.wtb .src{margin-top:2rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--bone-dim)}
-.wtb .line{color:var(--bone-dim);margin-top:1.6rem;max-width:52ch;margin-inline:auto;font-size:clamp(1rem,0.97rem + 0.4vw,1.18rem)}
-
-/* Wertanker */
-.stack{border:1px solid var(--line);margin-top:3rem;max-width:76ch}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:1.25rem clamp(1.2rem,2.5vw,1.8rem);border-bottom:1px solid var(--line);align-items:baseline}
-.srow .item{color:var(--bone)}
-.srow .item small{display:block;color:var(--bone-dim);font-size:0.88rem;margin-top:0.25rem}
-.srow .val{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);white-space:nowrap}
-.srow.sum{background:var(--ink-2);border-bottom:0}
-.srow.sum .item{font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;font-size:1.1rem}
-.srow.sum .val{font-size:1.25rem}
-.stack-pay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:1.5rem clamp(1.2rem,2.5vw,1.8rem);background:var(--red);color:#fff;align-items:baseline}
-.stack-pay .item{font-weight:900;text-transform:uppercase;font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);letter-spacing:-0.01em}
-.stack-pay .val{font-family:'Archivo';font-weight:900;font-size:clamp(1.5rem,1.3rem + 1.2vw,2.2rem);white-space:nowrap;line-height:1}
-.stack-note{margin-top:1.2rem;font-family:'JetBrains Mono',monospace;font-size:0.76rem;letter-spacing:0.04em;color:var(--bone-dim);line-height:1.8;max-width:70ch}
-@media (max-width:620px){
-  .srow,.stack-pay{grid-template-columns:minmax(0,1fr)}
-  .srow .val,.stack-pay .val{justify-self:start}
-}
-
-/* Sprachumschalter */
-.langsw{display:inline-flex;align-items:center;gap:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.08em;white-space:nowrap}
-.langsw a{color:var(--bone-dim);transition:color .2s ease;text-decoration:none}
-.langsw a:hover,.langsw a.on{color:var(--bone)}
-.langsw a.on{border-bottom:1px solid var(--red);padding-bottom:1px}
-.langsw .sep{color:var(--bone-dim);opacity:0.4}
-.mobile-menu .langsw{margin-top:1.8rem;font-size:1rem;letter-spacing:0.16em;gap:0.6rem}
-.mobile-menu .langsw a{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-transform:none;border-bottom:0;padding:0;display:inline}
-.mobile-menu .langsw a.on{border-bottom:1px solid var(--red);padding-bottom:2px}
-
-/* Navigation mit Laufcoaching: Stauchbereich erweitert */
-@media (min-width:921px) and (max-width:1280px){
-  .site-head{padding-inline:1.5rem}
-  .nav{gap:1.05rem}
-  .nav a.navlink{font-size:0.72rem;letter-spacing:0.05em;white-space:nowrap}
-  .nav .btn{padding:0.7em 0.95em;font-size:0.72rem;letter-spacing:0.06em;white-space:nowrap}
-  .brand{font-size:1rem}
-}
-@media (min-width:921px) and (max-width:1040px){
-  .nav{gap:0.75rem}
-  .nav a.navlink{font-size:0.66rem;letter-spacing:0.03em}
-  .nav .btn{padding:0.65em 0.8em;font-size:0.66rem}
-}
-
-/* Vor Ort und online */
-.where-sec{padding-block:clamp(2.2rem,5vh,3.6rem)}
-.where-note{border:1px solid var(--line);border-left:2px solid var(--red);background:var(--ink-2);padding:1.3rem 1.6rem;max-width:78ch}
-.where-note .wn-tag{display:block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase;margin-bottom:0.5rem}
-.where-note p{color:var(--bone-dim);font-size:0.98rem;line-height:1.6}
-
-/* Navigation mit Untermenues */
-.nav .dd{position:relative}
-.nav .dd-btn{background:none;border:0;padding:0;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim);display:inline-flex;align-items:center;gap:0.45em;transition:color .2s ease}
-.nav .dd-btn:hover,.nav .dd:hover .dd-btn,.nav .dd.open .dd-btn{color:var(--bone)}
-.nav .dd-btn .car{font-size:0.75em;transition:transform .2s ease}
-.nav .dd.open .car,.nav .dd:hover .car{transform:rotate(180deg)}
-.nav .dd-menu{position:absolute;top:calc(100% + 0.95rem);left:-1.1rem;min-width:16rem;background:rgba(10,10,10,0.97);border:1px solid var(--line);border-top:2px solid var(--red);padding:0.45rem 0;display:none;flex-direction:column;z-index:120}
-.nav .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-1.1rem;height:1.1rem}
-.nav .dd:hover .dd-menu,.nav .dd.open .dd-menu{display:flex}
-.nav .dd-menu a{font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);padding:0.75rem 1.1rem;white-space:nowrap;transition:color .2s ease,background .2s ease}
-.nav .dd-menu a:hover{color:var(--bone);background:var(--ink-3)}
-.nav a.navlink.nav-webinar{color:var(--bone)}
-.nb{display:inline-block;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2em 0.5em;margin-left:0.45em;vertical-align:middle;line-height:1.4}
-@media (max-width:920px){
-  .nav .dd{display:none}
-  .mobile-menu{justify-content:flex-start;overflow-y:auto;padding-top:5.5rem;padding-bottom:2.5rem;gap:0.15rem}
-  .mobile-menu a{font-size:1.45rem}
-  .mobile-menu .mm-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red-text);margin-top:1.1rem}
-  .mobile-menu .mm-label:first-child{margin-top:0}
-  .mobile-menu .nb{font-size:0.62rem}
-}
-
-/* conversion 11/2026: erster handy-bildschirm + mitlaufender button */
-@media (max-width:640px){
-  .hero-inner{padding-top:5.2rem;padding-bottom:1.4rem}
-  .hero h1{font-size:clamp(2rem,9.6vw,2.6rem);margin-top:0.8rem}
-  .hero .kicker{margin-top:0.45rem}
-  .hero-what{margin-top:0.8rem;font-size:0.98rem;line-height:1.4}
-  .hero-lead{margin-top:0.7rem;font-size:0.95rem;line-height:1.45}
-  .hero-cta{margin-top:1.1rem;gap:0.6rem}
-  .hero .scroll-hint{display:none}
-  .subhero-inner{padding-top:5.2rem;padding-bottom:1.6rem}
-  .subhero h1{font-size:clamp(1.85rem,8.6vw,2.4rem);margin-top:0.8rem}
-  .subhero .sublead{margin-top:0.9rem;font-size:0.98rem;line-height:1.45}
-  .subhero .hero-cta{margin-top:1.1rem}
-}
-.sticky-cta{display:none}
-@media (max-width:760px){
-  .sticky-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;padding:0.95rem 1rem;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,0.55);transform:translateY(160%);transition:transform .25s ease;will-change:transform}
-  .sticky-cta.on{transform:translateY(0)}
-}
-@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -485,6 +131,8 @@ section{position:relative}
 </head>
 <body>
 
+<a class="skip" href="#top">Skip to content</a>
+
 <header class="site-head" id="head">
   <a href="index.html" class="brand" aria-label="Tayfunctional home">TAYFUNCTIONAL<span>.</span></a>
   <nav class="nav" aria-label="Main navigation">
@@ -495,7 +143,7 @@ section{position:relative}
     <a class="navlink" href="about.html">About</a>
     <span class="langsw" role="group" aria-label="Language"><a href="/ruecken-reset.html" data-lang="de">DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/back-reset.html" data-lang="en" class="on">EN</a></span>
     <a class="btn btn-primary desktop-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_nav" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_nav">Intro call</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </nav>
 </header>
 <div class="mobile-menu" id="mobileMenu">
@@ -514,36 +162,48 @@ section{position:relative}
   <a href="about.html" data-close>About</a>
   <a href="discounts.html" data-close>Save with me</a>
   <a href="index.html#kontakt" data-close>Contact</a>
-  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_mobile" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="reset_mobile">Book an intro call →</a>
+  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_mobile" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="reset_mobile">Book an intro call</a>
   <span class="langsw" role="group" aria-label="Language"><a href="/ruecken-reset.html" data-lang="de" data-close>DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/back-reset.html" data-lang="en" class="on" data-close>EN</a></span>
 </div>
 
 <main id="top">
 
   <section class="subhero" aria-label="The 90-Day Back Reset">
-    <div class="subhero-media">
-      <picture>
+    <div class="container">
+      <div class="subhero-grid">
+        <div class="subhero-text">
+          <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">The 90-Day Back Reset</li></ol></nav>
+          <h1>Resilient again in 12 weeks. Measured, not felt.</h1>
+          <p class="lead">For working people with back pain for whom physio, doctor and specialist were not enough.</p>
+          <p class="dim">You see the first measurable difference after four weeks. By the end you know yourself why your back reacted the way it did and what you do to keep it that way.</p>
+          <div class="subhero-cta">
+            <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_hero" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_hero">Book an intro call</a>
+            <a class="btn btn-ghost" href="#ablauf">How it works</a>
+          </div>
+        </div>
+        <figure class="subhero-media">
+          <picture>
         <source srcset="../assets/img/perf3.webp" type="image/webp">
-        <img src="../assets/img/perf3.webp" alt="Tayfun Ertural in the gym" width="1200" height="1800" fetchpriority="high" style="object-position:50% 42%">
+        <img src="../assets/img/perf3.webp" alt="Tayfun Ertural in the gym" width="1200" height="1800" fetchpriority="high">
       </picture>
-    </div>
-    <div class="subhero-inner wrap">
-      <p class="crumb"><a href="index.html">Home</a> <span class="sep">/</span> Back Reset</p>
-      <span class="eyebrow" style="margin-top:1rem">The 90-Day Back Reset</span>
-      <h1>Resilient again in 12 weeks. Measured, not felt.</h1>
-      <p class="sublead">For working people with back pain for whom physio, doctor and specialist were not enough. You see the first measurable difference after four weeks. By the end you know yourself why your back reacted the way it did and what you do to keep it that way.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_hero" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_hero">Book an intro call <span class="ico">↗</span></a>
-        <a class="btn btn-ghost" href="#ablauf">How it works</a>
+        </figure>
       </div>
+      <dl class="stats" aria-label="The offer in figures">
+        <div><dt class="fig">1,900 €</dt><dd><a href="#preis">One payment</a></dd></div>
+        <div><dt class="fig">3 × 700 €</dt><dd><a href="#preis">Monthly</a></dd></div>
+        <div><dt class="fig">90 days</dt><dd>Assessment, 6 PT sessions, 3 months of support</dd></div>
+        <div><dt class="fig">4 weeks</dt><dd><a href="#zusage">Commitment</a></dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="pad" aria-label="Video">
-    <div class="wrap">
-      <span class="eyebrow">Explained in 5 minutes</span>
-      <h2 style="font-size:clamp(1.6rem,1.3rem + 2vw,2.8rem);margin-top:1.1rem;max-width:22ch">Why it has not held so far.</h2>
-      <div class="vidwrap reveal">
+  <section class="sec ruled" aria-label="Video">
+    <div class="container cols">
+      <div class="stick reveal">
+        <h2>Why it has not held so far.</h2>
+        <p class="lead">Explained in 5 minutes.</p>
+      </div>
+      <div class="vidwrap">
         <button class="vidfacade" id="vsl" type="button" aria-label="Play video. Clicking opens a connection to YouTube.">
           <img src="../assets/img/thumb_ruecken_reset.jpg" alt="Why your back keeps hurting, video with Tayfun Ertural" loading="lazy" width="1200" height="675">
           <span class="vidplay">
@@ -555,22 +215,20 @@ section{position:relative}
     </div>
   </section>
 
-
-  <section class="trigger pad" aria-label="The moment">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">The moment</span>
-        <h2>Most people get in touch after one of these moments.</h2>
+  <section class="trigger bone sec" aria-label="The moment">
+    <div class="container">
+      <div class="head stacked reveal">
+        <h2 class="wide">Most people get in touch after one of these moments.</h2>
       </div>
-      <ul class="tlist">
-        <li class="reveal"><span class="dot" aria-hidden="true"></span><span>You stand in front of the mirror in the morning and do not see the person you used to be. You see the one who has become careful.</span></li>
-        <li class="reveal"><span class="dot" aria-hidden="true"></span><span>Your child wants to be picked up, and you quickly work out whether your back is up to it today.</span></li>
-        <li class="reveal"><span class="dot" aria-hidden="true"></span><span>When playing you are the first to call it off. Not because you do not want to, but because you cannot.</span></li>
-        <li class="reveal"><span class="dot" aria-hidden="true"></span><span>You lift a crate of drinks and hear yourself groan like someone thirty years older.</span></li>
-        <li class="reveal"><span class="dot" aria-hidden="true"></span><span>You plan your day around your back without even noticing it any more.</span></li>
-        <li class="reveal"><span class="dot" aria-hidden="true"></span><span>Someone asks if you are coming along and you say no before you have even thought about it.</span></li>
+      <ul class="moments tlist">
+        <li>You stand in front of the mirror in the morning and do not see the person you used to be. You see the one who has become careful.</li>
+        <li>Your child wants to be picked up, and you quickly work out whether your back is up to it today.</li>
+        <li>When playing you are the first to call it off. Not because you do not want to, but because you cannot.</li>
+        <li>You lift a crate of drinks and hear yourself groan like someone thirty years older.</li>
+        <li>You plan your day around your back without even noticing it any more.</li>
+        <li>Someone asks if you are coming along and you say no before you have even thought about it.</li>
       </ul>
-      <p class="tclose reveal">That is the point where it stops being about pain. It is about who you want to be in your family. <b>And about not wanting to be the weakest person in the room.</b></p>
+      <p class="after-rows tclose">That is the point where it stops being about pain. It is about who you want to be in your family. <b>And about not wanting to be the weakest person in the room.</b></p>
     </div>
   </section>
 
@@ -595,271 +253,283 @@ section{position:relative}
   </section>
   -->
 
-
-  <section class="pad" aria-label="Who this is for">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Who this is for</span>
+  <section class="sec" aria-label="Who this is for">
+    <div class="container cols">
+      <div class="stick reveal">
         <h2>You know these lines.</h2>
       </div>
-      <ul class="pains">
-        <li class="reveal"><span class="q">01</span><span>You can barely do anything in daily life without something stabbing somewhere.</span></li>
-        <li class="reveal"><span class="q">02</span><span>You wake at night because your back wakes you.</span></li>
-        <li class="reveal"><span class="q">03</span><span>You used to be athletic. Then came the job, then the kids, and it all went quiet.</span></li>
-        <li class="reveal"><span class="q">04</span><span>Physio, doctor, MRI, chiropractor. It was better for a while, then it was back.</span></li>
-        <li class="reveal"><span class="q">05</span><span>You were told to take it easy. It got worse that way, not better.</span></li>
-        <li class="reveal"><span class="q">06</span><span>You can no longer rely on your body and never know when it will start again.</span></li>
-        <li class="reveal"><span class="q">07</span><span>And in the back of your mind the question of whether you will ever get out of this.</span></li>
-      </ul>
-      <p class="lead reveal" style="margin-top:2.6rem">This is not in your head and you are not broken. Nobody ever explained to you what your body is actually doing. Everything you have tried so far was passive: something was done to you. That is why it came back.</p>
-      <div class="hero-cta reveal" style="margin-top:2.2rem">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_pain" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_pain">Book an intro call <span class="ico">↗</span></a>
+      <div>
+        <ol class="rows pains">
+          <li>You can barely do anything in daily life without something stabbing somewhere.</li>
+          <li>You wake at night because your back wakes you.</li>
+          <li>You used to be athletic. Then came the job, then the kids, and it all went quiet.</li>
+          <li>Physio, doctor, MRI, chiropractor. It was better for a while, then it was back.</li>
+          <li>You were told to take it easy. It got worse that way, not better.</li>
+          <li>You can no longer rely on your body and never know when it will start again.</li>
+          <li>And in the back of your mind the question of whether you will ever get out of this.</li>
+        </ol>
+        <p class="after-rows">This is not in your head and you are not broken. Nobody ever explained to you what your body is actually doing. Everything you have tried so far was passive: something was done to you. That is why it came back.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_pain" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_pain">Book an intro call</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="befunde pad" aria-label="What you get">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">What you get</span>
+  <section class="befunde steel sec" aria-label="What you get">
+    <div class="container">
+      <div class="head reveal">
         <h2>Twelve building blocks. One goal.</h2>
-        <p class="lead" style="margin-top:1.4rem">On the left what you get. On the right what it means for you.</p>
+        <p class="lead">On the left what you get. On the right what it means for you.</p>
       </div>
-      <div class="deliver reveal">
-        <div class="deliver-row deliver-head"><div class="what">What you get</div><div class="why">What it means for you</div></div>
-        <div class="deliver-row"><div class="what">Assessment, 90 minutes</div><div class="why">For the first time someone explains why it hurts. Not just where.</div></div>
-        <div class="deliver-row"><div class="what">Force plate diagnostics</div><div class="why">In black and white, where left and right diverge. Measured data instead of gut feeling.</div></div>
-        <div class="deliver-row"><div class="what">Individual programming</div><div class="why">No off-the-shelf plan. Your plan comes out of your findings.</div></div>
-        <div class="deliver-row"><div class="what">2 PT sessions per month</div><div class="why">Your execution gets corrected before it sets in wrong. Online or in person, up to 90 minutes.</div></div>
-        <div class="deliver-row"><div class="what">Loom feedback with video analysis</div><div class="why">You see yourself and hear what is happening. No text that leaves room for interpretation.</div></div>
-        <div class="deliver-row"><div class="what">WhatsApp support</div><div class="why">An answer within 24 hours on weekdays. You never sit on a question for a week.</div></div>
-        <div class="deliver-row"><div class="what">Morning routine</div><div class="why">A few minutes after getting up, so your back does not start the day already locked up.</div></div>
-        <div class="deliver-row"><div class="what">Knowledge transfer over 90 days</div><div class="why">You learn to read what your body is telling you. Which is why you will not need me for this problem afterwards.</div></div>
-        <div class="deliver-row"><div class="what">Pain education</div><div class="why">You understand how pain develops and why it does not automatically mean damage. That takes the fear of moving away for many people.</div></div>
-        <div class="deliver-row"><div class="what">Breathing and pelvis</div><div class="why">Drills that get your breathing, trunk and pelvis working together again. The base everything else builds on.</div></div>
-        <div class="deliver-row"><div class="what">Phase-by-phase adjustment</div><div class="why">The plan grows with you. Not the same thing for twelve weeks.</div></div>
-        <div class="deliver-row"><div class="what">Goal hierarchy</div><div class="why">Short, medium and long term. At any point you know what you are working on and why.</div></div>
+      <div class="pairs tight deliver">
+        <div class="pairs-head" aria-hidden="true"><p>What you get</p><div><p>What it means for you</p></div></div>
+        <div><h3>Assessment, 90 minutes</h3><div><p>For the first time someone explains why it hurts. Not just where.</p></div></div>
+        <div><h3>Force plate diagnostics</h3><div><p>In black and white, where left and right diverge. Measured data instead of gut feeling.</p></div></div>
+        <div><h3>Individual programming</h3><div><p>No off-the-shelf plan. Your plan comes out of your findings.</p></div></div>
+        <div><h3>2 PT sessions per month</h3><div><p>Your execution gets corrected before it sets in wrong. Online or in person, up to 90 minutes.</p></div></div>
+        <div><h3>Loom feedback with video analysis</h3><div><p>You see yourself and hear what is happening. No text that leaves room for interpretation.</p></div></div>
+        <div><h3>WhatsApp support</h3><div><p>An answer within 24 hours on weekdays. You never sit on a question for a week.</p></div></div>
+        <div><h3>Morning routine</h3><div><p>A few minutes after getting up, so your back does not start the day already locked up.</p></div></div>
+        <div><h3>Knowledge transfer over 90 days</h3><div><p>You learn to read what your body is telling you. Which is why you will not need me for this problem afterwards.</p></div></div>
+        <div><h3>Pain education</h3><div><p>You understand how pain develops and why it does not automatically mean damage. That takes the fear of moving away for many people.</p></div></div>
+        <div><h3>Breathing and pelvis</h3><div><p>Drills that get your breathing, trunk and pelvis working together again. The base everything else builds on.</p></div></div>
+        <div><h3>Phase-by-phase adjustment</h3><div><p>The plan grows with you. Not the same thing for twelve weeks.</p></div></div>
+        <div><h3>Goal hierarchy</h3><div><p>Short, medium and long term. At any point you know what you are working on and why.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="pad" aria-label="Bonuses">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">At no extra cost</span>
+  <section class="sec" aria-label="Bonuses">
+    <div class="container">
+      <div class="head reveal">
         <h2>Four things that decide the start.</h2>
+        <p class="lead">At no extra cost.</p>
       </div>
-      <div class="bonus-grid">
-        <div class="bonus reveal">
-          <span class="code">Bonus 01</span>
+      <ol class="quad bonus-grid">
+        <li>
           <h3>Your first week on video</h3>
-          <p>Before you start, I walk you through your entire first training week on video, exercise by exercise.</p>
-          <span class="kills">So that it is never: I have no idea whether I am doing this right.</span>
-        </div>
-        <div class="bonus reveal">
-          <span class="code">Bonus 02</span>
+          <div class="stack"><p>Before you start, I walk you through your entire first training week on video, exercise by exercise.</p><p class="kills">So that it is never: I have no idea whether I am doing this right.</p></div>
+        </li>
+        <li>
           <h3>The Sunday check-in</h3>
-          <p>Five questions in the app every Sunday, two minutes. Load, recovery, what was hard, what went well. Monday it gets adjusted.</p>
-          <span class="kills">So that it is never: what if I spend three months going the wrong way.</span>
-        </div>
-        <div class="bonus reveal">
-          <span class="code">Bonus 03</span>
+          <div class="stack"><p>Five questions in the app every Sunday, two minutes. Load, recovery, what was hard, what went well. Monday it gets adjusted.</p><p class="kills">So that it is never: what if I spend three months going the wrong way.</p></div>
+        </li>
+        <li>
           <h3>Setup right in the assessment</h3>
-          <p>App, load management, filming. From day one you know how we work and you have to sort out nothing yourself.</p>
-          <span class="kills">So that it is never: online, with nobody standing next to me, that cannot work.</span>
-        </div>
-        <div class="bonus reveal">
-          <span class="code">Bonus 04</span>
+          <div class="stack"><p>App, load management, filming. From day one you know how we work and you have to sort out nothing yourself.</p><p class="kills">So that it is never: online, with nobody standing next to me, that cannot work.</p></div>
+        </li>
+        <li>
           <h3>Same-day adjustment when it hurts</h3>
-          <p>If something hurts in between, you message me and your training is adjusted the same day.</p>
-          <span class="kills">So that it is never: and when it flares up again I am on my own.</span>
-        </div>
-      </div>
+          <div class="stack"><p>If something hurts in between, you message me and your training is adjusted the same day.</p><p class="kills">So that it is never: and when it flares up again I am on my own.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="befunde pad" aria-label="Reviews">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Not my words</span>
+  <section class="reviews well sec" aria-label="Reviews">
+    <div class="container">
+      <div class="rev-top">
         <h2>What my people say.</h2>
       </div>
-      <div class="wall">
-        <div class="card reveal"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>For years I struggled with hip and knee problems, especially when running. Thanks to his assessment and the exercises that came out of it, I am completely pain-free.</blockquote><div class="who">K. N.</div></div>
-        <div class="card reveal"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>I had hip pain for more than four months. Tayfun did a very detailed movement analysis and could explain where it came from. Even a year later the pain is gone.</blockquote><div class="who">L. M.</div></div>
-        <div class="card reveal"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>I used to get knee pain just from standing. Now I have run a half marathon in 2:03. Something I never would have thought possible.</blockquote><div class="who">D. G.</div></div>
-        <div class="card reveal"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>I originally came because of long-standing hip problems, which have already improved noticeably through the individually adapted training. At the same time I have clearly gained strength.</blockquote><div class="who">S. S.</div></div>
-        <div class="card reveal"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>I trained with Tayfun after my shoulder surgery. The doctors asked me what I had been doing, because it had healed so well and worked better than ever.</blockquote><div class="who">A. R.</div></div>
-        <div class="card reveal"><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>With Tayfun you do not get a cookie-cutter training plan. You definitely get honest feedback on your execution and your sessions.</blockquote><div class="who">P. F.</div></div>
+      <div class="rev-page wall">
+        <article class="rev">
+          <div class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>For years I struggled with hip and knee problems, especially when running. Thanks to his assessment and the exercises that came out of it, I am completely pain-free.</p>
+          <div class="r-name">K. N.</div>
+        </article>
+        <article class="rev">
+          <div class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>I had hip pain for more than four months. Tayfun did a very detailed movement analysis and could explain where it came from. Even a year later the pain is gone.</p>
+          <div class="r-name">L. M.</div>
+        </article>
+        <article class="rev">
+          <div class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>I used to get knee pain just from standing. Now I have run a half marathon in 2:03. Something I never would have thought possible.</p>
+          <div class="r-name">D. G.</div>
+        </article>
+        <article class="rev">
+          <div class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>I originally came because of long-standing hip problems, which have already improved noticeably through the individually adapted training. At the same time I have clearly gained strength.</p>
+          <div class="r-name">S. S.</div>
+        </article>
+        <article class="rev">
+          <div class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>I trained with Tayfun after my shoulder surgery. The doctors asked me what I had been doing, because it had healed so well and worked better than ever.</p>
+          <div class="r-name">A. R.</div>
+        </article>
+        <article class="rev">
+          <div class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>With Tayfun you do not get a cookie-cutter training plan. You definitely get honest feedback on your execution and your sessions.</p>
+          <div class="r-name">P. F.</div>
+        </article>
       </div>
-      <div class="hero-cta reveal" style="margin-top:2.6rem">
-        <a class="btn btn-ghost" href="https://g.page/r/CUi7IDOH4xq2EAE/review" target="_blank" rel="noopener">All reviews on Google <span class="ico">↗</span></a>
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_proof" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_proof">Book an intro call <span class="ico">↗</span></a>
+      <div class="rev-nav">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_proof" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_proof">Book an intro call</a>
+          <a class="btn btn-ghost" href="https://g.page/r/CUi7IDOH4xq2EAE/review" target="_blank" rel="noopener">All reviews on Google</a>
+        </div>
       </div>
-      <p class="rev-note" style="margin-top:1.4rem;font-size:0.82rem;line-height:1.5;color:var(--bone-dim);max-width:60ch">Excerpts from reviews on my Google Business Profile, partly shortened, names abbreviated. You can read the full reviews on Google.</p>
+      <p class="rev-note">Excerpts from reviews on my Google Business Profile, partly shortened, names abbreviated. You can read the full reviews on Google.</p>
     </div>
   </section>
 
-
-  <section class="wtb" aria-label="Weak things break">
-    <div class="wrap">
-      <p class="words"><span>Weak</span><span>Things</span><span>Break.</span></p>
-      <p class="src">Westside Barbell</p>
-      <p class="line">A back that gives way is not fate. It is a back that never learned to carry a load.</p>
+  <section class="wtb bone sec-s" aria-label="Weak things break">
+    <div class="container">
+      <p class="shout words"><span>Weak</span><span>Things</span><span>Break.</span></p>
+      <div class="shout-foot">
+        <p class="src">Westside Barbell</p>
+        <p class="line">A back that gives way is not fate. It is a back that never learned to carry a load.</p>
+      </div>
     </div>
   </section>
 
-  <section class="pad" id="ablauf" aria-label="Process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">The process</span>
+  <section class="steel sec-s" id="ablauf" aria-label="Process">
+    <div class="container">
+      <div class="head reveal">
         <h2>Four steps. Ninety days.</h2>
       </div>
-      <div class="steps">
-        <div class="step reveal"><span class="sn">01</span><div><h3>Assessment</h3><p>Ninety minutes, online or in person. Full movement analysis from your feet to your shoulders, plus the force plate data. By the end you know where the chain breaks.</p></div></div>
-        <div class="step reveal"><span class="sn">02</span><div><h3>Define the goal</h3><p>We set out what you want to be able to do again in 90 days. Concrete and measurable, not better at some point. Your plan is built backwards from that.</p></div></div>
-        <div class="step reveal"><span class="sn">03</span><div><h3>Execute and adjust</h3><p>Three sessions a week, 60 to 75 minutes. Video feedback on your execution, the Sunday check-in, weekly correction. The plan changes with you.</p></div></div>
-        <div class="step reveal"><span class="sn">04</span><div><h3>Understand</h3><p>Throughout the whole time I explain what is happening and why. So that by the end you know yourself what your back needs, instead of starting over.</p></div></div>
-      </div>
+      <ol class="steps">
+        <li><h3>Assessment</h3><p>Ninety minutes, online or in person. Full movement analysis from your feet to your shoulders, plus the force plate data. By the end you know where the chain breaks.</p></li>
+        <li><h3>Define the goal</h3><p>We set out what you want to be able to do again in 90 days. Concrete and measurable, not better at some point. Your plan is built backwards from that.</p></li>
+        <li><h3>Execute and adjust</h3><p>Three sessions a week, 60 to 75 minutes. Video feedback on your execution, the Sunday check-in, weekly correction. The plan changes with you.</p></li>
+        <li><h3>Understand</h3><p>Throughout the whole time I explain what is happening and why. So that by the end you know yourself what your back needs, instead of starting over.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="befunde pad" aria-label="Commitment">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">My commitment</span>
+  <section class="sec" id="zusage" aria-label="Commitment">
+    <div class="container cols">
+      <div class="stick reveal">
         <h2>You are not going in blind.</h2>
       </div>
-      <div class="guarantee reveal">
+      <div class="stack pledge guarantee">
         <h3>The 4-week commitment</h3>
-        <p style="color:var(--bone);font-size:clamp(1.1rem,1rem + 0.6vw,1.4rem);line-height:1.5">If nothing has measurably changed against your baseline values after four weeks, I redo the entire analysis. At my cost.</p>
-        <ul style="margin-top:1.2rem;padding-left:1.3rem;color:var(--bone-dim);line-height:1.7">
+        <p class="stmt">If nothing has measurably changed against your baseline values after four weeks, I redo the entire analysis. At my cost.</p>
+        <ul class="plain">
           <li>No more than one scheduled session missed</li>
           <li>All four Sunday check-ins completed</li>
           <li>All appointments attended or rescheduled at least 24 hours in advance</li>
         </ul>
-        <p style="margin-top:1.3rem">You do not pay for me being wrong. In practice the measurable change usually comes after three to four weeks, even for people who have been in pain for years. But you do not have to take my word for it before you have felt it yourself.</p>
-        <p style="margin-top:1.3rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.04em;line-height:1.8">The conditions are stated openly in the <a href="#fragen" class="red" style="text-decoration:underline">frequently asked questions</a>.</p>
+        <p>You do not pay for me being wrong. In practice the measurable change usually comes after three to four weeks, even for people who have been in pain for years. But you do not have to take my word for it before you have felt it yourself.</p>
+        <p>The conditions are stated openly in the <a href="#fragen">frequently asked questions</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="pad" aria-label="Investment">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Investment</span>
+  <section class="bone sec" aria-label="Investment">
+    <div class="container cols">
+      <div class="stick reveal">
         <h2>What this would cost separately.</h2>
-        <p class="lead" style="margin-top:1.4rem">This is how the value adds up.</p>
+        <p class="lead">This is how the value adds up.</p>
       </div>
-
-      <div class="stack reveal">
-        <div class="srow"><div class="item">Assessment, 90 minutes<small>Movement analysis plus force plate diagnostics</small></div><div class="val">350 €</div></div>
-        <div class="srow"><div class="item">6 PT sessions over 90 days<small>2 per month, up to 90 minutes, online or in person</small></div><div class="val">1,800 €</div></div>
-        <div class="srow"><div class="item">3 months of support<small>Individual programming, Loom video analysis, support, knowledge transfer</small></div><div class="val">1,350 €</div></div>
-        <div class="srow sum"><div class="item">Separately, in total</div><div class="val">3,500 €</div></div>
-        <div class="stack-pay"><div class="item">In the Back Reset you pay</div><div class="val">1,900 €</div></div>
-      </div>
-      <p class="stack-note reveal">These single prices are not invented comparison values. Personal training with me costs 200 € per hour and a session runs up to 90 minutes. The <a href="assessment.html" style="color:var(--bone);text-decoration:underline">assessment</a> costs 350 € on its own.</p>
-
-      <div class="sec-head reveal" style="margin-top:4rem">
-        <span class="eyebrow">Two ways to pay</span>
-        <h2 style="font-size:clamp(1.6rem,1.3rem + 2vw,2.8rem)">Once or monthly.</h2>
-        <p class="lead" style="margin-top:1.2rem">A binding term of three months, because a back that has hurt for years is not done in four weeks.</p>
-      </div>
-      <div class="pricebox">
-        <div class="pricecard best reveal">
-          <span class="tagline">One payment</span>
-          <div class="amount">1,900 €</div>
-          <p class="sub">Pay once, work for 90 days. You save 200 € against the instalment plan.</p>
+      <div>
+        <div class="table-scroll">
+          <table class="tbl value">
+            <tbody>
+              <tr><th scope="row">Assessment, 90 minutes<small>Movement analysis plus force plate diagnostics</small></th><td class="fig">350 €</td></tr>
+              <tr><th scope="row">6 PT sessions over 90 days<small>2 per month, up to 90 minutes, online or in person</small></th><td class="fig">1,800 €</td></tr>
+              <tr><th scope="row">3 months of support<small>Individual programming, Loom video analysis, support, knowledge transfer</small></th><td class="fig">1,350 €</td></tr>
+              <tr class="sum"><th scope="row">Separately, in total</th><td class="fig">3,500 €</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="pricecard reveal">
-          <span class="tagline">Monthly</span>
-          <div class="amount">3 × 700 €</div>
-          <p class="sub">Total 2,100 €. Invoiced at the start of each month.</p>
-        </div>
-      </div>
-      <p class="lead reveal" style="margin-top:2.2rem">After that you decide freely: if you want to go for performance, we move into <a href="performance.html" class="red" style="text-decoration:underline">Functional &amp; Performance Coaching Premium</a>. If not, you leave with the knowledge you need.</p>
-      <div class="hero-cta reveal" style="margin-top:2.2rem">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_price" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_price">Book an intro call <span class="ico">↗</span></a>
+        <p class="payline"><span>In the Back Reset you pay</span> <b class="fig">1,900 €</b></p>
+        <p class="foot-note stack-note">These single prices are not invented comparison values. Personal training with me costs 200 € per hour and a session runs up to 90 minutes. The <a href="assessment.html">assessment</a> costs 350 € on its own.</p>
       </div>
     </div>
   </section>
 
+  <section class="sec" id="preis" aria-label="Price">
+    <div class="container">
+      <div class="head reveal">
+        <h2>Once or monthly.</h2>
+        <p class="lead">A binding term of three months, because a back that has hurt for years is not done in four weeks.</p>
+      </div>
+      <div class="pair pricebox">
+        <div><h3>One payment</h3><p class="amount fig">1,900 €</p><p>Pay once, work for 90 days. You save 200 € against the instalment plan.</p></div>
+        <div><h3>Monthly</h3><p class="amount fig">3 × 700 €</p><p>Total 2,100 €. Invoiced at the start of each month.</p></div>
+      </div>
+      <p class="after-rows">After that you decide freely: if you want to go for performance, we move into <a href="performance.html">Functional &amp; Performance Coaching Premium</a>. If not, you leave with the knowledge you need.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_price" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_price">Book an intro call</a>
+      </div>
+      <div class="pairs where" role="group" aria-label="In person and online">
+        <div class="where-note">
+          <p class="pairs-t">In person and online</p>
+          <div><p>You can do the Back Reset in person in Ingolstadt or online across Germany, Austria and Switzerland. Force plate diagnostics and PT sessions at the gym are in person only. Everything else works online just the same.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="notfor pad" aria-label="Who this is not for">
-    <div class="wrap notfor-grid">
-      <div class="notfor-lead reveal">
-        <span class="eyebrow">Honesty up front</span>
-        <h2 style="font-size:clamp(1.9rem,1.4rem + 3vw,3.6rem);margin-top:1.1rem">I do not take everyone.</h2>
+  <section class="notfor bone sec" aria-label="Who this is not for">
+    <div class="container cols">
+      <div class="stick notfor-lead reveal">
+        <h2>I do not take everyone.</h2>
         <p>Ninety days is a commitment, for you and for me. I put real time into every client, so I would rather filter early than find out later that we do not fit.</p>
         <p>Read the list honestly. If you recognise yourself in it, save yourself the intro call.</p>
       </div>
-      <div class="reveal">
-        <ul class="nolist">
-          <li><span class="x">01</span><span>You only want a training plan. You will get that cheaper elsewhere.</span></li>
-          <li><span class="x">02</span><span>You want something done to you instead of understanding why your back reacts the way it does.</span></li>
-          <li><span class="x">03</span><span>You cannot be bothered to tell me how you are doing. Without feedback I cannot adjust anything.</span></li>
-          <li><span class="x">04</span><span>You expect everything to be sorted after four weeks. A back that has hurt for years needs longer.</span></li>
-          <li><span class="x">05</span><span>You are looking for someone to confirm that resting was the right call.</span></li>
-          <li><span class="x">06</span><span>You argue every adjustment instead of trying it first.</span></li>
-          <li><span class="x">07</span><span>You want to hear what is comfortable instead of what is true.</span></li>
-        </ul>
-        <p class="notfor-close">If none of this sounds like you, we are probably right for each other.</p>
+      <div>
+        <ol class="rows nolist">
+          <li>You only want a training plan. You will get that cheaper elsewhere.</li>
+          <li>You want something done to you instead of understanding why your back reacts the way it does.</li>
+          <li>You cannot be bothered to tell me how you are doing. Without feedback I cannot adjust anything.</li>
+          <li>You expect everything to be sorted after four weeks. A back that has hurt for years needs longer.</li>
+          <li>You are looking for someone to confirm that resting was the right call.</li>
+          <li>You argue every adjustment instead of trying it first.</li>
+          <li>You want to hear what is comfortable instead of what is true.</li>
+        </ol>
+        <p class="after-rows notfor-close">If none of this sounds like you, we are probably right for each other.</p>
       </div>
     </div>
   </section>
 
-  <section class="where-sec" aria-label="In person and online">
-    <div class="wrap">
-      <div class="where-note reveal">
-        <span class="wn-tag">In person and online</span>
-        <p>You can do the Back Reset in person in Ingolstadt or online across Germany, Austria and Switzerland. Force plate diagnostics and PT sessions at the gym are in person only. Everything else works online just the same.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="befunde pad" id="fragen" aria-label="Frequently asked questions">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Frequently asked</span>
+  <section class="well sec" id="fragen" aria-label="Frequently asked questions">
+    <div class="container cols">
+      <div class="stick reveal">
         <h2>Before you ask.</h2>
       </div>
-      <div class="faq reveal">
-        <details><summary>I have tried everything. Why should this work?</summary><p class="fa">Because everything you have tried so far was passive. Massage, manipulation, injection, rest: something is done to you, the symptom calms down, the cause stays. That is why it came back. Here you first find out why your back reacts the way it does, and then you actively rebuild it. That is a different road, not a better band-aid.</p></details>
-        <details><summary>What are the conditions for the 4-week commitment?</summary><p class="fa">Simple: you did the sessions and sent me your feedback and videos. Without your execution I cannot judge what is going on and cannot adjust anything. If you were in and there is still no difference after four weeks, I redo the entire analysis at no cost to you.</p></details>
-        <details><summary>Does this replace my physio or my doctor?</summary><p class="fa">No. I do not make diagnoses and do not replace medical treatment. I build you up with training and biomechanics, often continuing exactly where conventional approaches stop. If a medical assessment is needed, I will tell you so openly.</p></details>
-        <details><summary>Does this really work online?</summary><p class="fa">Yes, and in one respect even better than in person: on video I see your movement several times, in slow motion and from several angles. Five minutes of watching in a gym does not do that. I explain the setup in the assessment, and you need no skill beyond propping up your phone.</p></details>
-        <details><summary>How much time do I have to invest?</summary><p class="fa">Three sessions a week, 60 to 75 minutes each, plus a few minutes of morning routine. No more. If you want to train six times a week, you are in the wrong place.</p></details>
-        <details><summary>What equipment do I need?</summary><p class="fa">A gym with dumbbells and a barbell is enough. No special equipment, no machines.</p></details>
-        <details><summary>What happens after the 90 days?</summary><p class="fa">You decide. Through the knowledge transfer you know how to keep it up. If you then want to go for performance, we move into Functional &amp; Performance Coaching. If not, this was not a subscription but a finish line.</p></details>
+      <div>
+        <div class="faq">
+          <details><summary>I have tried everything. Why should this work?</summary><p class="fa">Because everything you have tried so far was passive. Massage, manipulation, injection, rest: something is done to you, the symptom calms down, the cause stays. That is why it came back. Here you first find out why your back reacts the way it does, and then you actively rebuild it. That is a different road, not a better band-aid.</p></details>
+          <details><summary>What are the conditions for the 4-week commitment?</summary><p class="fa">Simple: you did the sessions and sent me your feedback and videos. Without your execution I cannot judge what is going on and cannot adjust anything. If you were in and there is still no difference after four weeks, I redo the entire analysis at no cost to you.</p></details>
+          <details><summary>Does this replace my physio or my doctor?</summary><p class="fa">No. I do not make diagnoses and do not replace medical treatment. I build you up with training and biomechanics, often continuing exactly where conventional approaches stop. If a medical assessment is needed, I will tell you so openly.</p></details>
+          <details><summary>Does this really work online?</summary><p class="fa">Yes, and in one respect even better than in person: on video I see your movement several times, in slow motion and from several angles. Five minutes of watching in a gym does not do that. I explain the setup in the assessment, and you need no skill beyond propping up your phone.</p></details>
+          <details><summary>How much time do I have to invest?</summary><p class="fa">Three sessions a week, 60 to 75 minutes each, plus a few minutes of morning routine. No more. If you want to train six times a week, you are in the wrong place.</p></details>
+          <details><summary>What equipment do I need?</summary><p class="fa">A gym with dumbbells and a barbell is enough. No special equipment, no machines.</p></details>
+          <details><summary>What happens after the 90 days?</summary><p class="fa">You decide. Through the knowledge transfer you know how to keep it up. If you then want to go for performance, we move into Functional &amp; Performance Coaching. If not, this was not a subscription but a finish line.</p></details>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="pad final" id="kontakt" aria-label="Contact">
-    <div class="wrap">
-      <span class="eyebrow reveal" style="justify-content:center">Contact</span>
+  <section class="final sec-l" id="kontakt" aria-label="Contact">
+    <div class="container final-grid">
       <h2 class="reveal">Ready to find the cause?</h2>
-      <p class="lead reveal">Book a free intro call. Thirty minutes in which we look honestly at where you stand and whether we fit. Not a sales pitch, a real conversation.</p>
-      <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_final" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_final">Book an intro call <span class="ico">↗</span></a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM me on Instagram</a>
+      <div class="final-side">
+        <p class="lead">Book a free intro call. Thirty minutes in which we look honestly at where you stand and whether we fit. Not a sales pitch, a real conversation.</p>
+        <div class="final-cta">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=reset_final" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="reset_final">Book an intro call</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM me on Instagram</a>
+        </div>
+        <ul class="micro"><li>30 min</li><li>no obligation</li><li>online</li></ul>
       </div>
-      <p class="micro reveal">30 min · no obligation · online</p>
     </div>
   </section>
 
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
+  <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="brand">TAYFUNCTIONAL<span>.</span></div>
-        <p>Rehab and performance coaching from Ingolstadt. Pain <span class="arrow">→</span> Performance. Provide. Protect. Love.</p>
+        <p class="foot-line">Pain <span class="arrow">→</span> Performance.</p>
+        <p>Rehab and performance coaching from Ingolstadt. Provide. Protect. Love.</p>
       </div>
       <div class="foot-col">
-        <h4>Coaching</h4>
+        <h3>Coaching</h3>
         <a href="performance.html">Performance Coaching</a>
         <a href="rehab.html">Rehab Coaching</a>
         <a href="back-reset.html">90-Day Back Reset</a>
@@ -867,17 +537,17 @@ section{position:relative}
         <a href="about.html">About</a>
       </div>
       <div class="foot-col">
-        <h4>More</h4>
+        <h3>More</h3>
         <a href="webinar.html">Free webinar</a>
         <a href="brainsgains/">Free knowledge</a>
-<a href="discounts.html">Save with me</a>
+        <a href="discounts.html">Save with me</a>
         <a href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">Instagram</a>
         <a href="legal-notice.html">Legal notice</a>
         <a href="privacy.html">Privacy</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 Tayfun Ertural · Tayfunctional</p>
+      <p>© 2026 Tayfun Ertural, Tayfunctional</p>
       <p>Photos: @Mehmetguezl</p>
     </div>
   </div>
@@ -964,7 +634,7 @@ section{position:relative}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
 })();
 </script>
-<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=sticky_back_reset" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_back_reset">Book an intro call <span aria-hidden="true">↗</span></a>
+<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&amp;utm_medium=referral&amp;utm_content=sticky_back_reset" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_back_reset">Book an intro call</a>
 <script>
 (function(){var b=document.getElementById('stickyCta');if(!b||!('IntersectionObserver' in window))return;
 var hero=document.querySelector('.hero .btn-primary, .subhero .btn-primary'),end=document.getElementById('kontakt'),foot=document.querySelector('footer');

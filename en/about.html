@@ -18,302 +18,38 @@
 <meta property="og:image" content="https://www.tayfunctional.de/assets/img/portrait.jpg">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/tf.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-:root{
-  --ink:#0A0A0A; --ink-2:#111110; --ink-3:#181715;
-  --bone:#F2EFE9; --bone-dim:#A6A199; --line:rgba(242,239,233,0.13);
-  --red:#E03030; --red-text:#EA4A4A; --red-deep:#B01E1E; --maxw:1240px;
+/* Hallmark · shape: Letter · genre: editorial · theme: brand · redesign: full
+ * paper: #0A0A0A, bands in bone #F2EFE9 · accent: #E03030 · display: Archivo · body: Archivo · figures: JetBrains Mono, the owner's rule that mono is only for figures · hero: Stage · nav: edge-aligned bar, the destinations the site already had · footer: statement · signature: der Satz Ich musste alles falsch machen ueber dem Foto in voller Breite
+ * axes: dark/grotesk-heavy/warm · second accent: steel #3E4A52 (band: Science-backed, street-tested; counters) · posture: Restrained · contrast: pass · fold: pass · job: book · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the story stays in the three paragraphs the owner wrote, so the band and the values carry the rhythm */
+/* Hallmark · dismissed 41 · the red carries only the action label at 20px weight 900, large text, 3.95:1 clears the 3:1 it needs */
+/* Hallmark · dismissed 40 · the mobile menu booking link is 25px at weight 900 on the brand red, large text at 3.95:1 */
+/* Hallmark · waive 77 · a sticky head beside two paragraphs and two boxed links · Science-backed, street-tested is the owner's account of how he works, prose by nature, no figure or picture belongs to it */
+/* Hallmark · answered F4 · every filled red control is the same booking action (close, phone bar, phone menu), one recipe */
+/* tokens, base, controls, chrome and the shared components live in /assets/css/tf.css (system: /design.md); below, only what this page alone has */
+/* my road: the heading and the line the brand opens with on the left, the story on the right */
+/* one photograph across, the sentence the story turns on */
+.human { height: clamp(30rem, 52vw, 46rem); overflow: hidden; background: var(--color-paper-3); }
+.human img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.human::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--scrim) 0%, var(--scrim-0) 62%); }
+.human-copy { position: absolute; inset: auto 0 0 0; z-index: var(--z-base); padding-bottom: var(--space-2xl); display: grid; gap: var(--space-sm); color: var(--bone); }
+.human-copy .big { font-family: var(--font-display); font-weight: 900; font-size: var(--text-section); line-height: 1.03; letter-spacing: var(--tracking-display); text-transform: uppercase; max-width: 28ch; }
+.work { display: grid; gap: var(--space-md); align-content: start; }
+.subhero h1 { max-width: 22ch; }
+.final h2 { font-size: clamp(2.25rem, 4.6vw + 0.6rem, 4.75rem); }
+@media (min-width: 60.0625rem) {
+  .subhero-grid { align-items: center; }
+  .pair.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{max-width:100%;overflow-x:hidden}
-body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;font-size:clamp(1rem,0.95rem + 0.3vw,1.12rem);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
-::selection{background:var(--red);color:#fff}
-
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:clamp(0.68rem,0.62rem + 0.3vw,0.8rem);letter-spacing:0.22em;text-transform:uppercase;color:var(--bone-dim);display:inline-flex;align-items:center;gap:0.7em}
-.eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--red)}
-h1,h2,h3{font-weight:900;line-height:0.98;letter-spacing:-0.02em;text-transform:uppercase}
-.red{color:var(--red-text)} .arrow{color:var(--red-text);font-weight:700}
-
-.btn{display:inline-flex;align-items:center;gap:0.6em;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;padding:1.05em 1.6em;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease}
-.btn-primary{background:var(--red);color:#fff}
-.btn-primary:hover{background:var(--red-deep);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--bone);transform:translateY(-2px)}
-.btn .ico{transition:transform .2s ease}
-.btn:hover .ico{transform:translate(3px,-3px)}
-
-.site-head{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1.25rem,5vw,3.5rem);transition:background .3s ease,padding .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
-.site-head.scrolled{background:rgba(10,10,10,0.86);backdrop-filter:blur(10px);border-bottom-color:var(--line);padding-top:0.85rem;padding-bottom:0.85rem}
-.brand{font-family:'Archivo';font-weight:900;font-size:1.15rem;letter-spacing:-0.01em;text-transform:uppercase;white-space:nowrap}
-.brand span{color:var(--red-text)}
-.nav{display:flex;align-items:center;gap:2rem}
-.nav a.navlink{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim);transition:color .2s ease}
-.nav a.navlink:hover{color:var(--bone)}
-.nav .btn{padding:0.75em 1.15em}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
-.burger span{width:26px;height:2px;background:var(--bone);transition:.25s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-media{position:absolute;inset:0;z-index:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.96) 0%,rgba(10,10,10,0.55) 38%,rgba(10,10,10,0.25) 68%,rgba(10,10,10,0.55) 100%),linear-gradient(to right,rgba(10,10,10,0.75) 0%,rgba(10,10,10,0.1) 55%,rgba(10,10,10,0) 100%)}
-.hero-inner{position:relative;z-index:1;width:100%;padding-bottom:clamp(3rem,7vh,6rem);padding-top:8rem}
-.hero h1{font-size:clamp(2.7rem,2rem + 7vw,7rem);margin:1.4rem 0 0;max-width:16ch}
-.hero .kicker{display:block;font-size:clamp(1.05rem,0.9rem + 1.1vw,1.9rem);font-weight:700;letter-spacing:-0.01em;text-transform:none;color:var(--bone);margin-top:0.6rem;max-width:30ch;line-height:1.15}
-.hero .kicker b{color:var(--red-text);font-weight:900}
-.hero-lead{margin-top:1.6rem;max-width:46ch;color:var(--bone-dim);font-size:clamp(1rem,0.95rem + 0.35vw,1.18rem)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:2.2rem}
-.scroll-hint{position:absolute;bottom:1.4rem;right:clamp(1.25rem,5vw,3.5rem);z-index:1;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bone-dim);writing-mode:vertical-rl}
-
-section{position:relative}
-.pad{padding-block:clamp(4.5rem,11vh,9rem)}
-.sec-head{max-width:60ch}
-.sec-head h2{font-size:clamp(2rem,1.5rem + 3.5vw,4.4rem);margin-top:1.1rem}
-.lead{color:var(--bone-dim);font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);max-width:52ch}
-
-.truth{background:var(--ink-2);border-block:1px solid var(--line)}
-.truth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.85fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.truth-copy .big{font-size:clamp(1.7rem,1.2rem + 3vw,3.4rem);font-weight:900;line-height:1.02;letter-spacing:-0.02em;text-transform:uppercase;margin:1.2rem 0 1.4rem}
-.truth-media{position:relative;aspect-ratio:4/5;overflow:hidden}
-.truth-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.truth-tag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;padding:0.6em 1em;text-transform:uppercase}
-
-.checklist{list-style:none;margin-top:2.4rem;display:grid;gap:0}
-.checklist li{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem 0;border-top:1px solid var(--line);font-size:clamp(1.05rem,1rem + 0.5vw,1.25rem)}
-.checklist li:last-child{border-bottom:1px solid var(--line)}
-.checklist .n{font-family:'JetBrains Mono',monospace;color:var(--red-text);font-size:0.8rem;font-weight:700;padding-top:0.35em;white-space:nowrap}
-
-.befunde{background:var(--ink-2);border-block:1px solid var(--line)}
-.befund-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);margin-top:3rem;border:1px solid var(--line)}
-.befund{background:var(--ink);padding:clamp(1.8rem,3vw,2.8rem)}
-.befund .tag{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
-.befund .code{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text)}
-.befund .idx{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--line);line-height:1}
-.befund h3{font-size:clamp(1.25rem,1.1rem + 0.9vw,1.7rem);line-height:1.05;margin-bottom:0.8rem}
-.befund p{color:var(--bone-dim);font-size:1rem}
-
-.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.offer{background:var(--ink-3);border:1px solid var(--line);padding:clamp(1.7rem,2.5vw,2.4rem);display:flex;flex-direction:column;transition:border-color .25s ease,transform .25s ease}
-.offer:hover{border-color:var(--red);transform:translateY(-4px)}
-.offer .label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.offer h3{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);margin:0.9rem 0 0.4rem;line-height:1.02}
-.offer .price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.35rem;color:var(--bone);margin:0.4rem 0 0.2rem}
-.offer .term{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--bone-dim);letter-spacing:0.05em;text-transform:uppercase}
-.offer p{color:var(--bone-dim);font-size:0.98rem;margin:1.1rem 0 1.6rem;flex:1}
-.offer .offer-cta{margin-top:auto}
-.offer .btn{width:100%;justify-content:center;padding:0.9em 1rem}
-
-.about{background:var(--ink-2);border-block:1px solid var(--line)}
-.about-grid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.about-media{position:relative;aspect-ratio:4/5;overflow:hidden}
-.about-media img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.about h2{font-size:clamp(1.9rem,1.4rem + 3vw,3.8rem);margin:1.1rem 0 1.4rem}
-.about p{color:var(--bone-dim);margin-bottom:1.1rem}
-.about .stmt{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;border-left:2px solid var(--red);padding-left:1rem;margin:1.6rem 0}
-
-.human{position:relative;min-height:60vh;display:flex;align-items:flex-end;overflow:hidden}
-.human img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:0}
-.human::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.94),rgba(10,10,10,0.35) 55%,rgba(10,10,10,0.55));z-index:0}
-.human .human-copy{position:relative;z-index:1;padding-block:clamp(3rem,7vh,5rem)}
-.human .big{font-size:clamp(1.6rem,1.2rem + 2.6vw,3rem);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-0.02em;max-width:20ch}
-
-.final{text-align:center}
-.final h2{font-size:clamp(2.2rem,1.6rem + 4.5vw,5.5rem);margin-bottom:1.4rem}
-.final .lead{margin-inline:auto;margin-bottom:2.4rem}
-.final-cta{display:flex;flex-wrap:wrap;gap:0.9rem;justify-content:center}
-.final .micro{margin-top:1.6rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--bone-dim);text-transform:uppercase}
-
-.site-foot{background:var(--ink-2);border-top:1px solid var(--line);padding-block:clamp(3rem,6vh,4.5rem)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
-.foot-brand .brand{font-size:1.4rem;margin-bottom:1rem}
-.foot-brand p{color:var(--bone-dim);max-width:34ch;font-size:0.95rem}
-.foot-col h4{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--bone-dim);text-transform:uppercase;margin-bottom:1.1rem}
-.foot-col a{display:block;padding:0.35rem 0;font-size:0.95rem;color:var(--bone);transition:color .2s}
-.foot-col a:hover{color:var(--red-text)}
-.foot-bottom{display:flex;flex-wrap:wrap;gap:0.8rem 1.5rem;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
-.foot-bottom p{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;color:var(--bone-dim);text-transform:uppercase}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:920px){
-  .nav .navlink,.nav .btn.desktop-cta{display:none}
-  .burger{display:flex} .nav{gap:0}
-  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:0.5rem;padding:2rem clamp(1.25rem,5vw,3.5rem);transform:translateX(100%);transition:transform .3s ease}
-  .mobile-menu.open{transform:none}
-  .mobile-menu a{font-family:'Archivo';font-weight:900;font-size:2rem;text-transform:uppercase;padding:0.5rem 0;border-bottom:1px solid var(--line)}
-  .mobile-menu a.mm-cta{color:var(--red-text)}
-  .truth-grid,.about-grid{grid-template-columns:minmax(0,1fr)}
-  .about-media{order:-1}
-  .offer-grid{grid-template-columns:minmax(0,1fr)}
-  .foot-grid{grid-template-columns:minmax(0,1fr)}
+@media (max-width: 60rem) {
+  .human { height: 30rem; }
 }
-@media (max-width:560px){
-  .befund-grid{grid-template-columns:minmax(0,1fr)}
-  .scroll-hint{display:none}
-  .hero-inner{padding-top:6.5rem}
+@media (max-width: 40rem) {
+  .subhero h1 { font-size: var(--text-2xl); }
 }
-@media (min-width:921px){.mobile-menu{display:none}}
-@media (prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.offer{transition:none}
-}
-
-/* ===== subpage components ===== */
-.subhero{position:relative;min-height:72svh;display:flex;align-items:flex-end;overflow:hidden}
-.subhero-media{position:absolute;inset:0;z-index:0}
-.subhero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.subhero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.97) 0%,rgba(10,10,10,0.55) 42%,rgba(10,10,10,0.35) 100%),linear-gradient(to right,rgba(10,10,10,0.8),rgba(10,10,10,0.05) 65%)}
-.subhero-inner{position:relative;z-index:1;width:100%;padding-block:clamp(2.5rem,7vh,5rem) clamp(2.5rem,6vh,4rem);padding-top:7rem}
-.subhero h1{font-size:clamp(2.4rem,1.8rem + 6vw,6rem);margin:1.2rem 0 0;max-width:18ch}
-.subhero .sublead{margin-top:1.4rem;max-width:48ch;color:var(--bone-dim);font-size:clamp(1.05rem,1rem + 0.4vw,1.25rem)}
-.crumb{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim)}
-.crumb a:hover{color:var(--bone)}
-.crumb .sep{color:var(--red-text);margin:0 0.5em}
-
-.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.prose p{color:var(--bone-dim);margin-bottom:1.1rem;max-width:56ch}
-.prose p:last-child{margin-bottom:0}
-.pull{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--bone);font-size:clamp(1.05rem,1rem + 0.6vw,1.4rem);line-height:1.35;letter-spacing:0.01em;border-left:2px solid var(--red);padding-left:1.2rem}
-
-.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}
-.step{background:var(--ink);padding:clamp(1.5rem,3vw,2.4rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:start}
-.step .sn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--red-text);line-height:1;padding-top:0.2em}
-.step h3{font-size:clamp(1.2rem,1.05rem + 0.8vw,1.6rem);margin-bottom:0.5rem;line-height:1.05}
-.step p{color:var(--bone-dim);font-size:1rem;max-width:60ch}
-
-.includes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:3rem;border-top:1px solid var(--line)}
-.includes li{display:flex;gap:0.9rem;align-items:flex-start;padding:1.15rem 1.2rem 1.15rem 0;border-bottom:1px solid var(--line);font-size:1.02rem}
-.includes li .mk{color:var(--red-text);font-weight:900;line-height:1.3}
-
-.priceblock{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;margin-top:3rem}
-.priceblock .pb-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.8rem,1.4rem + 2vw,2.8rem);color:var(--bone);line-height:1}
-.priceblock .pb-term{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);margin-top:0.6rem}
-.priceblock .pb-note{color:var(--bone-dim);font-size:0.95rem;margin-top:0.9rem;max-width:40ch}
-.priceblock .pb-cta{display:flex;flex-direction:column;gap:0.7rem}
-.priceblock .pb-cta .btn{justify-content:center}
-
-.faq{border-top:1px solid var(--line);margin-top:3rem}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:1.4rem 2.5rem 1.4rem 0;position:relative;font-family:'Archivo';font-weight:700;font-size:clamp(1.05rem,1rem + 0.5vw,1.3rem);text-transform:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:0.4rem;top:1.25rem;color:var(--red-text);font-weight:700;font-size:1.5rem;transition:transform .2s}
-.faq details[open] summary::after{content:"–"}
-.faq .fa{color:var(--bone-dim);padding:0 0 1.5rem;max-width:62ch}
-
-.crosslink{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.4rem,3vw,2rem);margin-top:3rem}
-.crosslink p{font-family:'Archivo';font-weight:700;font-size:clamp(1.1rem,1rem + 0.6vw,1.5rem);text-transform:uppercase;letter-spacing:-0.01em}
-
-@media (max-width:760px){
-  .intro-grid{grid-template-columns:minmax(0,1fr)}
-  .includes{grid-template-columns:minmax(0,1fr)}
-  .priceblock{grid-template-columns:minmax(0,1fr)}
-}
-
-/* pricing tiers */
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.tier{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.6rem,2.5vw,2.2rem);display:flex;flex-direction:column}
-.tier{transition:border-color .25s ease,transform .25s ease}
-.tier:hover{border-color:var(--red);transform:translateY(-4px)}
-.tier .tprice{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.7rem,1.4rem + 1vw,2.3rem);color:var(--bone);line-height:1}
-.tier .tprice small{font-size:0.82rem;font-weight:500;color:var(--bone-dim);letter-spacing:0.02em}
-.tier .tsub{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--red-text);margin-top:0.9rem}
-.tier p{color:var(--bone-dim);font-size:0.95rem;margin-top:0.7rem}
-.tier .tterm{margin-top:auto;padding-top:1.3rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim)}
-@media (max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
-
-/* values */
-.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
-.value{background:var(--ink);border:1px solid var(--line);padding:clamp(1.6rem,2.5vw,2.2rem)}
-.value .vn{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--red-text);text-transform:uppercase}
-.value h3{font-size:clamp(1.3rem,1.1rem + 1vw,1.8rem);margin:0.8rem 0 0.6rem;line-height:1.05}
-.value p{color:var(--bone-dim);font-size:0.97rem}
-@media (max-width:760px){.values{grid-template-columns:minmax(0,1fr)}}
-
-/* Mittelgrosse Bildschirme: Menue enger statt Burger */
-@media (min-width:921px) and (max-width:1180px){
-  .site-head{padding-inline:1.5rem}
-  .nav{gap:1.15rem}
-  .nav a.navlink{font-size:0.72rem;letter-spacing:0.05em}
-  .nav .btn{padding:0.7em 0.95em;font-size:0.72rem;letter-spacing:0.06em}
-  .brand{font-size:1rem}
-}
-
-/* Sprachumschalter */
-.langsw{display:inline-flex;align-items:center;gap:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.08em;white-space:nowrap}
-.langsw a{color:var(--bone-dim);transition:color .2s ease;text-decoration:none}
-.langsw a:hover,.langsw a.on{color:var(--bone)}
-.langsw a.on{border-bottom:1px solid var(--red);padding-bottom:1px}
-.langsw .sep{color:var(--bone-dim);opacity:0.4}
-.mobile-menu .langsw{margin-top:1.8rem;font-size:1rem;letter-spacing:0.16em;gap:0.6rem}
-.mobile-menu .langsw a{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-transform:none;border-bottom:0;padding:0;display:inline}
-.mobile-menu .langsw a.on{border-bottom:1px solid var(--red);padding-bottom:2px}
-
-/* Navigation mit Laufcoaching: Stauchbereich erweitert */
-@media (min-width:921px) and (max-width:1280px){
-  .site-head{padding-inline:1.5rem}
-  .nav{gap:1.05rem}
-  .nav a.navlink{font-size:0.72rem;letter-spacing:0.05em;white-space:nowrap}
-  .nav .btn{padding:0.7em 0.95em;font-size:0.72rem;letter-spacing:0.06em;white-space:nowrap}
-  .brand{font-size:1rem}
-}
-@media (min-width:921px) and (max-width:1040px){
-  .nav{gap:0.75rem}
-  .nav a.navlink{font-size:0.66rem;letter-spacing:0.03em}
-  .nav .btn{padding:0.65em 0.8em;font-size:0.66rem}
-}
-
-/* Navigation mit Untermenues */
-.nav .dd{position:relative}
-.nav .dd-btn{background:none;border:0;padding:0;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim);display:inline-flex;align-items:center;gap:0.45em;transition:color .2s ease}
-.nav .dd-btn:hover,.nav .dd:hover .dd-btn,.nav .dd.open .dd-btn{color:var(--bone)}
-.nav .dd-btn .car{font-size:0.75em;transition:transform .2s ease}
-.nav .dd.open .car,.nav .dd:hover .car{transform:rotate(180deg)}
-.nav .dd-menu{position:absolute;top:calc(100% + 0.95rem);left:-1.1rem;min-width:16rem;background:rgba(10,10,10,0.97);border:1px solid var(--line);border-top:2px solid var(--red);padding:0.45rem 0;display:none;flex-direction:column;z-index:120}
-.nav .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-1.1rem;height:1.1rem}
-.nav .dd:hover .dd-menu,.nav .dd.open .dd-menu{display:flex}
-.nav .dd-menu a{font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--bone-dim);padding:0.75rem 1.1rem;white-space:nowrap;transition:color .2s ease,background .2s ease}
-.nav .dd-menu a:hover{color:var(--bone);background:var(--ink-3)}
-.nav a.navlink.nav-webinar{color:var(--bone)}
-.nb{display:inline-block;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2em 0.5em;margin-left:0.45em;vertical-align:middle;line-height:1.4}
-@media (max-width:920px){
-  .nav .dd{display:none}
-  .mobile-menu{justify-content:flex-start;overflow-y:auto;padding-top:5.5rem;padding-bottom:2.5rem;gap:0.15rem}
-  .mobile-menu a{font-size:1.45rem}
-  .mobile-menu .mm-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red-text);margin-top:1.1rem}
-  .mobile-menu .mm-label:first-child{margin-top:0}
-  .mobile-menu .nb{font-size:0.62rem}
-}
-
-/* conversion 11/2026: erster handy-bildschirm + mitlaufender button */
-@media (max-width:640px){
-  .hero-inner{padding-top:5.2rem;padding-bottom:1.4rem}
-  .hero h1{font-size:clamp(2rem,9.6vw,2.6rem);margin-top:0.8rem}
-  .hero .kicker{margin-top:0.45rem}
-  .hero-what{margin-top:0.8rem;font-size:0.98rem;line-height:1.4}
-  .hero-lead{margin-top:0.7rem;font-size:0.95rem;line-height:1.45}
-  .hero-cta{margin-top:1.1rem;gap:0.6rem}
-  .hero .scroll-hint{display:none}
-  .subhero-inner{padding-top:5.2rem;padding-bottom:1.6rem}
-  .subhero h1{font-size:clamp(1.85rem,8.6vw,2.4rem);margin-top:0.8rem}
-  .subhero .sublead{margin-top:0.9rem;font-size:0.98rem;line-height:1.45}
-  .subhero .hero-cta{margin-top:1.1rem}
-}
-.sticky-cta{display:none}
-@media (max-width:760px){
-  .sticky-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;padding:0.95rem 1rem;background:var(--red);color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,0.55);transform:translateY(160%);transition:transform .25s ease;will-change:transform}
-  .sticky-cta.on{transform:translateY(0)}
-}
-@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -334,7 +70,7 @@ section{position:relative}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3c2ab562-c82d-4cb7-ae4e-884870148897"></script>
 </head>
 <body>
-
+<a class="skip" href="#top">Skip to content</a>
 <header class="site-head" id="head">
   <a href="index.html" class="brand" aria-label="Tayfunctional home">TAYFUNCTIONAL<span>.</span></a>
   <nav class="nav" aria-label="Main navigation">
@@ -345,7 +81,7 @@ section{position:relative}
     <a class="navlink" href="about.html">About</a>
     <span class="langsw" role="group" aria-label="Language"><a href="/ueber.html" data-lang="de">DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/about.html" data-lang="en" class="on">EN</a></span>
     <a class="btn btn-primary desktop-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=ueber_nav" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="ueber_nav">Intro call</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </nav>
 </header>
 <div class="mobile-menu" id="mobileMenu">
@@ -364,120 +100,119 @@ section{position:relative}
   <a href="about.html" data-close>About</a>
   <a href="discounts.html" data-close>Save with me</a>
   <a href="index.html#kontakt" data-close>Contact</a>
-  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=ueber_mobile" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="ueber_mobile">Book an intro call →</a>
+  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=ueber_mobile" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="ueber_mobile">Book an intro call</a>
   <span class="langsw" role="group" aria-label="Language"><a href="/ueber.html" data-lang="de" data-close>DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/about.html" data-lang="en" class="on" data-close>EN</a></span>
 </div>
-
-<main>
-
+<main id="top">
   <section class="subhero" aria-label="About">
-    <div class="subhero-media">
-      <picture>
-        <source srcset="../assets/img/portrait.webp" type="image/webp">
-        <img src="../assets/img/portrait.jpg" alt="Portrait of Tayfun Ertural" width="1100" height="1649" fetchpriority="high" style="object-position:50% 22%">
-      </picture>
-    </div>
-    <div class="subhero-inner wrap">
-      <p class="crumb"><a href="index.html">Home</a> <span class="sep">/</span> About</p>
-      <span class="eyebrow" style="margin-top:1rem">About</span>
-      <h1>Out of the neighbourhood. Through combat sports. Into biomechanics.</h1>
-      <p class="sublead">I am Tayfun Ertural. A coach for people who are serious, and someone who would rather tell you the truth than the comfortable version.</p>
+    <div class="container subhero-grid">
+      <div class="subhero-text">
+        <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">About</li></ol></nav>
+        <h1>Out of the neighbourhood. Through combat sports. Into biomechanics.</h1>
+        <p class="lead">I am Tayfun Ertural. A coach for people who are serious, and someone who would rather tell you the truth than the comfortable version.</p>
+      </div>
+      <figure class="subhero-media">
+        <picture>
+          <source srcset="../assets/img/portrait.webp" type="image/webp">
+          <img src="../assets/img/portrait.jpg" alt="Portrait of Tayfun Ertural" width="1100" height="1649" fetchpriority="high">
+        </picture>
+      </figure>
     </div>
   </section>
 
-  <section class="pad">
-    <div class="wrap intro-grid">
-      <div class="prose reveal">
-        <span class="eyebrow" style="margin-bottom:1.2rem">My road</span>
+  <section class="sec ruled" aria-label="My road">
+    <div class="container cols intro-grid">
+      <div class="stick reveal">
+        <h2>My road</h2>
+        <p class="stmt pull">Not the coach who holds your hand. The one who tells you the truth.</p>
+      </div>
+      <div class="stack">
         <p>I grew up in Ingolstadt, out of the neighbourhood. At nineteen I started fighting seriously, kickboxing and K1, for more than ten years. The ring forgives nothing. It taught me what discipline really means, what loyalty is worth, and that honesty is usually uncomfortable but always better.</p>
         <p>At some point I wanted to understand why bodies hold or break. I worked my way into biomechanics, I have been running functional fitness classes since 2016 and coaching one to one for five years, and I collected certificates, even though on their own they prove nothing. The only proof that counts is more than fifty athletes I have guided back to performance.</p>
         <p>And yes, on the way there I made almost every mistake myself. That is exactly why I can show you the shorter road today.</p>
-      </div>
-      <div class="reveal" style="align-self:center">
-        <p class="pull">Not the coach who holds your hand. The one who tells you the truth.</p>
       </div>
     </div>
   </section>
 
   <section class="human" aria-label="Statement">
     <img src="../assets/img/perf1.webp" alt="Tayfun Ertural training with battle ropes" loading="lazy" width="1200" height="1800">
-    <div class="wrap human-copy">
-      <span class="eyebrow">No detour skipped</span>
+    <div class="container human-copy">
       <p class="big">I had to get everything wrong so I can show you the fast way.</p>
+      <p>No detour skipped.</p>
     </div>
   </section>
 
-  <section class="pad befunde" aria-label="Values">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">What I stand for</span>
-        <h2>Three things you can rely on.</h2>
+  <section class="bone sec" aria-label="Values">
+    <div class="container">
+      <div class="head stacked reveal">
+        <h2 class="wide">Three things you can rely on.</h2>
       </div>
-      <div class="values">
-        <article class="value reveal">
-          <span class="vn">01</span>
+      <div class="pairs values">
+        <article class="value">
           <h3>Loyalty</h3>
-          <p>Whoever works with me has me on their side. I pull with you, even when it gets tough, and I do not leave anyone standing halfway.</p>
+          <div><p>Whoever works with me has me on their side. I pull with you, even when it gets tough, and I do not leave anyone standing halfway.</p></div>
         </article>
-        <article class="value reveal">
-          <span class="vn">02</span>
+        <article class="value">
           <h3>Discipline</h3>
-          <p>Results do not come from talking. I hold the course and make sure you hold it too, on the days when it is easy and on the days when it is not.</p>
+          <div><p>Results do not come from talking. I hold the course and make sure you hold it too, on the days when it is easy and on the days when it is not.</p></div>
         </article>
-        <article class="value reveal">
-          <span class="vn">03</span>
+        <article class="value">
           <h3>Honesty</h3>
-          <p>I tell you what is, not what you want to hear. That is less comfortable, but it is the only way that actually moves you forward.</p>
+          <div><p>I tell you what is, not what you want to hear. That is less comfortable, but it is the only way that actually moves you forward.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="pad">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">How I work</span>
-        <h2>Science-backed. Street-tested.</h2>
-        <p class="lead" style="margin-top:1.2rem">I combine what holds up in science with what holds up under real load. Biomechanics meets combat sports, theory meets the street. That is what my coaching looks like, whether we work on your pain or your performance.</p>
-        <p class="lead" style="margin-top:1.4rem">That is why everyone starts in the same place with me: with a full assessment. A movement analysis from your feet to your shoulders, whether you come because of pain or because you want to get stronger. When we work in person, force plates come on top and make visible what the eye does not see. Only once I know how your body actually works do I write down a single exercise.</p>
+  <section class="steel sec" aria-label="How I work">
+    <div class="container">
+      <div class="cols">
+        <div class="stick reveal">
+          <h2>Science-backed. Street-tested.</h2>
+        </div>
+        <div class="work">
+          <p class="lead">I combine what holds up in science with what holds up under real load. Biomechanics meets combat sports, theory meets the street. That is what my coaching looks like, whether we work on your pain or your performance.</p>
+          <p>That is why everyone starts in the same place with me: with a full assessment. A movement analysis from your feet to your shoulders, whether you come because of pain or because you want to get stronger. When we work in person, force plates come on top and make visible what the eye does not see. Only once I know how your body actually works do I write down a single exercise.</p>
+          <p class="stmt pull">What is written here is a fraction. The rest I show you once we work together.</p>
+        </div>
       </div>
-      <p class="pull reveal" style="margin-top:2.4rem;max-width:52ch">What is written here is a fraction. The rest I show you once we work together.</p>
-
-      <div class="crosslink reveal" style="margin-top:3rem">
-        <p>Back to your sport?</p>
-        <a class="btn btn-ghost" href="rehab.html">Rehab Coaching →</a>
-      </div>
-      <div class="crosslink reveal" style="margin-top:1.25rem">
-        <p>Back to real performance?</p>
-        <a class="btn btn-ghost" href="performance.html">Performance Coaching →</a>
+      <div class="pair even">
+        <div class="crosslink">
+          <p class="from">Back to your sport?</p>
+          <a class="btn btn-ghost" href="rehab.html">Rehab Coaching</a>
+        </div>
+        <div class="crosslink">
+          <p class="from">Back to real performance?</p>
+          <a class="btn btn-ghost" href="performance.html">Performance Coaching</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="pad final" id="kontakt" aria-label="Contact">
-    <div class="wrap">
-      <span class="eyebrow reveal" style="justify-content:center">Contact</span>
+  <section class="final sec-l" id="kontakt" aria-label="Contact">
+    <div class="container final-grid">
       <h2 class="reveal">Get to know me in the intro call.</h2>
-      <p class="lead reveal">Thirty minutes, honest and without a sales act. We look at where you stand and whether we fit.</p>
-      <div class="final-cta reveal">
-        <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=ueber_final" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="ueber_final">Book an intro call <span class="ico">↗</span></a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM me on Instagram</a>
+      <div class="final-side">
+        <p class="lead">Thirty minutes, honest and without a sales act. We look at where you stand and whether we fit.</p>
+        <div class="final-cta">
+          <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=ueber_final" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="ueber_final">Book an intro call</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM me on Instagram</a>
+        </div>
+        <ul class="micro"><li>30 min</li><li>no obligation</li><li>online</li></ul>
       </div>
-      <p class="micro reveal">30 min · no obligation · online</p>
     </div>
   </section>
-
 </main>
-
 <footer class="site-foot">
-  <div class="wrap">
+  <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="brand">TAYFUNCTIONAL<span>.</span></div>
-        <p>Rehab and performance coaching from Ingolstadt. Pain <span class="arrow">→</span> Performance. Provide. Protect. Love.</p>
+        <p class="foot-line">Pain <span class="arrow">→</span> Performance.</p>
+        <p>Rehab and performance coaching from Ingolstadt. Provide. Protect. Love.</p>
       </div>
       <div class="foot-col">
-        <h4>Coaching</h4>
+        <h3>Coaching</h3>
         <a href="performance.html">Performance Coaching</a>
         <a href="rehab.html">Rehab Coaching</a>
         <a href="back-reset.html">90-Day Back Reset</a>
@@ -486,7 +221,7 @@ section{position:relative}
         <a href="index.html#kontakt">Contact</a>
       </div>
       <div class="foot-col">
-        <h4>More</h4>
+        <h3>More</h3>
         <a href="webinar.html">Free webinar</a>
         <a href="brainsgains/">Free knowledge</a>
 <a href="discounts.html">Save with me</a>
@@ -496,7 +231,7 @@ section{position:relative}
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 Tayfun Ertural · Tayfunctional</p>
+      <p>© 2026 Tayfun Ertural, Tayfunctional</p>
       <p>Photos: @Mehmetguezl</p>
     </div>
   </div>
@@ -568,7 +303,7 @@ section{position:relative}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
 })();
 </script>
-<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=sticky_about" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_about">Book an intro call <span aria-hidden="true">↗</span></a>
+<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=sticky_about" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_about">Book an intro call</a>
 <script>
 (function(){var b=document.getElementById('stickyCta');if(!b||!('IntersectionObserver' in window))return;
 var hero=document.querySelector('.hero .btn-primary, .subhero .btn-primary'),end=document.getElementById('kontakt'),foot=document.querySelector('footer');

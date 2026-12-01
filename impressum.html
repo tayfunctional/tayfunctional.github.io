@@ -11,38 +11,26 @@
 <meta name="robots" content="index, follow">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/css/fonts.css" rel="stylesheet">
+<link href="assets/css/tf.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-:root{--ink:#0A0A0A;--bone:#F2EFE9;--bone-dim:#A6A199;--line:rgba(242,239,233,0.13);--red:#E03030;--red-text:#EA4A4A}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{max-width:100%;overflow-x:hidden}
-body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;line-height:1.7;font-size:1.05rem;-webkit-font-smoothing:antialiased}
-a{color:var(--red-text);text-decoration:none}a:hover{text-decoration:underline}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:1.15rem clamp(1.25rem,5vw,3rem);border-bottom:1px solid var(--line)}
-.brand{font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;color:var(--bone);font-size:1.1rem}
-.brand span{color:var(--red-text)}
-.back{font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--bone-dim)}
-.back:hover{color:var(--bone);text-decoration:none}
-.wrap{width:100%;max-width:760px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2rem)}
-main{padding-block:clamp(3rem,7vw,6rem)}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bone-dim);display:flex;align-items:center;gap:0.7em;margin-bottom:1.4rem}
-.eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--red)}
-h1{font-family:'Archivo';font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,6vw,3.5rem);line-height:1;letter-spacing:-0.02em;margin-bottom:2.5rem}
-h2{font-family:'Archivo';font-weight:700;text-transform:uppercase;font-size:1.1rem;letter-spacing:0.02em;margin:2.4rem 0 0.6rem;color:var(--bone)}
-p{color:var(--bone-dim);margin-bottom:0.4rem}
-p strong{color:var(--bone);font-weight:500}
-.note{margin-top:3rem;padding:1.2rem 1.4rem;border:1px solid var(--line);border-left:2px solid var(--red);font-size:0.92rem;color:var(--bone-dim)}
-footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);margin-top:3rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--bone-dim)}
+/* Hallmark · shape: Long Document (legal text) · genre: editorial · theme: brand · redesign: restyle · copy: verbatim
+ * paper: #0A0A0A, bands in bone #F2EFE9 · accent: #E03030 · display: Archivo · body: Archivo · figures: JetBrains Mono, the owner's rule that mono is only for figures and discount codes · hero: Settled · nav: edge-aligned bar, the destinations the site already had · footer: statement · signature: none, a legal text set to be read
+ * axes: dark/grotesk-heavy/warm · second accent: steel #3E4A52 (bands and figures) · posture: Restrained · contrast: pass · fold: pass · job: read · system: /design.md · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E5 S4 R5 V3 · weakest: V, a legal text carries no picture and should not */
+/* Hallmark · dismissed 41 · the red carries only the booking label at 20px weight 900, large text, 3.95:1 clears the 3:1 it needs */
+/* Hallmark · dismissed 40 · the mobile menu booking link is 25px at weight 900 on the brand red, large text at 3.95:1 */
+/* Hallmark · answered F4 · the only filled red controls are the booking action (phone bar, phone menu), one recipe */
+/* Hallmark · waive 44c · the head is the system's .subhero band with only crumb and h1 (design.md, legal text) · a legal page starts its text on the first screen */
+/* Hallmark · waive 78 · Long Document shape, the paragraph heads are inline heads of a legal text at 31px · the legal wording keeps its own quiet heads */
+/* tokens, base, controls, chrome and the shared components live in /assets/css/tf.css (system: /design.md); below, only what this page alone has */
 
-/* Sprachumschalter */
-.langsw{display:inline-flex;align-items:center;gap:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;font-weight:700;letter-spacing:0.08em;white-space:nowrap}
-.langsw a{color:var(--bone-dim);transition:color .2s ease;text-decoration:none}
-.langsw a:hover,.langsw a.on{color:var(--bone)}
-.langsw a.on{border-bottom:1px solid var(--red);padding-bottom:1px}
-.langsw .sep{color:var(--bone-dim);opacity:0.4}
-.mobile-menu .langsw{margin-top:1.8rem;font-size:1rem;letter-spacing:0.16em;gap:0.6rem}
-.mobile-menu .langsw a{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-transform:none;border-bottom:0;padding:0;display:inline}
-.mobile-menu .langsw a.on{border-bottom:1px solid var(--red);padding-bottom:2px}
-:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
+/* legal text: the wording is the owner's, only the chrome, type and layout are set here */
+.legal { padding-block: var(--space-xl) var(--section-gap-s); border-top: 1px solid var(--color-rule); }
+.legal .prose { max-width: 56ch; }
+.legal .prose > :first-child { margin-top: 0; }
+.prose a { overflow-wrap: anywhere; }
+.prose .note { padding: var(--space-md); border: 1px solid var(--color-rule); font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
 </style>
 
 <link rel="alternate" hreflang="de" href="https://www.tayfunctional.de/impressum.html">
@@ -51,14 +39,54 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3c2ab562-c82d-4cb7-ae4e-884870148897"></script>
 </head>
 <body>
-<header class="bar">
-  <a href="index.html" class="brand">TAYFUNCTIONAL<span>.</span></a>
-  <span style="display:inline-flex;align-items:center;gap:1.2rem"><span class="langsw" role="group" aria-label="Sprache"><a href="/impressum.html" data-lang="de" class="on">DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/legal-notice.html" data-lang="en">EN</a></span><a href="index.html" class="back">← Zurück</a></span>
+
+<a class="skip" href="#top">Zum Inhalt</a>
+
+<header class="site-head" id="head">
+  <a href="index.html" class="brand" aria-label="Tayfunctional Startseite">TAYFUNCTIONAL<span>.</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Performance <span class="car" aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="performance.html">Functional &amp; Performance Coaching</a><a href="laufcoaching.html">Laufcoaching</a><a href="trainingsplaene.html">Trainingspl&auml;ne</a><a href="https://www.tayfunctional.de/pace-calculator/">Pace-Rechner</a></div></div>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Rehab <span class="car" aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="rehab.html">Rehab-Coaching</a><a href="assessment.html">Assessment</a><a href="ruecken-reset.html">90-Tage R&uuml;cken-Reset</a></div></div>
+    <a class="navlink nav-webinar" href="webinar.html">Webinar <span class="nb">gratis</span></a>
+    <a class="navlink" href="brainsgains/">Wissen <span class="nb">gratis</span></a>
+    <a class="navlink" href="ueber.html">&Uuml;ber mich</a>
+    <span class="langsw" role="group" aria-label="Sprache"><a href="/impressum.html" data-lang="de" class="on">DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/legal-notice.html" data-lang="en">EN</a></span>
+    <a class="btn btn-primary desktop-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=impressum_nav" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="impressum_nav">Erstgespräch</a>
+    <button class="burger" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </nav>
 </header>
-<main>
-  <div class="wrap">
-    <span class="eyebrow">Rechtliches</span>
-    <h1>Impressum</h1>
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mm-label">Performance</span>
+  <a href="performance.html" data-close>Functional &amp; Performance</a>
+  <a href="laufcoaching.html" data-close>Laufcoaching</a>
+  <a href="trainingsplaene.html" data-close>Trainingspl&auml;ne</a>
+  <a href="https://www.tayfunctional.de/pace-calculator/" data-close>Pace-Rechner</a>
+  <span class="mm-label">Rehab</span>
+  <a href="rehab.html" data-close>Rehab-Coaching</a>
+  <a href="assessment.html" data-close>Assessment</a>
+  <a href="ruecken-reset.html" data-close>R&uuml;cken-Reset</a>
+  <span class="mm-label">Mehr</span>
+  <a href="webinar.html" data-close>Webinar <span class="nb">gratis</span></a>
+  <a href="brainsgains/" data-close>Kostenloses Wissen</a>
+  <a href="ueber.html" data-close>Über mich</a>
+  <a href="rabatte.html" data-close>Spare mit mir</a>
+  <a href="index.html#kontakt" data-close>Kontakt</a>
+  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=impressum_mobile" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="impressum_mobile">Erstgespräch buchen</a>
+  <span class="langsw" role="group" aria-label="Sprache"><a href="/impressum.html" data-lang="de" class="on" data-close>DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/legal-notice.html" data-lang="en" data-close>EN</a></span>
+</div>
+
+<main id="top">
+
+  <section class="subhero" aria-label="Impressum">
+    <div class="container subhero-text">
+      <nav class="crumb" aria-label="Brotkrumen"><ol><li><a href="index.html">Start</a></li><li>Rechtliches</li><li aria-current="page">Impressum</li></ol></nav>
+      <h1>Impressum</h1>
+    </div>
+  </section>
+
+  <section class="legal" aria-label="Text">
+    <div class="container">
+      <div class="prose">
 
     <h2>Angaben gemäß § 5 DDG</h2>
     <p><strong>APEX Performance</strong></p>
@@ -89,9 +117,68 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
 
     <h2>Urheberrecht</h2>
     <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Fotografien auf dieser Website stammen von @Mehmetguezl und werden mit Genehmigung verwendet. Vervielfältigung, Bearbeitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Urhebers.</p>
-  </div>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer>© 2026 Tayfun Ertural · Tayfunctional</footer>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">TAYFUNCTIONAL<span>.</span></div>
+        <p class="foot-line">Pain <span class="arrow">→</span> Performance.</p>
+        <p>Rehab- und Performance-Coaching aus Ingolstadt. Provide. Protect. Love.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Coaching</h3>
+        <a href="performance.html">Performance-Coaching</a>
+        <a href="rehab.html">Rehab-Coaching</a>
+        <a href="ruecken-reset.html">90-Tage Rücken-Reset</a>
+        <a href="trainingsplaene.html">Trainingspl&auml;ne</a>
+        <a href="laufcoaching.html">Laufcoaching</a>
+        <a href="personal-training-ingolstadt.html">Personal Training Ingolstadt</a>
+        <a href="ueber.html">Über mich</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </div>
+      <div class="foot-col">
+        <h3>Mehr</h3>
+        <a href="webinar.html">Kostenloses Webinar</a>
+        <a href="brainsgains/">Kostenloses Wissen</a>
+        <a href="https://www.tayfunctional.de/pace-calculator/">Pace-Rechner</a>
+        <a href="rabatte.html">Spare mit mir</a>
+        <a href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">Instagram</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="agb.html">AGB</a>
+        <a href="widerruf.html">Widerruf</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Tayfun Ertural, Tayfunctional</p>
+      <p>Fotos: @Mehmetguezl</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var head=document.getElementById('head');
+  var onScroll=function(){head.classList.toggle('scrolled',window.scrollY>30)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobileMenu');
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');document.body.style.overflow=open?'hidden':''}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if('IntersectionObserver' in window && !mq.matches){
+    var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
 <script>
 (function(){
   var MAP={"/": "/en/", "/performance.html": "/en/performance.html", "/rehab.html": "/en/rehab.html", "/assessment.html": "/en/assessment.html", "/ruecken-reset.html": "/en/back-reset.html", "/ueber.html": "/en/about.html", "/rabatte.html": "/en/discounts.html", "/impressum.html": "/en/legal-notice.html", "/datenschutz.html": "/en/privacy.html", "/laufcoaching.html": "/en/running-coaching.html", "/webinar.html": "/en/webinar.html", "/webinar-danke.html": "/en/webinar-thanks.html", "/trainingsplaene.html": "/en/training-plans.html", "/brainsgains/": "/en/brainsgains/", "/brainsgains/macht-cardio-deine-gains-kaputt.html": "/en/brainsgains/does-cardio-kill-your-gains.html", "/brainsgains/plateau-bankdruecken.html": "/en/brainsgains/bench-press-plateau.html"};
@@ -131,6 +218,24 @@ footer{border-top:1px solid var(--line);padding:2rem clamp(1.25rem,5vw,3rem);mar
   try{ sessionStorage.setItem('tf_redir','1'); }catch(e){}
   location.replace(target + location.hash);
 })();
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav .dd');
+  function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');var b=d.querySelector('.dd-btn');if(b)b.setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var b=d.querySelector('.dd-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav .dd'))closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
+</script>
+<a class="sticky-cta" id="stickyCta" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=sticky_impressum" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="sticky_impressum">Erstgespräch buchen</a>
+<script>
+(function(){var b=document.getElementById('stickyCta');if(!b||!('IntersectionObserver' in window))return;
+var hero=document.querySelector('.hero .btn-primary, .subhero .btn-primary'),end=document.getElementById('kontakt'),foot=document.querySelector('footer');
+var pastHero=!hero,nearEnd=false;function up(){b.classList.toggle('on',pastHero&&!nearEnd)}
+if(hero){new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;up()}).observe(hero)}
+var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.tagName+e.target.id]=e.isIntersecting});nearEnd=Object.keys(vis).some(function(k){return vis[k]});up()});
+if(end)io.observe(end);if(foot)io.observe(foot);up();})();
 </script>
 </body>
 </html>
