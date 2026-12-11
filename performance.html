@@ -73,6 +73,9 @@
 
 /* the value: what Premium would cost item by item, the price at poster size */
 .value-wrap { margin-top: var(--space-2xl); max-width: 52rem; }
+.miss-h { font-size: var(--text-2xl); line-height: 1.12; margin: var(--space-2xl) 0 var(--space-md); }
+.incl.miss li { color: var(--color-muted); }
+
 .value-wrap h3 { font-size: var(--text-2xl); line-height: 1.12; margin-bottom: var(--space-md); }
 .value { font-size: var(--text-md); }
 .value th { border-bottom-color: var(--color-rule); vertical-align: top; }
@@ -91,6 +94,8 @@
 .cmp-tbl thead td { border-bottom: 1px solid var(--color-ink); }
 .cmp-tbl .sub { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 .cmp-tbl tbody td + td { font-weight: 700; }
+.pk-tbl tbody td { font-weight: 700; }
+.pk-tbl tbody td + td { font-weight: 400; color: var(--color-muted); }
 .cmp-tbl tfoot td { padding-block: var(--space-lg); border-bottom: 0; }
 .head.stacked { margin-bottom: var(--space-xl); }
 
@@ -275,10 +280,10 @@
       <div class="subhero-text">
         <nav class="crumb" aria-label="Brotkrumen"><ol><li><a href="index.html">Start</a></li><li aria-current="page">Functional &amp; Performance Coaching</li></ol></nav>
         <h1>Wieder in echte Leistung. Nicht in den nächsten Plan von der Stange.</h1>
-        <p class="lead">Individuelles Coaching für alle, die Fortschritt wollen statt Beschäftigung. Gebaut auf deinen Körper, deinen Alltag und dein Ziel. In zwei Varianten: Standard und Premium.</p>
+        <p class="lead">Individuelles Coaching für alle, die Fortschritt wollen statt Beschäftigung. Gebaut auf deinen Körper, deinen Alltag und dein Ziel. In zwei Varianten: Premium und Standard.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_hero" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_hero">Anfragen</a>
-          <a class="btn btn-ghost" href="#vergleich">Standard oder Premium</a>
+          <a class="btn btn-ghost" href="#vergleich">Premium oder Standard</a>
         </div>
       </div>
       <figure class="subhero-media">
@@ -290,25 +295,69 @@
     </div>
   </section>
 
-  <section class="bone sec" id="vergleich" aria-label="Standard und Premium im Vergleich">
+  <section class="bone sec" id="vergleich" aria-label="Premium und was es wert ist">
     <div class="container">
       <div class="head reveal">
-        <h2>Standard oder Premium.</h2>
-        <p class="lead">Beide Pakete sind individuell für dich geschrieben. Der Unterschied liegt darin, wie eng ich dich begleite.</p>
+        <h2>Premium: 700&nbsp;€ Wert für 490&nbsp;€.</h2>
+        <p class="lead">Meine Empfehlung für dich. So viel würden die Teile kosten, wenn du sie einzeln buchst.</p>
+      </div>
+      <div class="value-wrap">
+                <div class="table-scroll">
+          <table class="tbl value">
+            <tbody>
+              <tr><th scope="row">Individueller Plan, Woche für Woche angepasst<small>Programmierung und Anpassung, rund 1,5 Stunden meiner Zeit im Monat</small></th><td class="fig">300 €</td></tr>
+              <tr><th scope="row">Loom-Feedback zu jeder Einheit<small>Du siehst dich selbst und hörst dazu, was passiert</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">WhatsApp-Support<small>Werktags Antwort innerhalb von 24 Stunden</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Ernährung als Gewohnheiten<small>Eine Gewohnheit nach der anderen, statt Plan zum Abarbeiten</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Supplement-Protokoll<small>Abgestimmt auf dein Training, statt Regalberatung</small></th><td class="fig">100 €</td></tr>
+              <tr class="sum"><th scope="row">Wert pro Monat</th><td class="fig">700 €</td></tr>
+              <tr><th scope="row">Dazu zum Start: volles Assessment<small>Bewegungsanalyse von Kopf bis Fuß, vor Ort mit Kraftmessplatten</small></th><td class="fig">350 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="payline"><span>Im Premium zahlst du</span> <b class="fig">490 € / Monat</b></p>
+        <p class="foot-note">Die Werte sind keine erfundenen Vergleichszahlen. Ich rechne mit meinem Personal-Training-Satz von 200 € pro Stunde: 30 Minuten meiner Zeit im Monat sind 100 €, in der Praxis wird es meistens mehr. Das <a href="assessment.html">Assessment</a> kostet einzeln 350 €. Alle Preise inkl. MwSt.</p>
+      </div>
+      <div class="price-row">
+        <div class="stack">
+          <p class="price-name">Premium</p>
+          <p class="price-fig fig">490&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
+          <ul class="micro"><li>Mindestlaufzeit 3 Monate</li><li>Jahrespaket möglich</li><li>Begrenzte Plätze</li></ul>
+        </div>
+        <div class="stack">
+          <p>Ob wir zusammenpassen, klären wir vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_price" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_price">Anfragen</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM auf Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="standard-vergleich" aria-label="Premium und Standard im Vergleich">
+    <div class="container">
+      <div class="head reveal">
+        <h2>Premium oder Standard.</h2>
+        <p class="lead">Beide Pakete sind individuell für dich geschrieben. Im Standard begleite ich dich weniger eng und einiges fällt weg. Hier siehst du genau, was.</p>
       </div>
       <div class="table-scroll">
         <table class="tbl cmp-tbl pk-tbl">
-          <thead><tr><td></td><th scope="col">Standard<span class="sub">Individueller Plan in festen 12-Wochen-Blöcken</span></th><th scope="col">Premium<span class="sub">Meine Empfehlung: laufende Betreuung, Woche für Woche</span></th></tr></thead>
+          <thead><tr><td></td><th scope="col">Premium<span class="sub">Meine Empfehlung: laufende Betreuung, Woche für Woche</span></th><th scope="col">Standard<span class="sub">Individueller Plan in festen 12-Wochen-Blöcken</span></th></tr></thead>
           <tbody>
-            <tr><th scope="row">Preis</th><td data-label="Standard"><span class="fig">269&nbsp;€</span> / Monat</td><td data-label="Premium"><span class="fig">490&nbsp;€</span> / Monat</td></tr>
-            <tr><th scope="row">Assessment</th><td data-label="Standard">Assessment-Woche in der App</td><td data-label="Premium">Volles Assessment, vor Ort oder online</td></tr>
-            <tr><th scope="row">Anpassung</th><td data-label="Standard">Feste 12-Wochen-Blöcke</td><td data-label="Premium">Laufend, Woche für Woche</td></tr>
-            <tr><th scope="row">Feedback</th><td data-label="Standard">Einmal pro Woche</td><td data-label="Premium">Zu jeder Einheit</td></tr>
-            <tr><th scope="row">Kommunikation</th><td data-label="Standard">Nur App, mit Vorlauf</td><td data-label="Premium">App und WhatsApp</td></tr>
-            <tr><th scope="row">Mindestlaufzeit</th><td data-label="Standard">6 Monate</td><td data-label="Premium">3 Monate</td></tr>
-            <tr><th scope="row">Jahrespaket</th><td data-label="Standard">Nein</td><td data-label="Premium">Ja</td></tr>
+            <tr><th scope="row">Preis</th><td data-label="Premium"><span class="fig">490&nbsp;€</span> / Monat</td><td data-label="Standard"><span class="fig">269&nbsp;€</span> / Monat</td></tr>
+            <tr><th scope="row">Assessment</th><td data-label="Premium">Volles Assessment, vor Ort oder online</td><td data-label="Standard">Nur Assessment-Woche in der App</td></tr>
+            <tr><th scope="row">Onboarding</th><td data-label="Premium">Gemeinsam, mit RPE-Einweisung</td><td data-label="Standard">Selbstständig, mit Erklärvideos</td></tr>
+            <tr><th scope="row">Anpassung</th><td data-label="Premium">Laufend, Woche für Woche</td><td data-label="Standard">Nur alle 12 Wochen ein neuer Block</td></tr>
+            <tr><th scope="row">Feedback</th><td data-label="Premium">Zu jeder Einheit</td><td data-label="Standard">Einmal pro Woche, ein bis zwei Lifts</td></tr>
+            <tr><th scope="row">Kommunikation</th><td data-label="Premium">App und WhatsApp, werktags in 24 Stunden</td><td data-label="Standard">Nur App, mit Vorlauf</td></tr>
+            <tr><th scope="row">Ernährung als Gewohnheiten</th><td data-label="Premium">Ja</td><td data-label="Standard">Nein</td></tr>
+            <tr><th scope="row">Supplement-Protokoll</th><td data-label="Premium">Ja</td><td data-label="Standard">Nein</td></tr>
+            <tr><th scope="row">Field Test und Blutwerte</th><td data-label="Premium">Wenn es für dein Ziel Sinn ergibt</td><td data-label="Standard">Nein</td></tr>
+            <tr><th scope="row">Mindestlaufzeit</th><td data-label="Premium">3 Monate</td><td data-label="Standard">6 Monate</td></tr>
+            <tr><th scope="row">Jahrespaket</th><td data-label="Premium">Ja</td><td data-label="Standard">Nein</td></tr>
           </tbody>
-          <tfoot><tr><td></td><td data-label="Standard"><a class="btn btn-ghost" href="https://www.relayathletic.com/c/tayfunctional?utm_source=website&amp;utm_medium=referral&amp;utm_content=perf_standard" target="_blank" rel="noopener" data-umami-event="Relay" data-umami-event-button="perf_standard">Direkt starten</a></td><td data-label="Premium"><a class="btn btn-ghost" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_premium" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_premium">Anfragen</a></td></tr></tfoot>
+          <tfoot><tr><td></td><td data-label="Premium"><a class="btn btn-ghost" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_premium" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_premium">Anfragen</a></td><td data-label="Standard"><a class="btn btn-ghost" href="https://www.relayathletic.com/c/tayfunctional?utm_source=website&amp;utm_medium=referral&amp;utm_content=perf_standard" target="_blank" rel="noopener" data-umami-event="Relay" data-umami-event-button="perf_standard">Direkt starten</a></td></tr></tfoot>
         </table>
       </div>
       <ol class="path"><li>Anfrage</li><li>Erstgespräch</li><li>Start</li></ol>
@@ -330,38 +379,6 @@
     </div>
   </section>
 
-  <section class="well sec" id="standard" aria-label="Standard im Detail">
-    <div class="container">
-      <div class="head reveal">
-        <h2>Standard im Detail</h2>
-        <p class="lead">Klare Blöcke. Wöchentliches Feedback.</p>
-      </div>
-      <ul class="incl">
-        <li>Assessment-Woche direkt in der App, ohne Termin vor Ort und ohne Kraftmessplatten</li>
-        <li>Onboarding selbstständig, mit meinen Erklärvideos</li>
-        <li>Individueller Plan in festen 12-Wochen-Blöcken, jeweils mit einem festen Ziel</li>
-        <li>Alle drei Monate besprechen wir gemeinsam den nächsten Block</li>
-        <li>Einmal pro Woche Feedback: Ich schaue mir am Ende der Woche alles an und gebe per Loom-Video Feedback zu ein bis zwei Lifts</li>
-        <li>Danach wird angepasst und gesteigert</li>
-        <li>Kommunikation über die App, Antworten mit etwas Vorlauf</li>
-        <li>Mindestlaufzeit 6 Monate, also zwei 12-Wochen-Blöcke</li>
-      </ul>
-      <div class="price-row">
-        <div class="stack">
-          <p class="price-name">Standard</p>
-          <p class="price-fig fig">269&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
-          <ul class="micro"><li>Mindestlaufzeit 6 Monate</li><li>Direkt buchbar</li><li>Begrenzte Plätze</li></ul>
-        </div>
-        <div class="stack">
-          <p>Schon entschieden? Dann buchst du Standard direkt und startest in der App. Noch unsicher? Dann klären wir es vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://www.relayathletic.com/c/tayfunctional?utm_source=website&amp;utm_medium=referral&amp;utm_content=perf_standard_detail" target="_blank" rel="noopener" data-umami-event="Relay" data-umami-event-button="perf_standard_detail">Direkt starten</a>
-            <a class="btn btn-ghost" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_standard_detail_call" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_standard_detail_call">Erstgespräch buchen</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="steel sec" id="ablauf" aria-label="Ablauf">
     <div class="container">
@@ -402,38 +419,6 @@
         <li>Laufende Anpassung an Fortschritt und Alltag</li>
         <li>Ein Coach, der nachhakt statt nur Pläne schickt</li>
       </ul>
-      <div class="value-wrap">
-        <h3>Was Premium einzeln kosten würde.</h3>
-        <div class="table-scroll">
-          <table class="tbl value">
-            <tbody>
-              <tr><th scope="row">Individueller Plan, Woche für Woche angepasst<small>Programmierung und Anpassung, rund 1,5 Stunden meiner Zeit im Monat</small></th><td class="fig">300 €</td></tr>
-              <tr><th scope="row">Loom-Feedback zu jeder Einheit<small>Du siehst dich selbst und hörst dazu, was passiert</small></th><td class="fig">100 €</td></tr>
-              <tr><th scope="row">WhatsApp-Support<small>Werktags Antwort innerhalb von 24 Stunden</small></th><td class="fig">100 €</td></tr>
-              <tr><th scope="row">Ernährung als Gewohnheiten<small>Eine Gewohnheit nach der anderen, statt Plan zum Abarbeiten</small></th><td class="fig">100 €</td></tr>
-              <tr><th scope="row">Supplement-Protokoll<small>Abgestimmt auf dein Training, statt Regalberatung</small></th><td class="fig">100 €</td></tr>
-              <tr class="sum"><th scope="row">Wert pro Monat</th><td class="fig">700 €</td></tr>
-              <tr><th scope="row">Dazu zum Start: volles Assessment<small>Bewegungsanalyse von Kopf bis Fuß, vor Ort mit Kraftmessplatten</small></th><td class="fig">350 €</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="payline"><span>Im Premium zahlst du</span> <b class="fig">490 € / Monat</b></p>
-        <p class="foot-note">Die Werte sind keine erfundenen Vergleichszahlen. Ich rechne mit meinem Personal-Training-Satz von 200 € pro Stunde: 30 Minuten meiner Zeit im Monat sind 100 €, in der Praxis wird es meistens mehr. Das <a href="assessment.html">Assessment</a> kostet einzeln 350 €. Alle Preise inkl. MwSt.</p>
-      </div>
-      <div class="price-row">
-        <div class="stack">
-          <p class="price-name">Premium</p>
-          <p class="price-fig fig">490&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
-          <ul class="micro"><li>Mindestlaufzeit 3 Monate</li><li>Jahrespaket möglich</li><li>Begrenzte Plätze</li></ul>
-        </div>
-        <div class="stack">
-          <p>Ob wir zusammenpassen, klären wir vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_price" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_price">Anfragen</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM auf Instagram</a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -564,6 +549,50 @@
         <h2>Vor Ort und online</h2>
       </div>
       <p class="lead">Du trainierst vor Ort in Ingolstadt oder online von &uuml;berall im DACH-Raum. Dein Phasenplan l&auml;uft in beiden F&auml;llen &uuml;ber TrainHeroic, Feedback gibst du per Kommentar und Video. Nur vor Ort gibt es die Kraftmessplatten-Diagnostik und Training im Studio.</p>
+    </div>
+  </section>
+
+  <section class="well sec" id="standard" aria-label="Standard im Detail">
+    <div class="container">
+      <div class="head reveal">
+        <h2>Standard im Detail</h2>
+        <p class="lead">Die günstigere Variante für alle, die selbstständig trainieren. Klare Blöcke, Feedback einmal pro Woche.</p>
+      </div>
+      <ul class="incl">
+        <li>Assessment-Woche direkt in der App, ohne Termin vor Ort und ohne Kraftmessplatten</li>
+        <li>Onboarding selbstständig, mit meinen Erklärvideos</li>
+        <li>Individueller Plan in festen 12-Wochen-Blöcken, jeweils mit einem festen Ziel</li>
+        <li>Alle drei Monate besprechen wir gemeinsam den nächsten Block</li>
+        <li>Einmal pro Woche Feedback: Ich schaue mir am Ende der Woche alles an und gebe per Loom-Video Feedback zu ein bis zwei Lifts</li>
+        <li>Danach wird angepasst und gesteigert</li>
+        <li>Kommunikation über die App, Antworten mit etwas Vorlauf</li>
+        <li>Mindestlaufzeit 6 Monate, also zwei 12-Wochen-Blöcke</li>
+      </ul>
+      <h3 class="miss-h">Was dir im Standard fehlt</h3>
+      <ul class="incl miss">
+        <li>Volles Assessment mit Kraftmessplatten</li>
+        <li>Gemeinsames Onboarding</li>
+        <li>Anpassung jede Woche statt alle 12 Wochen</li>
+        <li>Loom-Feedback zu jeder Einheit</li>
+        <li>WhatsApp-Support</li>
+        <li>Ernährung als Gewohnheiten</li>
+        <li>Supplement-Protokoll</li>
+        <li>Jahrespaket</li>
+      </ul>
+      <div class="price-row">
+        <div class="stack">
+          <p class="price-name">Standard</p>
+          <p class="price-fig fig">269&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
+          <ul class="micro"><li>Mindestlaufzeit 6 Monate</li><li>Direkt buchbar</li><li>Begrenzte Plätze</li></ul>
+        </div>
+        <div class="stack">
+          <p>Schon entschieden? Dann buchst du Standard direkt und startest in der App. Noch unsicher? Dann klären wir es vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://www.relayathletic.com/c/tayfunctional?utm_source=website&amp;utm_medium=referral&amp;utm_content=perf_standard_detail" target="_blank" rel="noopener" data-umami-event="Relay" data-umami-event-button="perf_standard_detail">Direkt starten</a>
+            <a class="btn btn-ghost" href="https://calendly.com/apex-performance-official/30min?utm_source=website&utm_medium=referral&utm_content=perf_standard_detail_call" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_standard_detail_call">Erstgespräch buchen</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
