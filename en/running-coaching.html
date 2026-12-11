@@ -69,6 +69,8 @@
 .well > .container > .price-row:first-child { margin-top: 0; }
 .price-name { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .price-row .stack { gap: var(--space-lg); justify-items: start; }
+.price-fig { word-spacing: -0.25em; font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.price-fig span { word-spacing: normal; font-family: var(--font-body); font-size: var(--text-lg); color: var(--color-muted); }
 
 /* comparison tables: larger than the prose table, stacked on a phone */
 .cmp-tbl { font-size: var(--text-md); }
@@ -138,7 +140,8 @@
     "@type": "Place",
     "name": "Online"
   },
-  "url": "https://www.tayfunctional.de/en/running-coaching.html"
+  "url": "https://www.tayfunctional.de/en/running-coaching.html",
+  "offers": {"@type": "Offer", "price": "269", "priceCurrency": "EUR", "description": "269 EUR per month incl. VAT, minimum term 6 months"}
 }
 </script>
 <script type="application/ld+json">
@@ -148,10 +151,10 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Why is there no price here?",
+   "name": "How much does Running Coaching cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Because I only take on a limited number of runners and every collaboration starts with an intro call. There we work out honestly whether it fits, and you get all the terms. The minimum term is six months, so two blocks of twelve weeks. That is not a sales trick, it is how long a change in your running takes before you can actually measure it."
+    "text": "269 € a month, including VAT. At its core it is my Standard coaching, except that your plan runs through TrainingPeaks straight to your watch. The minimum term is six months, so two blocks of twelve weeks. That is not a sales trick, it is how long a change in your running takes before you can actually measure it."
    }
   },
   {
@@ -465,6 +468,7 @@
       <div class="price-row">
         <div class="stack">
           <p class="price-name">Running Coaching</p>
+          <p class="price-fig fig">269&nbsp;€ <span>/ month, incl. VAT</span></p>
           <ul class="micro"><li>Minimum term 6 months</li><li>Fully online</li><li>Limited spots</li></ul>
         </div>
         <div class="stack">
@@ -516,7 +520,7 @@
       </div>
       <div>
         <div class="faq">
-          <details><summary>Why is there no price here?</summary><p class="fa">Because I only take on a limited number of runners and every collaboration starts with an intro call. There we work out honestly whether it fits, and you get all the terms. The minimum term is six months, so two blocks of twelve weeks. That is not a sales trick, it is how long a change in your running takes before you can actually measure it.</p></details>
+          <details><summary>How much does Running Coaching cost?</summary><p class="fa">269 € a month, including VAT. At its core it is my Standard coaching, except that your plan runs through TrainingPeaks straight to your watch. The minimum term is six months, so two blocks of twelve weeks. That is not a sales trick, it is how long a change in your running takes before you can actually measure it.</p></details>
           <details><summary>Who is this online running coaching for?</summary><p class="fa">For runners with a goal and a full life. Whether you are working towards your first half marathon, have been stuck on the same time for years or want to step up from 10K to the marathon makes no difference. The plan is built around where you are, not around an average.</p></details>
           <details><summary>What is TrainingPeaks and do I need my own account?</summary><p class="fa">TrainingPeaks is the platform your plan runs on. You see every session with its duration, pace and purpose, tick it off and leave your feedback. You get access through my coach account, there is nothing extra to book.</p></details>
           <details><summary>Will the sessions sync to my sports watch automatically?</summary><p class="fa">Yes. Your sessions run through TrainingPeaks and go straight to your sports watch. You do not have to type in intervals. Start the workout on your watch and it guides you through, your data flows back automatically afterwards.</p></details>

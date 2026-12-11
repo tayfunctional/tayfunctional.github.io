@@ -68,6 +68,20 @@
 .well > .container > .price-row:first-child { margin-top: 0; }
 .price-name { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .price-row .stack { gap: var(--space-lg); justify-items: start; }
+.price-fig { word-spacing: -0.25em; font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.price-fig span { word-spacing: normal; font-family: var(--font-body); font-size: var(--text-lg); color: var(--color-muted); }
+
+/* the value: what Premium would cost item by item, the price at poster size */
+.value-wrap { margin-top: var(--space-2xl); max-width: 52rem; }
+.value-wrap h3 { font-size: var(--text-2xl); line-height: 1.12; margin-bottom: var(--space-md); }
+.value { font-size: var(--text-md); }
+.value th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.value small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.value td { padding-right: 0; text-align: right; white-space: nowrap; font-size: var(--text-lg); }
+.value .sum th, .value .sum td { border-bottom-color: var(--color-ink); }
+.payline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); font-size: var(--text-lead); font-weight: 700; }
+.payline .fig { word-spacing: -0.25em; font-size: var(--text-display); line-height: 1; white-space: nowrap; color: var(--color-emph); }
+.value-wrap .foot-note { margin-top: var(--space-lg); }
 
 /* comparison tables: larger than the prose table, stacked on a phone */
 .cmp-tbl { font-size: var(--text-md); }
@@ -127,7 +141,8 @@
   "serviceType":"Functional & Performance Coaching",
   "provider":{"@type":"Person","name":"Tayfun Ertural"},
   "areaServed":"DACH",
-  "description":"Individuelles Functional- und Performance-Coaching über eine App mit Video-Feedback und WhatsApp-Support."
+  "description":"Individuelles Functional- und Performance-Coaching über eine App mit Video-Feedback und WhatsApp-Support.",
+  "offers":{"@type":"AggregateOffer","lowPrice":"269","highPrice":"490","priceCurrency":"EUR","offerCount":"2","description":"Standard 269 EUR pro Monat, Premium 490 EUR pro Monat, inkl. MwSt."}
 }
 </script>
 <script type="application/ld+json">
@@ -193,10 +208,10 @@
   },
   {
    "@type": "Question",
-   "name": "Warum stehen hier keine Preise?",
+   "name": "Was kostet das Coaching?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Weil ich nur eine begrenzte Zahl an Klienten aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt und welches Paket für dich Sinn ergibt, und du bekommst alle Konditionen. Ohne Verkaufsdruck."
+    "text": "Standard kostet 269 € im Monat, Premium 490 € im Monat, jeweils inkl. MwSt. Standard hat sechs Monate Mindestlaufzeit und ist direkt buchbar. Premium hat drei Monate Mindestlaufzeit, ein Jahrespaket ist möglich, und es startet mit einem Erstgespräch. Im Premium steckt ein Gegenwert von 700 € im Monat, gerechnet mit meinem Personal-Training-Satz von 200 € pro Stunde, dazu das Assessment zum Start im Wert von 350 €."
    }
   },
   {
@@ -283,8 +298,9 @@
       </div>
       <div class="table-scroll">
         <table class="tbl cmp-tbl pk-tbl">
-          <thead><tr><td></td><th scope="col">Standard<span class="sub">Individueller Plan in festen 12-Wochen-Blöcken</span></th><th scope="col">Premium<span class="sub">Laufende Betreuung, Woche für Woche</span></th></tr></thead>
+          <thead><tr><td></td><th scope="col">Standard<span class="sub">Individueller Plan in festen 12-Wochen-Blöcken</span></th><th scope="col">Premium<span class="sub">Meine Empfehlung: laufende Betreuung, Woche für Woche</span></th></tr></thead>
           <tbody>
+            <tr><th scope="row">Preis</th><td data-label="Standard"><span class="fig">269&nbsp;€</span> / Monat</td><td data-label="Premium"><span class="fig">490&nbsp;€</span> / Monat</td></tr>
             <tr><th scope="row">Assessment</th><td data-label="Standard">Assessment-Woche in der App</td><td data-label="Premium">Volles Assessment, vor Ort oder online</td></tr>
             <tr><th scope="row">Anpassung</th><td data-label="Standard">Feste 12-Wochen-Blöcke</td><td data-label="Premium">Laufend, Woche für Woche</td></tr>
             <tr><th scope="row">Feedback</th><td data-label="Standard">Einmal pro Woche</td><td data-label="Premium">Zu jeder Einheit</td></tr>
@@ -296,7 +312,7 @@
         </table>
       </div>
       <ol class="path"><li>Anfrage</li><li>Erstgespräch</li><li>Start</li></ol>
-      <p class="foot-note">Ich nehme nur eine begrenzte Zahl an Klienten auf. Premium startet deshalb immer mit einem Erstgespräch, in dem wir beide ehrlich prüfen, ob es passt. Wenn du dich für Standard schon entschieden hast, buchst du ihn direkt und startest in der App.</p>
+      <p class="foot-note">Ich nehme nur eine begrenzte Zahl an Klienten auf. Premium startet deshalb immer mit einem Erstgespräch, in dem wir beide ehrlich prüfen, ob es passt. Wenn du dich für Standard schon entschieden hast, buchst du ihn direkt und startest in der App. Alle Preise inkl. MwSt.</p>
     </div>
   </section>
 
@@ -333,7 +349,8 @@
       <div class="price-row">
         <div class="stack">
           <p class="price-name">Standard</p>
-          <ul class="micro"><li>Mindestlaufzeit 6 Monate</li><li>Begrenzte Plätze</li></ul>
+          <p class="price-fig fig">269&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
+          <ul class="micro"><li>Mindestlaufzeit 6 Monate</li><li>Direkt buchbar</li><li>Begrenzte Plätze</li></ul>
         </div>
         <div class="stack">
           <p>Schon entschieden? Dann buchst du Standard direkt und startest in der App. Noch unsicher? Dann klären wir es vorher in Ruhe im Erstgespräch. Kein Risiko, kein Verkaufsdruck.</p>
@@ -378,16 +395,35 @@
         <li>Ein Erklärvideo zu jeder neuen Phase, Übung für Übung</li>
         <li>Erreichbarkeit mit festen Zusagen, werktags innerhalb von 24 Stunden</li>
         <li>Field Test für Herzfrequenz- und Pace-Zonen, wenn es für dein Ziel Sinn ergibt</li>
-        <li>Hydration- und Supplement-Protokoll auf Wunsch</li>
+        <li>Supplement-Protokoll, abgestimmt auf dein Training, dazu Hydration</li>
         <li>Ernährung als Gewohnheiten aufgebaut, nicht als Plan zum Abarbeiten</li>
         <li>Blutwerte gemeinsam eingeordnet: was sie für Training und Ernährung bedeuten. Keine Diagnose, die bleibt beim Arzt</li>
         <li>Kein Programm von der Stange, alles auf dich gebaut</li>
         <li>Laufende Anpassung an Fortschritt und Alltag</li>
         <li>Ein Coach, der nachhakt statt nur Pläne schickt</li>
       </ul>
+      <div class="value-wrap">
+        <h3>Was Premium einzeln kosten würde.</h3>
+        <div class="table-scroll">
+          <table class="tbl value">
+            <tbody>
+              <tr><th scope="row">Individueller Plan, Woche für Woche angepasst<small>Programmierung und Anpassung, rund 1,5 Stunden meiner Zeit im Monat</small></th><td class="fig">300 €</td></tr>
+              <tr><th scope="row">Loom-Feedback zu jeder Einheit<small>Du siehst dich selbst und hörst dazu, was passiert</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">WhatsApp-Support<small>Werktags Antwort innerhalb von 24 Stunden</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Ernährung als Gewohnheiten<small>Eine Gewohnheit nach der anderen, statt Plan zum Abarbeiten</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Supplement-Protokoll<small>Abgestimmt auf dein Training, statt Regalberatung</small></th><td class="fig">100 €</td></tr>
+              <tr class="sum"><th scope="row">Wert pro Monat</th><td class="fig">700 €</td></tr>
+              <tr><th scope="row">Dazu zum Start: volles Assessment<small>Bewegungsanalyse von Kopf bis Fuß, vor Ort mit Kraftmessplatten</small></th><td class="fig">350 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="payline"><span>Im Premium zahlst du</span> <b class="fig">490 € / Monat</b></p>
+        <p class="foot-note">Die Werte sind keine erfundenen Vergleichszahlen. Ich rechne mit meinem Personal-Training-Satz von 200 € pro Stunde: 30 Minuten meiner Zeit im Monat sind 100 €, in der Praxis wird es meistens mehr. Das <a href="assessment.html">Assessment</a> kostet einzeln 350 €. Alle Preise inkl. MwSt.</p>
+      </div>
       <div class="price-row">
         <div class="stack">
           <p class="price-name">Premium</p>
+          <p class="price-fig fig">490&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
           <ul class="micro"><li>Mindestlaufzeit 3 Monate</li><li>Jahrespaket möglich</li><li>Begrenzte Plätze</li></ul>
         </div>
         <div class="stack">
@@ -514,7 +550,7 @@
         <article>
           <div><h3>Hydration und Supplements</h3><p class="tag">Basics</p></div>
           <div>
-            <p>Nahrungsergänzung ist kein Wundermittel. Wenn Schlaf, Trinken und Essen stehen, schließt sie Lücken. Wenn du willst, bekommst du dazu ein klares Protokoll statt Regalberatung.</p>
+            <p>Nahrungsergänzung ist kein Wundermittel. Wenn Schlaf, Trinken und Essen stehen, schließt sie Lücken. Im Premium bekommst du dazu ein klares Protokoll statt Regalberatung.</p>
             <p>Konsequenz schlägt Komplexität.</p>
           </div>
         </article>
@@ -545,7 +581,7 @@
           <details><summary>Wie schnell bekomme ich eine Antwort?</summary><p class="fa">Im Premium werktags innerhalb von 24 Stunden, am Wochenende innerhalb von 48 Stunden, per App oder WhatsApp. Im Standard läuft die Kommunikation über die App, Antworten kommen mit etwas Vorlauf.</p></details>
           <details><summary>Und wenn ich Schmerzen oder eine alte Verletzung habe?</summary><p class="fa">Dann schauen wir uns das zuerst an. Wenn Schmerz das eigentliche Thema ist, ist mein <a href="rehab.html">Rehab-Coaching</a> oder der <a href="ruecken-reset.html">90-Tage Rücken-Reset</a> oft der bessere Startpunkt. Im Erstgespräch finden wir heraus, was für dich passt.</p></details>
           <details><summary>Standard oder Premium: Was ist der Unterschied?</summary><p class="fa">Der Unterschied liegt darin, wie eng ich dich begleite. Im Standard startest du mit einer Assessment-Woche in der App, trainierst in festen 12-Wochen-Blöcken und bekommst einmal pro Woche Feedback per Loom-Video zu ein bis zwei Lifts. Die Kommunikation läuft nur über die App. Im Premium startest du mit einem vollen Assessment vor Ort oder online, ich lese die Kommentare zu jeder Einheit, passe Woche für Woche an, und du erreichst mich auch per WhatsApp. Welches Paket zu dir passt, klären wir im Erstgespräch.</p></details>
-          <details><summary>Warum stehen hier keine Preise?</summary><p class="fa">Weil ich nur eine begrenzte Zahl an Klienten aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt und welches Paket für dich Sinn ergibt, und du bekommst alle Konditionen. Ohne Verkaufsdruck.</p></details>
+          <details><summary>Was kostet das Coaching?</summary><p class="fa">Standard kostet 269 € im Monat, Premium 490 € im Monat, jeweils inkl. MwSt. Standard hat sechs Monate Mindestlaufzeit und ist direkt buchbar. Premium hat drei Monate Mindestlaufzeit, ein Jahrespaket ist möglich, und es startet mit einem Erstgespräch. Im Premium steckt ein Gegenwert von 700 € im Monat, gerechnet mit meinem Personal-Training-Satz von 200 € pro Stunde, dazu das Assessment zum Start im Wert von 350 €.</p></details>
           <details><summary>Ist das dasselbe wie Hybrid-Coaching?</summary><p class="fa">Im Kern ja. Was viele Hybrid-Coaching nennen, heißt bei mir Functional &amp; Performance Coaching: Kraft und Ausdauer in einem Plan statt zwei Programme, die nebeneinander herlaufen und sich gegenseitig ausbremsen. Wenn du einen Hybrid-Coach in Ingolstadt suchst, bist du hier richtig. Im Premium starten wir mit einem vollen Assessment, vor Ort mit Kraftmessplatten oder online, im Standard mit einer Assessment-Woche in der App. Danach bauen wir dein Training auf dein Ziel.</p></details>
         </div>
         <div class="cross">

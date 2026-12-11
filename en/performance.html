@@ -68,6 +68,20 @@
 .well > .container > .price-row:first-child { margin-top: 0; }
 .price-name { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .price-row .stack { gap: var(--space-lg); justify-items: start; }
+.price-fig { word-spacing: -0.25em; font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.price-fig span { word-spacing: normal; font-family: var(--font-body); font-size: var(--text-lg); color: var(--color-muted); }
+
+/* the value: what Premium would cost item by item, the price at poster size */
+.value-wrap { margin-top: var(--space-2xl); max-width: 52rem; }
+.value-wrap h3 { font-size: var(--text-2xl); line-height: 1.12; margin-bottom: var(--space-md); }
+.value { font-size: var(--text-md); }
+.value th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.value small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.value td { padding-right: 0; text-align: right; white-space: nowrap; font-size: var(--text-lg); }
+.value .sum th, .value .sum td { border-bottom-color: var(--color-ink); }
+.payline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); font-size: var(--text-lead); font-weight: 700; }
+.payline .fig { word-spacing: -0.25em; font-size: var(--text-display); line-height: 1; white-space: nowrap; color: var(--color-emph); }
+.value-wrap .foot-note { margin-top: var(--space-lg); }
 
 /* comparison tables: larger than the prose table, stacked on a phone */
 .cmp-tbl { font-size: var(--text-md); }
@@ -128,7 +142,8 @@
   "provider":{"@type":"Person","name":"Tayfun Ertural"},
   "areaServed":"DACH",
   "inLanguage":"en",
-  "description":"Individual functional and performance coaching through an app, with video feedback and WhatsApp support."
+  "description":"Individual functional and performance coaching through an app, with video feedback and WhatsApp support.",
+  "offers":{"@type":"AggregateOffer","lowPrice":"269","highPrice":"490","priceCurrency":"EUR","offerCount":"2","description":"Standard 269 EUR per month, Premium 490 EUR per month, incl. VAT"}
 }
 </script>
 <script type="application/ld+json">
@@ -194,10 +209,10 @@
   },
   {
    "@type": "Question",
-   "name": "Why are there no prices here?",
+   "name": "How much does the coaching cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Because I only take on a limited number of clients and every collaboration starts with an intro call. There we work out honestly whether it fits and which package makes sense for you, and you get all the terms. Without sales pressure."
+    "text": "Standard costs 269 € a month, Premium 490 € a month, both including VAT. Standard has a six-month minimum term and you can book it directly. Premium has a three-month minimum term, an annual plan is available, and it starts with an intro call. Premium carries 700 € of value a month, calculated at my personal training rate of 200 € an hour, plus the assessment at the start worth 350 €."
    }
   },
   {
@@ -284,8 +299,9 @@
       </div>
       <div class="table-scroll">
         <table class="tbl cmp-tbl pk-tbl">
-          <thead><tr><td></td><th scope="col">Standard<span class="sub">Individual plan in fixed 12-week blocks</span></th><th scope="col">Premium<span class="sub">Ongoing support, week by week</span></th></tr></thead>
+          <thead><tr><td></td><th scope="col">Standard<span class="sub">Individual plan in fixed 12-week blocks</span></th><th scope="col">Premium<span class="sub">My recommendation: ongoing support, week by week</span></th></tr></thead>
           <tbody>
+            <tr><th scope="row">Price</th><td data-label="Standard"><span class="fig">269&nbsp;€</span> / month</td><td data-label="Premium"><span class="fig">490&nbsp;€</span> / month</td></tr>
             <tr><th scope="row">Assessment</th><td data-label="Standard">Assessment week in the app</td><td data-label="Premium">Full assessment, in person or online</td></tr>
             <tr><th scope="row">Adjustment</th><td data-label="Standard">Fixed 12-week blocks</td><td data-label="Premium">Ongoing, week by week</td></tr>
             <tr><th scope="row">Feedback</th><td data-label="Standard">Once a week</td><td data-label="Premium">On every session</td></tr>
@@ -297,7 +313,7 @@
         </table>
       </div>
       <ol class="path"><li>Inquiry</li><li>Intro call</li><li>Start</li></ol>
-      <p class="foot-note">I only take on a limited number of clients. That is why Premium always starts with an intro call, where we both check honestly whether it is a fit. If you have already decided on Standard, you can book it directly and start in the app.</p>
+      <p class="foot-note">I only take on a limited number of clients. That is why Premium always starts with an intro call, where we both check honestly whether it is a fit. If you have already decided on Standard, you can book it directly and start in the app. All prices include VAT.</p>
     </div>
   </section>
 
@@ -334,7 +350,8 @@
       <div class="price-row">
         <div class="stack">
           <p class="price-name">Standard</p>
-          <ul class="micro"><li>Minimum term 6 months</li><li>Limited spots</li></ul>
+          <p class="price-fig fig">269&nbsp;€ <span>/ month, incl. VAT</span></p>
+          <ul class="micro"><li>Minimum term 6 months</li><li>Bookable directly</li><li>Limited spots</li></ul>
         </div>
         <div class="stack">
           <p>Already decided? Then book Standard directly and start in the app. Not sure yet? Then we work it out calmly on the intro call first. No risk, no sales pressure.</p>
@@ -379,16 +396,35 @@
         <li>An explainer video for every new phase, exercise by exercise</li>
         <li>Guaranteed response times, within 24 hours on weekdays</li>
         <li>Field test for heart rate and pace zones when it makes sense for your goal</li>
-        <li>Hydration and supplement protocol on request</li>
+        <li>Supplement protocol matched to your training, plus hydration</li>
         <li>Nutrition built as habits, not as a plan to tick off</li>
         <li>Blood work reviewed together: what it means for your training and nutrition. No diagnosis, that stays with your doctor</li>
         <li>No off-the-shelf programme, everything built around you</li>
         <li>Ongoing adjustment to your progress and your life</li>
         <li>A coach who follows up instead of just sending plans</li>
       </ul>
+      <div class="value-wrap">
+        <h3>What Premium would cost item by item.</h3>
+        <div class="table-scroll">
+          <table class="tbl value">
+            <tbody>
+              <tr><th scope="row">Individual plan, adjusted week by week<small>Programming and adjustment, around 1.5 hours of my time a month</small></th><td class="fig">300 €</td></tr>
+              <tr><th scope="row">Loom feedback on every session<small>You see yourself and hear what is happening</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">WhatsApp support<small>Replies within 24 hours on weekdays</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Nutrition built as habits<small>One habit at a time instead of a plan to tick off</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Supplement protocol<small>Matched to your training instead of shelf advice</small></th><td class="fig">100 €</td></tr>
+              <tr class="sum"><th scope="row">Value per month</th><td class="fig">700 €</td></tr>
+              <tr><th scope="row">Plus at the start: full assessment<small>Movement analysis from head to toe, with force plates in person</small></th><td class="fig">350 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="payline"><span>In Premium you pay</span> <b class="fig">490 € / month</b></p>
+        <p class="foot-note">These values are not invented comparison figures. I calculate with my personal training rate of 200 € an hour: 30 minutes of my time a month is 100 €, and in practice it is usually more. The <a href="assessment.html">assessment</a> costs 350 € on its own. All prices include VAT.</p>
+      </div>
       <div class="price-row">
         <div class="stack">
           <p class="price-name">Premium</p>
+          <p class="price-fig fig">490&nbsp;€ <span>/ month, incl. VAT</span></p>
           <ul class="micro"><li>Minimum term 3 months</li><li>Annual plan available</li><li>Limited spots</li></ul>
         </div>
         <div class="stack">
@@ -515,7 +551,7 @@
         <article>
           <div><h3>Hydration and supplements</h3><p class="tag">Basics</p></div>
           <div>
-            <p>Supplements are not a miracle cure. Once sleep, hydration and food are in place, they close gaps. If you want, you get a clear protocol instead of shelf advice.</p>
+            <p>Supplements are not a miracle cure. Once sleep, hydration and food are in place, they close gaps. In Premium you get a clear protocol instead of shelf advice.</p>
             <p>Consistency beats complexity.</p>
           </div>
         </article>
@@ -546,7 +582,7 @@
           <details><summary>How fast do I get an answer?</summary><p class="fa">In Premium within 24 hours on weekdays and within 48 hours at weekends, through the app or WhatsApp. In Standard communication runs through the app, and replies come with some lead time.</p></details>
           <details><summary>What if I have pain or an old injury?</summary><p class="fa">Then we look at that first. If pain is the real issue, my <a href="rehab.html">Rehab Coaching</a> or the <a href="back-reset.html">90-Day Back Reset</a> is often the better starting point. In the intro call we find out what fits you.</p></details>
           <details><summary>Standard or Premium: what is the difference?</summary><p class="fa">The difference is how closely I support you. In Standard you start with an assessment week in the app, train in fixed 12-week blocks and get Loom video feedback on one or two lifts once a week. Communication runs through the app only. In Premium you start with a full assessment in person or online, I read your comments on every session, adjust week by week, and you can also reach me on WhatsApp. Which package fits you is what we work out on the intro call.</p></details>
-          <details><summary>Why are there no prices here?</summary><p class="fa">Because I only take on a limited number of clients and every collaboration starts with an intro call. There we work out honestly whether it fits and which package makes sense for you, and you get all the terms. Without sales pressure.</p></details>
+          <details><summary>How much does the coaching cost?</summary><p class="fa">Standard costs 269 € a month, Premium 490 € a month, both including VAT. Standard has a six-month minimum term and you can book it directly. Premium has a three-month minimum term, an annual plan is available, and it starts with an intro call. Premium carries 700 € of value a month, calculated at my personal training rate of 200 € an hour, plus the assessment at the start worth 350 €.</p></details>
           <details><summary>Is this the same as hybrid coaching?</summary><p class="fa">At its core, yes. What many people call hybrid coaching is what I call Functional &amp; Performance Coaching: strength and endurance in one plan instead of two programmes running side by side and getting in each other's way. If you are looking for a hybrid coach in Ingolstadt or online, you are in the right place. In Premium we start with a full assessment, in person with force plates or online, in Standard with an assessment week in the app. From there we build your training around your goal.</p></details>
         </div>
         <div class="cross">

@@ -69,6 +69,8 @@
 .well > .container > .price-row:first-child { margin-top: 0; }
 .price-name { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .price-row .stack { gap: var(--space-lg); justify-items: start; }
+.price-fig { word-spacing: -0.25em; font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.price-fig span { word-spacing: normal; font-family: var(--font-body); font-size: var(--text-lg); color: var(--color-muted); }
 
 /* comparison tables: larger than the prose table, stacked on a phone */
 .cmp-tbl { font-size: var(--text-md); }
@@ -138,7 +140,8 @@
     "@type": "Place",
     "name": "DACH, online"
   },
-  "url": "https://www.tayfunctional.de/laufcoaching.html"
+  "url": "https://www.tayfunctional.de/laufcoaching.html",
+  "offers": {"@type": "Offer", "price": "269", "priceCurrency": "EUR", "description": "269 EUR pro Monat inkl. MwSt., Mindestlaufzeit 6 Monate"}
 }
 </script>
 <script type="application/ld+json">
@@ -148,10 +151,10 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Warum steht hier kein Preis?",
+   "name": "Was kostet das Laufcoaching?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Weil ich nur eine begrenzte Zahl an Läufern aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt, und du bekommst alle Konditionen. Die Mindestlaufzeit beträgt sechs Monate, also zwei Blöcke von zwölf Wochen. Das ist kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen braucht, bis sie messbar wird."
+    "text": "269 € im Monat, inkl. MwSt. Im Kern ist es mein Standard-Coaching, nur dass dein Plan über TrainingPeaks direkt auf deine Uhr läuft. Die Mindestlaufzeit beträgt sechs Monate, also zwei Blöcke von zwölf Wochen. Das ist kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen braucht, bis sie messbar wird."
    }
   },
   {
@@ -465,6 +468,7 @@
       <div class="price-row">
         <div class="stack">
           <p class="price-name">Laufcoaching</p>
+          <p class="price-fig fig">269&nbsp;€ <span>/ Monat, inkl. MwSt.</span></p>
           <ul class="micro"><li>Mindestlaufzeit 6 Monate</li><li>Komplett online</li><li>Begrenzte Plätze</li></ul>
         </div>
         <div class="stack">
@@ -516,7 +520,7 @@
       </div>
       <div>
         <div class="faq">
-          <details><summary>Warum steht hier kein Preis?</summary><p class="fa">Weil ich nur eine begrenzte Zahl an Läufern aufnehme und jede Zusammenarbeit mit einem Erstgespräch beginnt. Dort klären wir ehrlich, ob es passt, und du bekommst alle Konditionen. Die Mindestlaufzeit beträgt sechs Monate, also zwei Blöcke von zwölf Wochen. Das ist kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen braucht, bis sie messbar wird.</p></details>
+          <details><summary>Was kostet das Laufcoaching?</summary><p class="fa">269 € im Monat, inkl. MwSt. Im Kern ist es mein Standard-Coaching, nur dass dein Plan über TrainingPeaks direkt auf deine Uhr läuft. Die Mindestlaufzeit beträgt sechs Monate, also zwei Blöcke von zwölf Wochen. Das ist kein Vertriebstrick, sondern die Zeit, die eine Anpassung im Laufen braucht, bis sie messbar wird.</p></details>
           <details><summary>Für wen ist dieses Online-Laufcoaching?</summary><p class="fa">Für Läufer mit einem Ziel und einem vollen Alltag. Ob du auf deinen ersten Halbmarathon zugehst, seit Jahren auf derselben Zeit feststeckst oder vom 10er auf die Marathondistanz willst, spielt keine Rolle. Der Plan wird um deinen Stand herum gebaut, nicht um einen Durchschnitt.</p></details>
           <details><summary>Was ist TrainingPeaks und brauche ich ein eigenes Konto?</summary><p class="fa">TrainingPeaks ist die Plattform, über die dein Trainingsplan läuft. Du siehst jede Einheit mit Dauer, Tempo und Zweck, hakst sie ab und schreibst dein Feedback dazu. Den Zugang bekommst du über meinen Coach-Account, du musst nichts zusätzlich buchen.</p></details>
           <details><summary>Kommen die Einheiten automatisch auf meine Sportuhr?</summary><p class="fa">Ja. Die Einheiten laufen über TrainingPeaks und kommen direkt auf deine Sportuhr. Intervalle musst du nicht abtippen. Du startest das Training auf der Uhr und sie führt dich durch die Intervalle, deine Daten laufen danach automatisch zurück.</p></details>
