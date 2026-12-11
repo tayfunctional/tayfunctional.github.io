@@ -36,6 +36,15 @@
 .final-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .after-offers { margin-top: var(--space-xl); }
+.value-wrap { margin-top: var(--space-2xl); margin-bottom: var(--space-2xl); max-width: 52rem; }
+.value-wrap h3 { font-size: var(--text-2xl); line-height: 1.12; margin-bottom: var(--space-md); }
+.value { font-size: var(--text-md); }
+.value th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.value small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.value td { padding-right: 0; text-align: right; white-space: nowrap; font-size: var(--text-lg); }
+.value .sum th, .value .sum td { border-bottom-color: var(--color-ink); }
+.value-wrap .foot-note { margin-top: var(--space-lg); }
+
 
 /* the one sentence the page stands on */
 .pull { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1.06; letter-spacing: var(--tracking-display); text-transform: uppercase; overflow-wrap: break-word; min-width: 0; }
@@ -266,22 +275,37 @@
     <div class="container">
       <div class="head reveal">
         <h2>Welche Stufe passt zu dir?</h2>
-        <p class="lead">Rehab ist die intensivste Art, mit mir zu arbeiten: persönliche Sessions, schnellere Anpassung, engere Begleitung. Welche Stufe für dich passt, klären wir ehrlich im Erstgespräch, ohne Verkaufsdruck.</p>
+        <p class="lead">Rehab ist die intensivste Art, mit mir zu arbeiten: persönliche Sessions, schnellere Anpassung, engere Begleitung. Welche Stufe für dich passt, klären wir ehrlich im Erstgespräch, ohne Verkaufsdruck. Alle Preise inkl. MwSt.</p>
+      </div>
+      <div class="value-wrap">
+        <h3>Was in jeder Stufe drin ist</h3>
+        <div class="table-scroll">
+          <table class="tbl value">
+            <tbody>
+              <tr><th scope="row">Individueller Plan, vom Ziel rückwärts gebaut<small>Phasenplan mit Deloads und Exit-Kriterien, jede Woche an dein Feedback angepasst</small></th><td class="fig">300 €</td></tr>
+              <tr><th scope="row">Loom-Feedback mit Videoanalyse<small>Du siehst dich selbst und hörst dazu, was passiert</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Support mit fester Antwortzeit<small>Werktags innerhalb von 24 Stunden, am Wochenende in 48 Stunden</small></th><td class="fig">100 €</td></tr>
+              <tr class="sum"><th scope="row">Betreuung pro Monat</th><td class="fig">500 €</td></tr>
+              <tr><th scope="row">Dazu zum Start: volles Assessment<small>Bewegungsanalyse von den Füßen bis zur Schulter, vor Ort mit Kraftmessplatten</small></th><td class="fig">350 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="foot-note">Die Werte rechne ich mit meinem Personal-Training-Satz von 200 € pro Stunde: 30 Minuten meiner Zeit im Monat sind 100 €. Eine PT-Session dauert bis zu 90 Minuten und kostet einzeln 300 €. Das Assessment kostet einzeln 350 € und ist in jeder Stufe enthalten.</p>
       </div>
       <div class="offers">
         <article class="offer">
           <div><h3>1× PT-Session pro Monat</h3></div>
-          <ul class="terms"><li class="price">Ab 3 Monate Laufzeit</li></ul>
+          <ul class="terms"><li class="price"><span class="fig">600 €</span> / Monat</li><li>Wert <span class="fig">800 €</span></li><li>Mindestlaufzeit 3 Monate</li></ul>
           <p>Eine persönliche Session pro Monat, bis zu 1,5 Stunden. Online oder vor Ort.</p>
         </article>
         <article class="offer">
           <div><h3>2× PT-Session pro Monat</h3></div>
-          <ul class="terms"><li class="price">Ab 3 Monate Laufzeit</li></ul>
+          <ul class="terms"><li class="price"><span class="fig">700 €</span> / Monat</li><li>Wert <span class="fig">1.100 €</span></li><li>Mindestlaufzeit 3 Monate</li></ul>
           <p>Zwei persönliche Sessions pro Monat, jeweils bis zu 1,5 Stunden. Online oder vor Ort.</p>
         </article>
         <article class="offer">
           <div><h3>4× PT-Session pro Monat</h3></div>
-          <ul class="terms"><li class="price">Ab 3 Monate Laufzeit</li></ul>
+          <ul class="terms"><li class="price"><span class="fig">900 €</span> / Monat</li><li>Wert <span class="fig">1.700 €</span></li><li>Mindestlaufzeit 3 Monate</li></ul>
           <p>Vier persönliche Sessions pro Monat, jeweils bis zu 1,5 Stunden. Online oder vor Ort. Für alle, die eng begleitet werden wollen.</p>
         </article>
       </div>

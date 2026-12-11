@@ -36,6 +36,15 @@
 .final-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .after-offers { margin-top: var(--space-xl); }
+.value-wrap { margin-top: var(--space-2xl); margin-bottom: var(--space-2xl); max-width: 52rem; }
+.value-wrap h3 { font-size: var(--text-2xl); line-height: 1.12; margin-bottom: var(--space-md); }
+.value { font-size: var(--text-md); }
+.value th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.value small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.value td { padding-right: 0; text-align: right; white-space: nowrap; font-size: var(--text-lg); }
+.value .sum th, .value .sum td { border-bottom-color: var(--color-ink); }
+.value-wrap .foot-note { margin-top: var(--space-lg); }
+
 
 /* the one sentence the page stands on */
 .pull { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1.06; letter-spacing: var(--tracking-display); text-transform: uppercase; overflow-wrap: break-word; min-width: 0; }
@@ -267,22 +276,37 @@
     <div class="container">
       <div class="head reveal">
         <h2>Which tier fits you?</h2>
-        <p class="lead">Rehab is the most intensive way to work with me: personal sessions, faster adjustment, closer support. Which tier fits you is something we work out honestly in the intro call, without sales pressure.</p>
+        <p class="lead">Rehab is the most intensive way to work with me: personal sessions, faster adjustment, closer support. Which tier fits you is something we work out honestly in the intro call, without sales pressure. All prices include VAT.</p>
+      </div>
+      <div class="value-wrap">
+        <h3>What every tier includes</h3>
+        <div class="table-scroll">
+          <table class="tbl value">
+            <tbody>
+              <tr><th scope="row">Individual plan, built backwards from your goal<small>Phase plan with deloads and exit criteria, adjusted to your feedback every week</small></th><td class="fig">300 €</td></tr>
+              <tr><th scope="row">Loom feedback with video analysis<small>You see yourself and hear what is going on</small></th><td class="fig">100 €</td></tr>
+              <tr><th scope="row">Support with a fixed reply time<small>Within 24 hours on weekdays, 48 hours at weekends</small></th><td class="fig">100 €</td></tr>
+              <tr class="sum"><th scope="row">Support per month</th><td class="fig">500 €</td></tr>
+              <tr><th scope="row">Plus at the start: full assessment<small>Movement analysis from feet to shoulders, in person with force plates</small></th><td class="fig">350 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="foot-note">I work these values out from my personal training rate of 200 € per hour: 30 minutes of my time a month is 100 €. A PT session lasts up to 90 minutes and costs 300 € on its own. The assessment costs 350 € on its own and is included in every tier.</p>
       </div>
       <div class="offers">
         <article class="offer">
           <div><h3>1× PT session per month</h3></div>
-          <ul class="terms"><li class="price">Minimum term 3 months</li></ul>
+          <ul class="terms"><li class="price"><span class="fig">600 €</span> / month</li><li>Value <span class="fig">800 €</span></li><li>Minimum term 3 months</li></ul>
           <p>One personal session per month, up to 1.5 hours. Online or in person.</p>
         </article>
         <article class="offer">
           <div><h3>2× PT sessions per month</h3></div>
-          <ul class="terms"><li class="price">Minimum term 3 months</li></ul>
+          <ul class="terms"><li class="price"><span class="fig">700 €</span> / month</li><li>Value <span class="fig">1.100 €</span></li><li>Minimum term 3 months</li></ul>
           <p>Two personal sessions per month, each up to 1.5 hours. Online or in person.</p>
         </article>
         <article class="offer">
           <div><h3>4× PT sessions per month</h3></div>
-          <ul class="terms"><li class="price">Minimum term 3 months</li></ul>
+          <ul class="terms"><li class="price"><span class="fig">900 €</span> / month</li><li>Value <span class="fig">1.700 €</span></li><li>Minimum term 3 months</li></ul>
           <p>Four personal sessions per month, each up to 1.5 hours. Online or in person. For anyone who wants close support.</p>
         </article>
       </div>
