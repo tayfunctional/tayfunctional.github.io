@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYROX Programming for Gyms and Boxes | Tayfunctional</title>
+<meta name="description" content="HYROX and hybrid programming for your gym: 6 classes a week, 60 minutes each, delivered every 4 weeks as a Google Sheet and PDF. 179 € a month.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://www.tayfunctional.de/en/hyrox-gym-programming.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Tayfunctional">
+<meta property="og:title" content="HYROX and hybrid programming for your gym | Tayfunctional">
+<meta property="og:description" content="Six ready-made classes a week, three HYROX and three hybrid. Every four weeks as a Google Sheet and PDF, with onboarding on Google Meet.">
+<meta property="og:url" content="https://www.tayfunctional.de/en/hyrox-gym-programming.html">
+<meta property="og:image" content="https://www.tayfunctional.de/assets/img/perf1.webp">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/css/fonts.css" rel="stylesheet">
+<link href="../assets/css/tf.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Hallmark · shape: Service page · genre: editorial · theme: brand · redesign: full
+ * paper: #0A0A0A, bands in bone #F2EFE9 · accent: #E03030 · display: Archivo · body: Archivo · figures: JetBrains Mono, the owner's rule that mono is only for figures · hero: Subhero (crumb, head, one sentence, booking, photograph) · nav: edge-aligned bar, the destinations the site already had · footer: statement · signature: vier Halbmarathon-Zeiten in Plakatgroesse auf Bone
+ * axes: dark/grotesk-heavy/warm · second accent: steel #3E4A52 (two method bands; figures and counters) · posture: Restrained · contrast: pass · fold: pass · job: book · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, every section and every list item of the old page stays, so each got its own composition and paper instead of a cut */
+/* tokens, base, controls, chrome and the shared components live in /assets/css/tf.css (system: /design.md); below, only what the service pages add */
+/* page head: the crop of this page's photograph, and the two actions */
+.subhero-grid { align-items: center; }
+.subhero-text { align-content: center; }
+.subhero-media img { object-position: 50% 30%; }
+.final-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.after-offers { margin-top: var(--space-xl); }
+
+/* the one sentence the page stands on */
+.pull { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1.06; letter-spacing: var(--tracking-display); text-transform: uppercase; overflow-wrap: break-word; min-width: 0; }
+
+/* what is included: a ruled list in two columns */
+.incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); border-bottom: 1px solid var(--color-rule); }
+.incl li { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.4; }
+
+/* a caption under a title, and the small line under a paragraph */
+.tag, .fine { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* three across, ruled above */
+.tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
+.tri > * { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.tri p:not([class]) { color: var(--color-ink-2); }
+
+/* the process as rows, for steps that carry a paragraph each */
+.steps.rowed { grid-template-columns: minmax(0, 1fr); row-gap: 0; border-bottom: 1px solid var(--color-rule); }
+.steps.rowed > li { grid-template-columns: var(--space-3xl) minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-top-color: var(--color-rule); }
+.steps.rowed h3 { font-size: var(--text-2xl); line-height: 1.12; }
+
+/* the way in: three short steps on one line */
+.path { counter-reset: path; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); margin-top: var(--space-2xl); }
+.path li { counter-increment: path; display: flex; align-items: baseline; gap: var(--space-sm); padding-top: var(--space-md); border-top: 1px solid var(--color-ink); font-size: var(--text-lg); font-weight: 700; }
+.path li::before { content: counter(path, decimal-leading-zero); font-weight: 900; font-variant-numeric: tabular-nums; color: var(--color-figure); }
+.path + .foot-note { margin-top: var(--space-lg); }
+
+/* terms of one variant: the name and its conditions left, the note and the booking right */
+.price-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); row-gap: var(--space-lg); align-items: start; margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
+.well > .container > .price-row:first-child { margin-top: 0; }
+.price-name { font-family: var(--font-display); font-weight: 900; font-size: var(--text-3xl); line-height: 1; letter-spacing: var(--tracking-display); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.price-row .stack { gap: var(--space-lg); justify-items: start; }
+.price-fig { word-spacing: -0.25em; font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.price-fig span { word-spacing: normal; font-family: var(--font-body); font-size: var(--text-lg); color: var(--color-muted); }
+
+/* comparison tables: larger than the prose table, stacked on a phone */
+.cmp-tbl { font-size: var(--text-md); }
+.cmp-tbl th, .cmp-tbl td { padding-block: var(--space-md); padding-right: var(--space-lg); }
+.cmp-tbl thead th { width: 38%; font-size: var(--text-xl); line-height: 1.2; }
+.cmp-tbl tbody th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.cmp-tbl thead td { border-bottom: 1px solid var(--color-ink); }
+.cmp-tbl .sub { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+.cmp-tbl tbody td + td { font-weight: 700; }
+.cmp-tbl tfoot td { padding-block: var(--space-lg); border-bottom: 0; }
+.head.stacked { margin-bottom: var(--space-xl); }
+
+/* results: four finish times */
+.res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
+.res { display: grid; gap: var(--space-xs); align-content: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.res-time { font-size: var(--text-display-s); line-height: 1; white-space: nowrap; }
+.res-pace { font-size: var(--text-lg); margin-bottom: var(--space-sm); }
+
+/* single offer row under the tiers, and the boxes that follow a head */
+.offers.single { margin-top: var(--space-3xl); }
+.offer .stack { justify-items: start; }
+.head + .pair { margin-top: 0; }
+
+/* the way to the neighbouring offer, under the questions */
+.cross { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-lg); margin-top: var(--space-xl); }
+.cross p { font-size: var(--text-lg); font-weight: 700; }
+
+@media (max-width: 60rem) {
+  .final-grid { grid-template-columns: minmax(0, 1fr); }
+  .incl, .tri, .price-row { grid-template-columns: minmax(0, 1fr); }
+  .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps.rowed > li { grid-template-columns: var(--space-2xl) minmax(0, 1fr); row-gap: var(--space-sm); }
+  .steps.rowed > li > p { grid-column: 2; }
+}
+@media (max-width: 40rem) {
+  .pull { font-size: var(--text-xl); }
+  .hero-cta { width: 100%; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .path, .res-grid { grid-template-columns: minmax(0, 1fr); }
+  .cmp-tbl, .cmp-tbl thead, .cmp-tbl tbody, .cmp-tbl tfoot, .cmp-tbl tr, .cmp-tbl th, .cmp-tbl td { display: block; }
+  .cmp-tbl tbody th { border-bottom-color: var(--color-rule); vertical-align: top; }
+.cmp-tbl thead td { display: none; }
+  .cmp-tbl thead th { width: auto; padding-block: var(--space-sm); border-bottom: 0; }
+  .cmp-tbl thead tr { padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-ink); }
+  .cmp-tbl tbody tr, .cmp-tbl tfoot tr { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+  .cmp-tbl tbody th, .cmp-tbl tbody td, .cmp-tbl tfoot td { padding: 0; border-bottom: 0; }
+  .cmp-tbl tbody th { margin-bottom: var(--space-xs); color: var(--color-muted); font-weight: 400; }
+  .cmp-tbl tbody td + td, .cmp-tbl tfoot td + td { margin-top: var(--space-xs); }
+  .cmp-tbl td[data-label]::before { content: attr(data-label) ": "; font-weight: 400; color: var(--color-muted); }
+  .cmp-tbl tfoot td:first-child { display: none; }
+  .cmp-tbl tfoot .btn { margin-top: var(--space-2xs); }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "HYROX and hybrid programming for gyms",
+  "serviceType": "HYROX and hybrid programming for gyms",
+  "description": "Ready-made class programming for gyms and boxes: six 60-minute classes a week, three HYROX and three hybrid, delivered every four weeks as a Google Sheet and PDF.",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Tayfunctional",
+    "url": "https://www.tayfunctional.de/"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "DACH, online"
+  },
+  "audience": {
+    "@type": "BusinessAudience",
+    "name": "Gyms, boxes, HYROX Training Clubs"
+  },
+  "url": "https://www.tayfunctional.de/en/hyrox-gym-programming.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "179",
+    "priceCurrency": "EUR",
+    "description": "179 EUR a month incl. VAT, onboarding on Google Meet included, cancel monthly"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do we need a HYROX licence?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The programming works for official HYROX Training Clubs just as well as for gyms and boxes without a licence that want to run HYROX and hybrid classes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many classes are there each week?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Six classes of 60 minutes each: three HYROX classes and three hybrid classes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do we receive the programming?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every four weeks I send you the next block as a Google Sheet and as a PDF. You can print it, write it on the board or move it into your own system."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does the HYROX programming cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "179 € a month, incl. VAT. That covers all six classes a week and the onboarding on Google Meet. There is no minimum term, you can cancel monthly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the onboarding work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We meet for an hour on Google Meet. I show you how the programming is built and how your coaches read it, and you tell me how your gym is set up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who writes the programming?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I do, Tayfun Ertural. I am a rehab and performance coach based in Ingolstadt with HYROX Level 2 and the German fitness trainer B licence, and I coach hybrid athletes in person and online."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this official HYROX programming?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. HYROX is a registered trademark, and this programming is my own independent offer. It is not licensed by HYROX."
+   }
+  }
+ ]
+}
+</script>
+
+<link rel="alternate" hreflang="de" href="https://www.tayfunctional.de/hyrox-programming-gyms.html">
+<link rel="alternate" hreflang="en" href="https://www.tayfunctional.de/en/hyrox-gym-programming.html">
+<link rel="alternate" hreflang="x-default" href="https://www.tayfunctional.de/hyrox-programming-gyms.html">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3c2ab562-c82d-4cb7-ae4e-884870148897"></script>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="site-head" id="head">
+  <a href="index.html" class="brand" aria-label="Tayfunctional home">TAYFUNCTIONAL<span>.</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Performance <span class="car" aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="performance.html">Functional &amp; Performance Coaching</a><a href="running-coaching.html">Running coaching</a><a href="training-plans.html">Training plans</a><a href="https://www.tayfunctional.de/pace-calculator/">Pace calculator</a></div></div>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Rehab <span class="car" aria-hidden="true">&#9662;</span></button><div class="dd-menu"><a href="rehab.html">Rehab coaching</a><a href="assessment.html">Assessment</a><a href="back-reset.html">90-day Back Reset</a></div></div>
+    <a class="navlink nav-gyms" href="hyrox-gym-programming.html" aria-current="page">For gyms</a>
+    <a class="navlink nav-webinar" href="webinar.html">Webinar <span class="nb">Free</span></a>
+    <a class="navlink" href="brainsgains/">Knowledge <span class="nb">Free</span></a>
+    <a class="navlink" href="about.html">About</a>
+    <span class="langsw" role="group" aria-label="Language"><a href="/hyrox-programming-gyms.html" data-lang="de">DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/hyrox-gym-programming.html" data-lang="en" class="on">EN</a></span>
+    <a class="btn btn-primary desktop-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=perf_nav" target="_blank" rel="noopener" data-umami-event="Erstgespraech" data-umami-event-button="perf_nav">Intro call</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mm-label">Performance</span>
+  <a href="performance.html" data-close>Functional &amp; Performance</a>
+  <a href="running-coaching.html" data-close>Running coaching</a>
+  <a href="training-plans.html" data-close>Training plans</a>
+  <a href="https://www.tayfunctional.de/pace-calculator/" data-close>Pace calculator</a>
+  <span class="mm-label">Rehab</span>
+  <a href="rehab.html" data-close>Rehab coaching</a>
+  <a href="assessment.html" data-close>Assessment</a>
+  <a href="back-reset.html" data-close>Back Reset</a>
+  <span class="mm-label">For gyms</span>
+  <a href="hyrox-gym-programming.html" aria-current="page" data-close>HYROX programming</a>
+  <span class="mm-label">More</span>
+  <a href="webinar.html" data-close>Webinar <span class="nb">Free</span></a>
+  <a href="brainsgains/" data-close>Free knowledge</a>
+  <a href="about.html" data-close>About</a>
+  <a href="discounts.html" data-close>Save with me</a>
+  <a href="index.html#kontakt" data-close>Contact</a>
+  <a class="mm-cta" href="https://calendly.com/apex-performance-official/30min?utm_source=website_en&utm_medium=referral&utm_content=perf_mobile" target="_blank" rel="noopener" data-close data-umami-event="Erstgespraech" data-umami-event-button="perf_mobile">Book an intro call</a>
+  <span class="langsw" role="group" aria-label="Language"><a href="/hyrox-programming-gyms.html" data-lang="de" data-close>DE</a><span class="sep" aria-hidden="true">|</span><a href="/en/hyrox-gym-programming.html" data-lang="en" class="on" data-close>EN</a></span>
+</div>
+
+<main id="top">
+
+  <section class="subhero" aria-label="HYROX programming for gyms">
+    <div class="container subhero-grid">
+      <div class="subhero-text">
+        <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">HYROX programming for gyms</li></ol></nav>
+        <h1>HYROX and hybrid programming for your gym.</h1>
+        <p class="lead">Six ready-made classes a week, 60 minutes each: three HYROX classes and three hybrid classes. Every four weeks as a Google Sheet and PDF, for HYROX Training Clubs and gyms without a licence.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:tayfun@tayfunctional.de?subject=Interesse%20Affiliate%20Programming" data-umami-event="Gym-Mail" data-umami-event-button="gym_hero">Get in touch by email</a>
+          <a class="btn btn-ghost" href="#ablauf">How it works</a>
+        </div>
+      </div>
+      <figure class="subhero-media">
+        <picture>
+        <source srcset="../assets/img/perf1.webp" type="image/webp">
+        <img src="../assets/img/perf1.webp" alt="Tayfun Ertural training with a battle rope" width="1200" height="1800" fetchpriority="high">
+      </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec ruled">
+    <div class="container cols">
+      <div class="stick reveal">
+        <p class="pull">Your coaches should be running classes, not writing workouts on Sunday night.</p>
+      </div>
+      <div class="stack">
+        <p class="lead">HYROX is filling class timetables right now. Running those classes takes new programming every week that fits the running, the stations and the strength work. That takes time your gym needs elsewhere.</p>
+        <p>I write the classes for you. You get four weeks at a time, print them or move them into your system, and your coaches know in advance what is coming.</p>
+        <p>It makes no difference whether you are an official HYROX Training Club or simply offer hybrid training. The programming works for both.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steel sec" aria-label="What is in every week">
+    <div class="container">
+      <div class="head reveal">
+        <h2>What is in every week.</h2>
+        <p class="lead">Six classes, each planned for 60 minutes.</p>
+      </div>
+      <div class="pairs">
+        <article>
+          <div><h3>Three HYROX classes</h3><p class="tag">60 minutes each</p></div>
+          <div>
+            <p>Running, stations and the transitions in between, the way they come up in a HYROX race.</p>
+            <p>For members training for a race or wanting to know where they stand.</p>
+          </div>
+        </article>
+        <article>
+          <div><h3>Three hybrid classes</h3><p class="tag">60 minutes each</p></div>
+          <div>
+            <p>Strength and endurance in one hour.</p>
+            <p>For members who want to get fitter, with or without a race in the calendar.</p>
+          </div>
+        </article>
+        <article>
+          <div><h3>Onboarding with me</h3><p class="tag">60 minutes on Google Meet</p></div>
+          <div>
+            <p>We go through how the programming is built and how your coaches read it.</p>
+            <p>You tell me how your gym is set up.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="What you get">
+    <div class="container">
+      <div class="head reveal">
+        <h2>What your gym gets.</h2>
+      </div>
+      <ul class="incl">
+        <li>Six classes a week, each planned for 60 minutes</li>
+        <li>Three HYROX classes and three hybrid classes</li>
+        <li>A new block every four weeks</li>
+        <li>As a Google Sheet and as a PDF</li>
+        <li>For HYROX Training Clubs and gyms without a HYROX licence</li>
+        <li>Onboarding: one hour on Google Meet with me</li>
+        <li>Written by a coach with HYROX Level 2 and the German fitness trainer B licence</li>
+        <li><span class="fig">179&nbsp;&euro;</span> a month, incl. VAT, cancel monthly</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="steel sec" id="ablauf" aria-label="How it works">
+    <div class="container">
+      <div class="head reveal">
+        <h2>Four steps to your HYROX timetable.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Email me</h3><p>Write to tayfun@tayfunctional.de with the subject &ldquo;Interesse Affiliate Programming&rdquo;. Tell me your gym's name and which classes you already run.</p></li>
+        <li><h3>Onboarding</h3><p>One hour on Google Meet. I show you how it is built, you show me your gym.</p></li>
+        <li><h3>Your first block</h3><p>You get four weeks with six classes a week as a Google Sheet and PDF.</p></li>
+        <li><h3>The next one every four weeks</h3><p>Before a block ends, the next one is with you. Your coaches do not have to write anything themselves.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="well sec-s" aria-label="Terms">
+    <div class="container">
+      <div class="price-row">
+        <div class="stack">
+          <p class="price-name">Gym Programming</p>
+          <p class="price-fig fig">179&nbsp;€ <span>/ month, incl. VAT</span></p>
+          <ul class="micro"><li>6 classes a week</li><li>Cancel monthly</li><li>Onboarding included</li></ul>
+        </div>
+        <div class="stack">
+          <p>One package with everything: three HYROX classes, three hybrid classes, every four weeks as a Google Sheet and PDF, plus one hour of onboarding on Google Meet. Email me and I will come back to you with a date.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="mailto:tayfun@tayfunctional.de?subject=Interesse%20Affiliate%20Programming" data-umami-event="Gym-Mail" data-umami-event-button="gym_price">Get in touch by email</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM on Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bone sec" aria-label="Questions">
+    <div class="container cols">
+      <div class="stick reveal">
+        <h2>Questions from gym owners.</h2>
+      </div>
+      <div>
+        <div class="faq">
+          <details><summary>Do we need a HYROX licence?</summary><p class="fa">No. The programming works for official HYROX Training Clubs just as well as for gyms and boxes without a licence that want to run HYROX and hybrid classes.</p></details>
+          <details><summary>How many classes are there each week?</summary><p class="fa">Six classes of 60 minutes each: three HYROX classes and three hybrid classes.</p></details>
+          <details><summary>How do we receive the programming?</summary><p class="fa">Every four weeks I send you the next block as a Google Sheet and as a PDF. You can print it, write it on the board or move it into your own system.</p></details>
+          <details><summary>How much does the HYROX programming cost?</summary><p class="fa">179 € a month, incl. VAT. That covers all six classes a week and the onboarding on Google Meet. There is no minimum term, you can cancel monthly.</p></details>
+          <details><summary>How does the onboarding work?</summary><p class="fa">We meet for an hour on Google Meet. I show you how the programming is built and how your coaches read it, and you tell me how your gym is set up.</p></details>
+          <details><summary>Who writes the programming?</summary><p class="fa">I do, Tayfun Ertural. I am a rehab and performance coach based in Ingolstadt with HYROX Level 2 and the German fitness trainer B licence, and I coach hybrid athletes in person and online.</p></details>
+          <details><summary>Is this official HYROX programming?</summary><p class="fa">No. HYROX is a registered trademark, and this programming is my own independent offer. It is not licensed by HYROX.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final sec-l" id="kontakt" aria-label="Contact">
+    <div class="container final-grid">
+      <h2 class="reveal">HYROX classes without the Sunday programming?</h2>
+      <div class="final-side">
+        <p class="lead">Send me an email with the subject &ldquo;Interesse Affiliate Programming&rdquo;. I will come back to you with a date for the onboarding.</p>
+        <div class="final-cta">
+          <a class="btn btn-primary" href="mailto:tayfun@tayfunctional.de?subject=Interesse%20Affiliate%20Programming" data-umami-event="Gym-Mail" data-umami-event-button="gym_final">Get in touch by email</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">DM on Instagram</a>
+        </div>
+        <ul class="micro"><li>6 classes a week</li><li><span class="fig">179&nbsp;&euro;</span> a month</li><li>Google Sheet and PDF</li></ul>
+        <p class="fine">HYROX is a registered trademark. This programming is an independent offer and is not licensed by HYROX.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">TAYFUNCTIONAL<span>.</span></div>
+        <p class="foot-line">Pain <span class="arrow">→</span> Performance.</p>
+        <p>Rehab and performance coaching from Ingolstadt. Provide. Protect. Love.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Coaching</h3>
+        <a href="performance.html">Performance Coaching</a>
+        <a href="rehab.html">Rehab Coaching</a>
+        <a href="back-reset.html">90-Day Back Reset</a>
+        <a href="running-coaching.html">Running Coaching</a>
+        <a href="hyrox-gym-programming.html">HYROX Programming for Gyms</a>
+        <a href="about.html">About</a>
+        <a href="index.html#kontakt">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h3>More</h3>
+        <a href="webinar.html">Free webinar</a>
+        <a href="brainsgains/">Free knowledge</a>
+        <a href="discounts.html">Save with me</a>
+        <a href="https://www.instagram.com/tayfunctional/" target="_blank" rel="noopener" data-umami-event="Instagram">Instagram</a>
+        <a href="legal-notice.html">Legal notice</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Tayfun Ertural, Tayfunctional</p>
+      <p>Photos: @Mehmetguezl</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var head=document.getElementById('head');
+  var onScroll=function(){head.classList.toggle('scrolled',window.scrollY>30)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobileMenu');
+  function setMenu(open){menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':''}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if('IntersectionObserver' in window && !mq.matches){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+<script>
+(function(){
+  var MAP={"/": "/en/", "/performance.html": "/en/performance.html", "/rehab.html": "/en/rehab.html", "/assessment.html": "/en/assessment.html", "/ruecken-reset.html": "/en/back-reset.html", "/ueber.html": "/en/about.html", "/rabatte.html": "/en/discounts.html", "/impressum.html": "/en/legal-notice.html", "/datenschutz.html": "/en/privacy.html", "/laufcoaching.html": "/en/running-coaching.html", "/webinar.html": "/en/webinar.html", "/webinar-danke.html": "/en/webinar-thanks.html", "/trainingsplaene.html": "/en/training-plans.html", "/brainsgains/": "/en/brainsgains/", "/brainsgains/macht-cardio-deine-gains-kaputt.html": "/en/brainsgains/does-cardio-kill-your-gains.html", "/brainsgains/plateau-bankdruecken.html": "/en/brainsgains/bench-press-plateau.html"};
+  var RMAP={}; for(var k in MAP){ RMAP[MAP[k]]=k; }
+  var LANG = document.documentElement.lang === 'en' ? 'en' : 'de';
+  function norm(p){ return p.replace(/index\.html$/,''); }
+  function counterpart(){
+    var p = norm(location.pathname);
+    return (LANG==='de' ? MAP[p] : RMAP[p]) || null;
+  }
+  function read(){
+    try{ var v = localStorage.getItem('tf_lang'); if(v==='de'||v==='en') return v; }catch(e){}
+    var m = document.cookie.match(/(?:^|;\s*)tf_lang=(de|en)/);
+    return m ? m[1] : null;
+  }
+  function write(v){
+    try{ localStorage.setItem('tf_lang', v); }catch(e){}
+    try{ document.cookie='tf_lang='+v+';path=/;max-age=31536000;SameSite=Lax'; }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while(el && el.nodeType===1 && !el.hasAttribute('data-lang')) el = el.parentNode;
+    if(!el || el.nodeType!==1) return;
+    var want = el.getAttribute('data-lang');
+    write(want);
+    if(want === LANG){ e.preventDefault(); return; }
+    var t = counterpart();
+    if(t){ e.preventDefault(); location.href = t + location.hash; }
+  }, true);
+  if(read()) return;
+  /* Keine automatische Umleitung mehr (Google rät davon ab). Englischsprachige Besucher sehen nur einen Hinweis. */
+  var l = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+  var wantsEn = String(l[0] || '').toLowerCase().indexOf('en') === 0;
+  if(LANG === 'en' || !wantsEn) return;
+  var target = counterpart();
+  if(!target) return;
+  function hint(){
+    var b = document.createElement('div');
+    b.setAttribute('role','region'); b.setAttribute('aria-label','Language');
+    b.style.cssText = 'position:fixed;z-index:45;left:12px;bottom:'+(innerWidth<=760?'calc(84px + env(safe-area-inset-bottom))':'20px')+';display:flex;align-items:center;gap:0.9rem;padding:0.7rem 0.8rem 0.7rem 1rem;background:#141414;border:1px solid rgba(255,255,255,0.18);color:#f2efe9;font:600 0.78rem/1.3 "JetBrains Mono",monospace;letter-spacing:0.06em;box-shadow:0 10px 30px rgba(0,0,0,0.5);max-width:calc(100vw - 24px)';
+    var a = document.createElement('a');
+    a.href = target + location.hash; a.setAttribute('data-lang','en'); a.textContent = 'English version \u2192';
+    a.style.cssText = 'color:#fff;text-decoration:underline;text-underline-offset:3px';
+    var x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label','Close'); x.textContent = '\u00d7';
+    x.style.cssText = 'background:none;border:0;color:#f2efe9;font-size:1.2rem;line-height:1;cursor:pointer;padding:0 0.2rem';
+    x.addEventListener('click', function(){ write('de'); b.remove(); });
+    b.appendChild(a); b.appendChild(x); document.body.appendChild(b);
+  }
+  if(document.body) hint(); else document.addEventListener('DOMContentLoaded', hint);
+})();
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav .dd');
+  function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');var b=d.querySelector('.dd-btn');if(b)b.setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var b=d.querySelector('.dd-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav .dd'))closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
+</script>
+<a class="sticky-cta" id="stickyCta" href="mailto:tayfun@tayfunctional.de?subject=Interesse%20Affiliate%20Programming" data-umami-event="Gym-Mail" data-umami-event-button="sticky_gym">Get in touch by email</a>
+<script>
+(function(){var b=document.getElementById('stickyCta');if(!b||!('IntersectionObserver' in window))return;
+var hero=document.querySelector('.hero .btn-primary, .subhero .btn-primary'),end=document.getElementById('kontakt'),foot=document.querySelector('footer');
+var pastHero=!hero,nearEnd=false;function up(){b.classList.toggle('on',pastHero&&!nearEnd)}
+if(hero){new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;up()}).observe(hero)}
+var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.tagName+e.target.id]=e.isIntersecting});nearEnd=Object.keys(vis).some(function(k){return vis[k]});up()});
+if(end)io.observe(end);if(foot)io.observe(foot);up();})();
+</script>
+</body>
+</html>
