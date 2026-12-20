@@ -44,6 +44,12 @@
 @media (max-width: 60rem) {
   .posts > a { grid-template-columns: minmax(0, 1fr); }
 }
+/* Download-Block */
+.freebie { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; }
+.freebie-img img { width: 100%; height: auto; display: block; }
+.freebie-text { display: grid; gap: var(--space-md); justify-items: start; }
+.freebie-text h3 { font-size: var(--text-2xl); line-height: 1.12; }
+@media (max-width: 40rem) { .freebie { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script type="application/ld+json">
 {
@@ -52,7 +58,7 @@
   "description":"Kostenloses Wissen zu Training, Rehab und Leistung von Tayfun Ertural. Ehrlich, wissenschaftlich, direkt aus der Praxis.",
   "inLanguage":"de",
   "url":"https://www.tayfunctional.de/brainsgains/",
-  "hasPart":[{"@type":"Article","headline":"Plateau im Bankdrücken: Warum du nicht stärker wirst","url":"https://www.tayfunctional.de/brainsgains/plateau-bankdruecken.html"},{"@type":"Article","headline":"Macht Cardio deine Gains kaputt?","url":"https://www.tayfunctional.de/brainsgains/macht-cardio-deine-gains-kaputt.html"}]
+  "hasPart":[{"@type":"Article","headline":"Lauf-Karten: 12 Einheiten für VO2max und Schwelle","url":"https://www.tayfunctional.de/brainsgains/lauf-karten.html"},{"@type":"Article","headline":"Plateau im Bankdrücken: Warum du nicht stärker wirst","url":"https://www.tayfunctional.de/brainsgains/plateau-bankdruecken.html"},{"@type":"Article","headline":"Macht Cardio deine Gains kaputt?","url":"https://www.tayfunctional.de/brainsgains/macht-cardio-deine-gains-kaputt.html"}]
 }
 </script>
 
@@ -111,11 +117,27 @@
     </div>
   </section>
 
+  <section class="sec-s" aria-label="Zum Herunterladen">
+    <div class="container">
+      <div class="head stacked"><h2 class="reveal">Zum Herunterladen</h2></div>
+      <div class="freebie">
+        <a class="freebie-img" href="../brainsgains/lauf-karten.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/lauf-karten-vorschau.jpg" width="900" height="602" alt=""></a>
+        <div class="freebie-text">
+          <h3>12 Läufe für VO2max und Schwelle</h3>
+          <p>Zwei Karten zum Speichern: was du läufst, wie lange du Pause machst und für wen es passt.</p>
+          <a class="btn btn-ghost" href="../assets/pdf/tayfunctional-lauf-karten.pdf" download data-umami-event="Download" data-umami-event-button="lauf_karten">PDF herunterladen</a>
+          <a class="tlink" href="../brainsgains/lauf-karten.html">Karten ansehen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="bone sec-s" aria-label="Artikel">
     <div class="container">
+      <div class="head stacked"><h2 class="reveal">Artikel</h2></div>
       <div class="pairs posts">
         <a class="reveal" href="../brainsgains/plateau-bankdruecken.html">
-          <h2 class="pairs-t">Plateau im Bankdrücken: Warum du nicht stärker wirst</h2>
+          <h3 class="pairs-t">Plateau im Bankdrücken: Warum du nicht stärker wirst</h3>
           <div>
             <p>Seit Monaten dasselbe Gewicht auf der Bank? Oft bremst nicht die Brust, sondern die Schulter.</p>
             <p>Kraft</p>
@@ -123,7 +145,7 @@
           </div>
         </a>
         <a class="reveal" href="../brainsgains/macht-cardio-deine-gains-kaputt.html">
-          <h2 class="pairs-t">Macht Cardio deine Gains kaputt?</h2>
+          <h3 class="pairs-t">Macht Cardio deine Gains kaputt?</h3>
           <div>
             <p>Ausdauer bremst Muskelaufbau, sagt die Gym-Kabine. Was dran ist und warum das Problem trotzdem echt ist.</p>
             <p>Hybrid-Training</p>
