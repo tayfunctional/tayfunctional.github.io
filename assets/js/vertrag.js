@@ -1,6 +1,6 @@
 /* Kündigung und Widerruf: schickt das Formular an das Google-Script (Quelle: Projekte/Kuendigung-Widerruf-Formular) */
 (function () {
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwyFfE-FR61FnjPkduy698pwWieYFBlJvnS_sOBROCnNlONcd0i5rJDqUS_uxJw6TAKKA/exec';
   var f = document.getElementById('vform'); if (!f) return;
   var en = f.getAttribute('data-lang-form') === 'en', typ = f.getAttribute('data-typ'), k = typ === 'kuendigung';
   var $ = function (i) { return document.getElementById(i); };
