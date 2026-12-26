@@ -48,6 +48,10 @@
 .vform [hidden], .vdone[hidden], .verr[hidden] { display: none; }
 .verr { padding: var(--space-md); border: 1px solid var(--color-accent); margin: 0; }
 .vdone { margin-top: var(--space-xl); }
+.vdone:focus { outline: none; }
+.vdone h2 { margin-top: 0; margin-bottom: var(--space-md); }
+.vform legend { padding: 0; }
+.vform .r input { margin: 0; }
 .vdone pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--space-md); border: 1px solid var(--color-rule); font: 400 var(--text-sm)/1.6 var(--font-body); }
 @media (max-width: 760px) { .vform .btn { width: 100%; } }
 </style>
