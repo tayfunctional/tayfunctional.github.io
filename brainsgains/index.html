@@ -46,6 +46,7 @@
 }
 /* Download-Block */
 .freebie { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; }
+.freebie + .freebie { margin-top: var(--space-3xl); }
 .freebie-img img { width: 100%; height: auto; display: block; }
 .freebie-text { display: grid; gap: var(--space-md); justify-items: start; }
 .freebie-text h3 { font-size: var(--text-2xl); line-height: 1.12; }
@@ -121,10 +122,19 @@
     <div class="container">
       <div class="head stacked"><h2 class="reveal">Zum Herunterladen</h2></div>
       <div class="freebie">
+        <a class="freebie-img" href="../brainsgains/hyrox-karten.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/hyrox-karten-vorschau.jpg" width="900" height="602" alt=""></a>
+        <div class="freebie-text">
+          <h3>Kraft und Pacing für dein HYROX</h3>
+          <p>Zwei Karten zum Speichern: welche Übung dir an welcher Station hilft und wo du im Rennen Tempo rausnimmst.</p>
+          <a class="btn btn-ghost" href="../assets/pdf/tayfunctional-hyrox-karten.pdf" download data-umami-event="Download" data-umami-event-button="hyrox_karten">PDF herunterladen</a>
+          <a class="tlink" href="../brainsgains/hyrox-karten.html">Karten ansehen</a>
+        </div>
+      </div>
+      <div class="freebie">
         <a class="freebie-img" href="../brainsgains/lauf-karten.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/lauf-karten-vorschau.jpg" width="900" height="602" alt=""></a>
         <div class="freebie-text">
-          <h3>12 Läufe für VO2max und Schwelle</h3>
-          <p>Zwei Karten zum Speichern: was du läufst, wie lange du Pause machst und für wen es passt.</p>
+          <h3>5 Karten für dein Lauftraining</h3>
+          <p>Von den ersten 5 km bis VO2max und Schwelle: was du läufst, wie lange du Pause machst und worauf du achtest.</p>
           <a class="btn btn-ghost" href="../assets/pdf/tayfunctional-lauf-karten.pdf" download data-umami-event="Download" data-umami-event-button="lauf_karten">PDF herunterladen</a>
           <a class="tlink" href="../brainsgains/lauf-karten.html">Karten ansehen</a>
         </div>

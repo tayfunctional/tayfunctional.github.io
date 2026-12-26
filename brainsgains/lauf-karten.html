@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lauf-Karten: VO2max &amp; Schwelle als PDF | Tayfunctional</title>
-<meta name="description" content="12 Laufeinheiten für VO2max und Schwelle auf zwei Karten. Kostenloses PDF mit Pausen, Anstrengung und für wen welche Einheit passt.">
+<title>Lauf-Karten: 5 Karten als PDF | Tayfunctional</title>
+<meta name="description" content="Von den ersten 5 km bis VO2max und Schwelle: 5 Karten mit Einheiten, Pausen und Anstrengung. Kostenloses PDF ohne Anmeldung.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://www.tayfunctional.de/brainsgains/lauf-karten.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Tayfunctional">
-<meta property="og:title" content="Lauf-Karten: VO2max &amp; Schwelle als PDF | Tayfunctional">
-<meta property="og:description" content="12 Laufeinheiten für VO2max und Schwelle auf zwei Karten. Kostenloses PDF mit Pausen, Anstrengung und für wen welche Einheit passt.">
+<meta property="og:title" content="Lauf-Karten: 5 Karten als PDF | Tayfunctional">
+<meta property="og:description" content="Von den ersten 5 km bis VO2max und Schwelle: 5 Karten mit Einheiten, Pausen und Anstrengung. Kostenloses PDF ohne Anmeldung.">
 <meta property="og:url" content="https://www.tayfunctional.de/brainsgains/lauf-karten.html">
 <meta property="og:image" content="https://www.tayfunctional.de/assets/img/lauf-karten-vo2max.jpg">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,14 +24,17 @@
 /* Freebie-Seite, System: /design.md. Rot nur für die Buchung, Download ist .btn-ghost */
 .karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 .karten img { width: 100%; height: auto; display: block; }
+.karten a { display: block; }
+.karten.sechs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tipp { margin-top: var(--space-md); }
 .hinweis { margin-top: var(--space-lg); color: var(--color-muted); max-width: 65ch; }
 .nochmal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-2xl); }
 .nochmal h2 { font-size: var(--text-2xl); }
 .final h2 { font-size: var(--text-section); max-width: 16ch; }
-@media (max-width: 40rem) { .karten { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .karten { grid-template-columns: minmax(0, 1fr); } .karten.sechs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); } }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Lauf-Karten: 12 Einheiten für VO2max und Schwelle","description":"12 Laufeinheiten für VO2max und Schwelle auf zwei Karten. Kostenloses PDF mit Pausen, Anstrengung und für wen welche Einheit passt.","inLanguage":"de","url":"https://www.tayfunctional.de/brainsgains/lauf-karten.html","image":"https://www.tayfunctional.de/assets/img/lauf-karten-vo2max.jpg","datePublished":"2026-12-20","author":{"@type":"Person","name":"Tayfun Ertural"}}
+{"@context":"https://schema.org","@type":"Article","headline":"Lauf-Karten: 5 Karten fürs Lauftraining","description":"Von den ersten 5 km bis VO2max und Schwelle: 5 Karten mit Einheiten, Pausen und Anstrengung. Kostenloses PDF ohne Anmeldung.","inLanguage":"de","url":"https://www.tayfunctional.de/brainsgains/lauf-karten.html","image":"https://www.tayfunctional.de/assets/img/lauf-karten-vo2max.jpg","datePublished":"2026-12-20","dateModified":"2026-12-26","author":{"@type":"Person","name":"Tayfun Ertural"}}
 </script>
 
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3c2ab562-c82d-4cb7-ae4e-884870148897"></script>
@@ -81,32 +84,56 @@
   <section class="subhero" aria-label="Lauf-Karten">
     <div class="container subhero-text">
       <nav class="crumb" aria-label="Brotkrumen"><ol><li><a href="../index.html">Start</a></li><li><a href="../brainsgains/">Kostenloses Wissen</a></li><li aria-current="page">Lauf-Karten</li></ol></nav>
-      <h1>12 Läufe für VO2max und Schwelle.</h1>
-      <p class="lead">Zwei Karten, auf denen steht, was du läufst, wie lange du Pause machst und für wen die Einheit passt. Kostenlos und ohne Anmeldung.</p>
+      <h1>5 Karten für dein Lauftraining.</h1>
+      <p class="lead">Von den ersten 5 km bis VO2max und Schwelle. Auf jeder Karte steht, was du läufst, wie lange du Pause machst und worauf du achtest. Kostenlos und ohne Anmeldung.</p>
       <a class="btn btn-ghost" href="../assets/pdf/tayfunctional-lauf-karten.pdf" download data-umami-event="Download" data-umami-event-button="lauf_karten">PDF herunterladen</a>
     </div>
   </section>
 
   <section class="bone sec-s" aria-label="Vorschau">
-    <div class="container karten">
-      <img src="../assets/img/lauf-karten-vo2max.jpg" width="1080" height="1527" alt="Karte mit 6 Laufeinheiten für die VO2max, Details stehen weiter unten als Text">
-      <img src="../assets/img/lauf-karten-schwelle.jpg" width="1080" height="1527" loading="lazy" alt="Karte mit 6 Laufeinheiten für die Schwelle, Details stehen weiter unten als Text">
+    <div class="container karten sechs">
+      <a href="../assets/img/lauf-karten-5km.jpg"><img src="../assets/img/lauf-karten-5km.jpg" width="1080" height="1527" alt="Karte mit 6 Stufen bis zu den ersten 5 km, Details stehen weiter unten als Text"></a>
+      <a href="../assets/img/lauf-karten-easy.jpg"><img src="../assets/img/lauf-karten-easy.jpg" width="1080" height="1527" alt="Karte mit 6 Situationen für lockere Läufe, Details stehen weiter unten als Text"></a>
+      <a href="../assets/img/lauf-karten-vo2max.jpg"><img src="../assets/img/lauf-karten-vo2max.jpg" width="1080" height="1527" loading="lazy" alt="Karte mit 6 Laufeinheiten für die VO2max, Details stehen weiter unten als Text"></a>
+      <a href="../assets/img/lauf-karten-schwelle.jpg"><img src="../assets/img/lauf-karten-schwelle.jpg" width="1080" height="1527" loading="lazy" alt="Karte mit 6 Laufeinheiten für die Schwelle, Details stehen weiter unten als Text"></a>
+      <a href="../assets/img/lauf-karten-puls.jpg"><img src="../assets/img/lauf-karten-puls.jpg" width="1080" height="1527" loading="lazy" alt="Karte mit 6 Pulskurven und ihrer Bedeutung, Details stehen weiter unten als Text"></a>
     </div>
+    <div class="container"><p class="tipp">Tipp auf eine Karte, um sie groß zu sehen.</p></div>
   </section>
 
   <section class="sec-s" aria-label="So nutzt du die Karten">
     <div class="container">
-      <div class="head"><h2 class="reveal">So nutzt du die Karten</h2><p class="lead">Such dir eine Einheit pro Woche aus. Der Rest bleibt locker.</p></div>
+      <div class="head"><h2 class="reveal">So nutzt du die Karten</h2><p class="lead">Such dir die Karte aus, die zu dir passt. Du brauchst nicht alle fünf auf einmal.</p></div>
       <ol class="rows">
-        <li class="reveal"><div><h3>VO2max ist deine Decke</h3><p>So viel Sauerstoff kann dein Körper höchstens aufnehmen. Dafür läufst du kurze, harte Stücke, bei denen du kaum noch reden kannst.</p></div></li>
-        <li class="reveal"><div><h3>Die Schwelle ist dein Dauertempo</h3><p>Bis hierhin baut dein Körper Laktat so schnell ab, wie er es bildet. Je höher sie liegt, desto länger hältst du ein hohes Tempo. Kurze Sätze müssen dabei noch gehen.</p></div></li>
-        <li class="reveal"><div><h3>Was zuerst?</h3><p>Oft kommt erst ein Block für die VO2max und danach, näher am Wettkampf, ein Block für die Schwelle.</p></div></li>
+        <li class="reveal"><div><h3>Du fängst gerade an</h3><p>Nimm die 5-km-Karte und bleib mindestens eine Woche auf jeder Stufe. Die Karte für lockere Läufe hilft dir beim Tempo.</p></div></li>
+        <li class="reveal"><div><h3>Du läufst schon regelmäßig</h3><p>Mach die meisten Läufe locker und such dir eine harte Einheit pro Woche aus, entweder VO2max oder Schwelle. Oft kommt erst ein Block für die VO2max und danach, näher am Wettkampf, einer für die Schwelle.</p></div></li>
+        <li class="reveal"><div><h3>Du trägst eine Uhr</h3><p>Schau nach dem Lauf mit der Puls-Karte auf deine Kurve. Dort steht, auf welche Stelle du achtest und was sie bedeuten kann.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="bone sec-s" aria-label="6 Läufe für die VO2max"><div class="container">
-    <div class="head stacked"><h2 class="reveal">6 Läufe für die VO2max</h2><p class="lead">Anstrengung 7 bis 9 von 10.</p></div>
+  <section class="bone sec-s" id="5km" aria-label="Von 0 auf deine ersten 5 km"><div class="container">
+    <div class="head stacked"><h2 class="reveal">Von 0 auf deine ersten 5 km</h2><p class="lead">6 Stufen, dreimal pro Woche. Bleib mindestens eine Woche auf jeder Stufe, gern auch zwei. Dazu zweimal pro Woche Kraft für Waden, Kniebeuge und Hinge.</p></div>
+    <div class="pairs"><div class="reveal"><h3 class="pairs-t">Stufe 1</h3><div><p>10 x 1 min laufen, 2 min gehen</p><p>Dein Körper lernt den Aufprall kennen. Weiter, wenn: du danach noch Luft hast.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Stufe 2</h3><div><p>7 x 2 min laufen, 2 min gehen</p><p>Gleiches Tempo, nur etwas länger. Weiter, wenn: am Tag danach nichts zieht.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Stufe 3</h3><div><p>5 x 3 min laufen, 2 min gehen</p><p>Kaum mehr Minuten, aber längere Stücke. Weiter, wenn: du dabei reden kannst.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Stufe 4</h3><div><p>4 x 5 min laufen, 2 min gehen</p><p>Hier fühlst du dich fit. Bleib trotzdem ruhig. Weiter, wenn: Wade und Knie ruhig bleiben.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Stufe 5</h3><div><p>3 x 8 min laufen, 2 min gehen</p><p>Nur noch zwei Gehpausen. Weiter, wenn: das letzte Stück locker bleibt.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Stufe 6</h3><div><p>30 min am Stück, dann 5 km</p><p>Bei ruhigem Tempo fehlt jetzt nicht mehr viel. Weiter, wenn: du Lust auf mehr hast.</p></div></div>
+</div></div></section>
+
+  <section class="sec-s" id="easy" aria-label="Wie locker ist ein lockerer Lauf?"><div class="container">
+    <div class="head stacked"><h2 class="reveal">Wie locker ist ein lockerer Lauf?</h2><p class="lead">Der Test: Du kannst in ganzen Sätzen reden. Geht das nicht, nimm Tempo raus.</p></div>
+    <div class="pairs"><div class="reveal"><h3 class="pairs-t">Du baust Umfang auf</h3><div><p>Ganz ruhig, jede Woche etwas mehr</p><p>Ruhiges Tempo schont die Beine für mehr Kilometer. Achte auf: Dauer vor Tempo.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Du läufst nur 2 bis 3x</h3><div><p>Oberes Ende von locker ist okay</p><p>Wenige Läufe, also mehr Zeit zum Erholen. Achte auf: ganze Sätze gehen noch.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Deine Beine sind müde</h3><div><p>Noch ruhiger, Gehpausen sind erlaubt</p><p>Heute zählt nur, dass du dich bewegst. Achte auf: danach frischer als vorher.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Tag nach Intervallen</h3><div><p>Kurz und sehr ruhig, 20 bis 40 min</p><p>Die harte Einheit wirkt erst mit der Erholung. Achte auf: kein Tempo am Ende.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Longrun</h3><div><p>Ruhig starten, ruhig bleiben</p><p>Der Puls steigt hinten oft von allein. Achte auf: Luft für 10 min mehr.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Es ist heiß oder hügelig</h3><div><p>Lauf nach Atmung, vergiss die Pace</p><p>Gleiche Pace kostet heute mehr. Achte auf: Tempo raus, bevor es hart wird.</p></div></div>
+</div></div></section>
+
+  <section class="bone sec-s" id="vo2max" aria-label="6 Läufe für die VO2max"><div class="container">
+    <div class="head stacked"><h2 class="reveal">6 Läufe für die VO2max</h2><p class="lead">So viel Sauerstoff kann dein Körper höchstens aufnehmen. Anstrengung 7 bis 9 von 10.</p></div>
     <div class="pairs"><div class="reveal"><h3 class="pairs-t">Norwegian 4x4</h3><div><p>4 x 4 min hart, 3 min locker</p><p>Lang genug, um bis an deine Decke zu kommen. Passt für: fast alle, 1x pro Woche.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">3er Blöcke</h3><div><p>6 x 3 min hart, 3 min locker</p><p>Kürzere Stücke, dafür etwas schneller. Passt für: alle, die bei 4 min einbrechen.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">30/30</h3><div><p>2 x 12 x 30/30 s, 4 min Satzpause</p><p>Viele harte Minuten in kleinen Portionen. Passt für: Einstieg in Intervalle.</p></div></div>
@@ -115,17 +142,27 @@
 <div class="reveal"><h3 class="pairs-t">800er</h3><div><p>10 x 800 m, 400 m locker</p><p>Viel Umfang, braucht eine gute Basis. Passt für: Halbmarathon und Marathon.</p></div></div>
 </div></div></section>
 
-  <section class="sec-s" aria-label="6 Läufe für die Schwelle"><div class="container">
-    <div class="head stacked"><h2 class="reveal">6 Läufe für die Schwelle</h2><p class="lead">Threshold-Training, Anstrengung etwa 6 von 10.</p></div>
+  <section class="sec-s" id="schwelle" aria-label="6 Läufe für die Schwelle"><div class="container">
+    <div class="head stacked"><h2 class="reveal">6 Läufe für die Schwelle</h2><p class="lead">Bis hierhin baut dein Körper Laktat so schnell ab, wie er es bildet. Anstrengung etwa 6 von 10.</p></div>
     <div class="pairs"><div class="reveal"><h3 class="pairs-t">Tempolauf</h3><div><p>25 min am Stück</p><p>Gleichmäßig vom ersten bis zum letzten Meter. Passt für: 10 km bis Halbmarathon.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">Cruise Intervals</h3><div><p>4 x 8 min, 2 min locker</p><p>Mehr Zeit an der Schwelle als am Stück. Passt für: fast alle, 1x pro Woche.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">10er Blöcke</h3><div><p>3 x 10 min, 2 min locker</p><p>Die Pause hält dein Tempo bis zum Schluss. Passt für: alle, die zu schnell starten.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">15er Blöcke</h3><div><p>2 x 15 min, 3 min locker</p><p>Lange Blöcke, nah am Gefühl im Rennen. Passt für: Halbmarathon und Marathon.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">1000er</h3><div><p>6 x 1 km, 2 min Pause</p><p>Kurze Stücke, in denen du Tempo lernst. Passt für: Einstieg ins Schwellentraining.</p></div></div>
 <div class="reveal"><h3 class="pairs-t">2000er</h3><div><p>4 x 2 km, 2 min Pause</p><p>Doppelte Strecke, gleiches Tempo. Passt für: Hyrox und Halbmarathon.</p></div></div>
+</div></div></section>
+
+  <section class="bone sec-s" id="puls" aria-label="Was dein Puls dir nach dem Lauf sagt"><div class="container">
+    <div class="head stacked"><h2 class="reveal">Was dein Puls dir nach dem Lauf sagt</h2><p class="lead">Vergleich nur Läufe mit gleicher Pace und Strecke. Hitze, Schlaf und Kaffee ändern den Puls auch ohne Training.</p></div>
+    <div class="pairs"><div class="reveal"><h3 class="pairs-t">Lockerer Lauf</h3><div><p>45 min ruhig: Schau auf die letzten 10</p><p>Klettert der Puls bei gleicher Pace deutlich? Heißt: nächstes Mal ruhiger starten.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">Longrun</h3><div><p>90 min: Vergleich beide Hälften</p><p>Gleiche Pace, aber hinten mehr Puls? Heißt: oft Hitze oder zu wenig getrunken.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">1000er</h3><div><p>6 x 1 km: Schau auf jedes Ende</p><p>Etwas höher ist normal. Springt er jedes Mal? Heißt: der erste war wohl zu schnell.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">2000er</h3><div><p>4 x 2 km: Schau auf den ersten</p><p>Liegt er da schon über der Schwelle? Heißt: wohl zu schnell gestartet.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">4x4</h3><div><p>Schau auf die erste Minute Pause</p><p>Fällt der Puls von Pause zu Pause weniger? Heißt: du wirst müde, das ist normal.</p></div></div>
+<div class="reveal"><h3 class="pairs-t">30/30</h3><div><p>Schau auf die ersten Wiederholungen</p><p>Der Puls braucht Zeit, bis er oben ist. Heißt: am Anfang nach Gefühl steuern.</p></div></div>
 </div>
-    <p class="hinweis">Die Kurven auf den Karten zeigen das Prinzip und sind keine Messwerte. Bei Beschwerden oder Vorerkrankungen klär vorher ärztlich ab, ob harte Einheiten für dich passen.</p>
-    <div class="nochmal"><h2>Beide Karten als PDF</h2><a class="btn btn-ghost" href="../assets/pdf/tayfunctional-lauf-karten.pdf" download data-umami-event="Download" data-umami-event-button="lauf_karten">PDF herunterladen</a></div></div></section>
+    <p class="hinweis">Die Grafiken auf den Karten zeigen das Prinzip und sind keine Messwerte. Bei Beschwerden oder Vorerkrankungen klär vorher ärztlich ab, ob das Training für dich passt.</p>
+    <div class="nochmal"><h2>Alle 5 Karten als PDF</h2><a class="btn btn-ghost" href="../assets/pdf/tayfunctional-lauf-karten.pdf" download data-umami-event="Download" data-umami-event-button="lauf_karten">PDF herunterladen</a></div></div></section>
 
   <section class="final sec" id="kontakt" aria-label="Erstgespräch">
     <div class="container final-grid">
