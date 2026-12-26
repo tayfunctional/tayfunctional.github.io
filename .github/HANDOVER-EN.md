@@ -18,7 +18,6 @@ EN-Seiten greifen über `../assets/` auf die vorhandenen Bilder zu.
 | `/` | `/en/` |
 | `/performance.html` | `/en/performance.html` |
 | `/rehab.html` | `/en/rehab.html` |
-| `/ruecken-reset.html` | `/en/back-reset.html` |
 | `/ueber.html` | `/en/about.html` |
 | `/rabatte.html` | `/en/discounts.html` |
 | `/impressum.html` | `/en/legal-notice.html` |
@@ -60,7 +59,6 @@ Vor-Umstellungs-Preise.
 ### Was zu ändern ist
 
 Betroffen: `en/index.html`, `en/performance.html`, `en/rehab.html`,
-`en/back-reset.html`
 
 | Vorher | Nachher |
 |---|---|
